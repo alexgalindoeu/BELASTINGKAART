@@ -59,7 +59,7 @@ function walk(node, path) {
   for (const [k, v] of Object.entries(node)) walk(v, path ? `${path}.${k}` : k);
 }
 
-for (const section of ['federal', 'social_security', 'payroll', 'zelfstandigen', 'pensioensparen', 'wonen']) {
+for (const section of ['federal', 'social_security', 'payroll', 'regional', 'municipal', 'zelfstandigen', 'pensioensparen', 'wonen']) {
   if (!data[section]) errors.push(`missing section ${section}`);
   else walk(data[section], section);
 }

@@ -77,7 +77,7 @@ test('top-level with the real 2026 parameters is blocked and shows no amount', (
   const r = pb.calculate({ taxable_wages: 40000, social_contributions: 5228, municipality: '24062', children: 1 }, real);
   assert.equal(r.status, 'blocked');
   assert.ok(r.missing.some(m => /municipal surcharge rate/.test(m)));
-  assert.ok(r.missing.some(m => /social-security rate/.test(m)));
+  assert.ok(!r.missing.some(m => /social-security rate/.test(m)));
   assert.ok(r.missing.some(m => /werkbonus/.test(m)));
   assert.ok(!r.missing.some(m => /art\. 130|art\. 131|art\. 132|art\. 134|professional expenses/.test(m)));
   assert.ok(r.steps.every(s => s.amount === null));

@@ -5,31 +5,34 @@ meta:
   assessment_year: null
   status: partial
   notes: >-
-    General employee contribution rate is published by RSZ for private-sector
-    employees. The official page does not state the exact effective date in the
-    cited summary, so the parameter is marked provisional for year-specific use.
-    This is not sufficient to calculate net pay.
+    Employee contribution rate and social work bonus for income year 2026. The rate and
+    every work-bonus period are confirmed; the work-bonus method is still provisional
+    (annual cap, prestatiecode 38), so net pay stays blocked.
 
 employee_contribution:
   rate:
     value: 0.1307
-    status: provisional
+    status: confirmed
     jurisdiction: federal
     income_year: 2026
     assessment_year: null
-    effective_from: null
-    effective_to: null
-    source_name: RSZ / ONSS
-    source_url: https://www.socialsecurity.be/site_nl/employer/infos/employers_nsso/which-contributions.htm
-    source_title: Welke soorten bijdragen bestaan er?
-    retrieved_at: 2026-11-24
+    effective_from: 2026-01-01
+    effective_to: 2026-12-31
+    source_name: Belgisch Staatsblad / Moniteur belge — Justel
+    source_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1981062902&table_name=wet
+    source_title: Wet van 29 juni 1981 houdende de algemene beginselen van de sociale zekerheid voor werknemers, art. 38, § 2
+    confirmation_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html
+    retrieved_at: 2026-12-01
     unit: fraction_of_gross_remuneration
     rounding: not_applicable_to_rate
     notes: >-
-      Official RSZ page states 13.07% for employees in the private sector.
-      Low-wage employees do not pay the full amount where the work bonus applies.
-      Confirm exact year-specific validity and covered remuneration before release.
-      Do not generalise this rate to all public-sector categories or special regimes.
+      Art. 38, § 2 (NL and FR, consolidated to 01-06-2026) sets the employee rates: 1° 7,5 pct.
+      (pensions), 2° 1,15 pct. (sickness benefits), 3° 0,87 pct. (unemployment), 4° 3,55 pct.
+      (health care). Sum: 13,07 pct. The total is stated for every quarter of 2026 by the RSZ
+      instructions 2026/1, 2026/2, 2026/3 and 2026/4 ('de normale werknemersbijdragen
+      (13,07% van het brutoloon)'). Scope: employees subject to all four branches. Not for
+      miners, statutory civil servants or other special regimes. For arbeiders the wage is
+      taken at 108%. The rounding of the contribution amount itself is not stated here.
   work_bonus:
     # Sociale werkbonus (reduction of the 13.07% personal contribution), RSZ DmfA
     # administrative instructions. Transcribed from www.socialsecurity.be on 2026-11-24;
@@ -42,7 +45,7 @@ employee_contribution:
         prestation_fraction_cap: 1
         wage_base_percentage: 100
         basic_amount_rounding: half_up_eurocent
-        reduction_rounding: eurocent_per_official_examples
+        reduction_rounding: half_up_eurocent_per_component
         contribution_cap_order: [luik_b, luik_a]
         annual_cap_application: null
       status: provisional
@@ -52,20 +55,24 @@ employee_contribution:
       effective_from: 2026-01-01
       effective_to: null
       source_name: RSZ / ONSS
-      source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html
+      source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html
       source_title: Administratieve instructies RSZ 2026/3 — Werkbonus, berekening in drie stappen
-      retrieved_at: 2026-11-24
+      law_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2000011730&table_name=wet
+      retrieved_at: 2026-12-01
       unit: method
-      rounding: "W/J and W/H: nearest eurocent (0,005 EUR wordt 0,01 EUR); J/D and H/U: two decimals (0,005 wordt 0,01), max 1; R: rekenkundig afgerond op de dichtstbijzijnde eurocent"
+      rounding: "W/J and W/H: nearest eurocent (0,005 EUR wordt 0,01 EUR); J/D and H/U: two decimals (0,005 wordt 0,01), max 1; R, PA and PB: half-up to the eurocent (KB 17.01.2000)"
       notes: >-
         Verbatim rules: S is based on the gross wage at 100% for both arbeiders and
         bedienden; P = R (full prestaties), P = (J/D) x R or P = (H/U) x R; P may not exceed
         the personal social-security contributions due, and any shortfall is cut first from
         luik B and then from luik A. J and H count prestatiecodes 1, 3, 4, 5, 20 and, from
-        version 2026/3, 38. Provisional because (1) rounding P to the eurocent is only
-        shown in the official worked examples, not stated as a rule; (2) how the annual cap
-        applies when it changes within the year is not stated; (3) the meaning and effective
-        date of prestatiecode 38 are not given. Exclusions from W (looncodes 3, 6, 13, 14,
+        version 2026/3, 38. The rounding of P is settled by the KB of 17 January
+        2000, NL and FR: 'PA en PB worden tot op het tweede cijfer na de komma afgerond, en
+        0,005 wordt naar boven afgerond', and P = PA + PB. Still provisional because (1) how the
+        annual cap applies when it changes within the year is not stated; (2) the meaning and
+        effective date of prestatiecode 38 are not given; (3) for incomplete full-time months
+        the KB rounds W/J to 'de dichtstbijzijnde eenheid, waarbij 0,5 naar boven', the RSZ
+        instructions to the eurocent (full months are not affected; the engine follows RSZ). Exclusions from W (looncodes 3, 6, 13, 14,
         15, 16, 22, 23, end-of-year premiums up to S, departure holiday pay) and the flat
         80,57 EUR reduction of S for a limited group of employers are not modelled.
     periods:
@@ -170,13 +177,13 @@ employee_contribution:
         effective_from: 2026-07-01
         effective_to: 2026-08-31
         source_name: RSZ / ONSS
-        source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html
+        source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html
         source_title: Administratieve instructies RSZ 2026/3 — Werkbonus, loonschijven juli en augustus 2026
         retrieved_at: 2026-11-24
         unit: EUR_per_month_reference_wage_S
         rounding: R rekenkundig afgerond op de dichtstbijzijnde eurocent
         notes: >-
-          Loonschijven en verminderingsbedragen die gelden voor juli en augustus 2026. The 2026/3 version is only reachable through the `latest` URL. Cross-checked against tussentijdse instructies 2026/2 (03/07/2026). R = max if S <= threshold; R = max - slope x (S - threshold) if threshold < S <= upper; R = 0 above upper. 'Bedienden' = declared at 100%; 'arbeiders' = declared at 108%.
+          Loonschijven en verminderingsbedragen die gelden voor juli en augustus 2026. Cross-checked against tussentijdse instructies 2026/2 (03/07/2026). R = max if S <= threshold; R = max - slope x (S - threshold) if threshold < S <= upper; R = 0 above upper. 'Bedienden' = declared at 100%; 'arbeiders' = declared at 108%.
       '2026_09':
         value:
           luik_a:
@@ -195,31 +202,43 @@ employee_contribution:
         income_year: 2026
         assessment_year: null
         effective_from: 2026-09-01
-        effective_to: null
+        effective_to: 2026-09-30
         source_name: RSZ / ONSS
-        source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html
+        source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html
         source_title: Administratieve instructies RSZ 2026/3 — Werkbonus, bedragen vanaf 1 september 2026
         retrieved_at: 2026-11-24
         unit: EUR_per_month_reference_wage_S
         rounding: R rekenkundig afgerond op de dichtstbijzijnde eurocent
         notes: >-
-          De volgende bedragen gelden vanaf 1 september 2026. The source gives no end date; whether it still applies from October 2026 is pending (see period 2026_10). The annual cap is the one stated 'vanaf 1 juli 2026'; no separate cap is given for September. R = max if S <= threshold; R = max - slope x (S - threshold) if threshold < S <= upper; R = 0 above upper. 'Bedienden' = declared at 100%; 'arbeiders' = declared at 108%.
+          De volgende bedragen gelden vanaf 1 september 2026. Effective_to is the end of quarter 2026/3; version 2026/4 repeats the same table (see period 2026_10). The annual cap is the one stated 'vanaf 1 juli 2026'; no separate cap is given for September. R = max if S <= threshold; R = max - slope x (S - threshold) if threshold < S <= upper; R = 0 above upper. 'Bedienden' = declared at 100%; 'arbeiders' = declared at 108%.
       '2026_10':
-        value: null
-        status: pending
+        value:
+          luik_a:
+            threshold: 2937.93
+            upper: 3403.62
+            bedienden: {max: 127.54, slope: 0.2739}
+            arbeiders: {max: 137.74, slope: 0.2958}
+          luik_b:
+            threshold: 2300.62
+            upper: 2937.93
+            bedienden: {max: 171.99, slope: 0.2699}
+            arbeiders: {max: 185.75, slope: 0.2915}
+          annual_cap_per_calendar_year: 3594.36
+        status: confirmed
         jurisdiction: federal
         income_year: 2026
         assessment_year: null
         effective_from: 2026-10-01
         effective_to: 2026-12-31
         source_name: RSZ / ONSS
-        source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/intermediates
-        source_title: Administratieve instructies RSZ 2026/4 — not yet published
-        retrieved_at: 2026-11-24
+        source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html
+        source_title: Administratieve instructies RSZ 2026/4 — Werkbonus, bedragen vanaf 1 september 2026
+        retrieved_at: 2026-12-01
         unit: EUR_per_month_reference_wage_S
         rounding: R rekenkundig afgerond op de dichtstbijzijnde eurocent
         notes: >-
-          The 2026/4 DmfA instructions return 404 and the 2026/3 tussentijdse instructies
-          (last item 20/10/2026) contain no werkbonus item. Do not assume that the
-          September 2026 table still applies; this period blocks any October–December
-          calculation until an official text is published.
+          Quarter 2026/4: 'De volgende bedragen gelden vanaf 1 september 2026.' Every amount in NL
+          2026/4 equals NL 2026/3, and FR 2026/4 equals NL 2026/4 (compared number by number on
+          2026-12-01). The tussentijdse instructies 2026/4 were empty on that date: check them
+          again at the end of the quarter. The `latest` URL is the 2026/4 version until 2027/1 is
+          published (the fixed 2026-4 URL does not exist yet); replace it then.

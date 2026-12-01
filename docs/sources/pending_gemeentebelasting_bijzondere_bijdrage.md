@@ -2,6 +2,8 @@
 
 Checked on 2026-11-25. Nothing in this file is entered in `params/` as a value.
 
+> **Update 2026-12-01.** Part 2 is solved: the law was read on Justel without CAPTCHA ([bijzondere_bijdrage_wet_1994.md](bijzondere_bijdrage_wet_1994.md)). Part 1: the list of assessment year 2026 is imported ([gemeentebelasting_fod_2026.md](gemeentebelasting_fod_2026.md)); assessment year 2027 stays pending. The text below is kept as a record.
+
 ## 1. Aanvullende gemeentebelasting (taxe communale additionnelle): rates per Flemish municipality
 
 **Status: PENDING. No official dataset was reachable without a CAPTCHA.**

@@ -23,10 +23,10 @@ test('JS work bonus matches the shared R/JS fixture (incl. official RSZ examples
   }
 });
 
-test('the period in force is selected by date and Q4 2026 blocks', () => {
+test('the period in force is selected by date, including Q4 2026', () => {
   for (const s of fx.period_selection) assert.equal(wbEngine.period(wb, s.date).key, s.key, s.date);
-  assert.equal(wbEngine.period(wb, '2026-11-15').status, 'pending');
-  assert.throws(() => wbEngine.month(wbEngine.period(wb, '2026-11-15'), 2000, 1, 'bedienden', 261.4), /not available/);
+  assert.equal(wbEngine.period(wb, '2026-11-15').status, 'confirmed');
+  assert.throws(() => wbEngine.month({ value: null, key: 'x' }, 2000, 1, 'bedienden', 261.4), /not available/);
   assert.throws(() => wbEngine.period(wb, '2025-12-31'), /No work-bonus period/);
   assert.throws(() => wbEngine.period(wb, '2027-01-01'), /No work-bonus period/);
 });
@@ -37,14 +37,14 @@ test('work bonus is not usable in a public result yet', () => {
   assert.equal(context.window.BKTaxEngine.calculate().status, 'blocked');
 });
 
-test('published 2026 periods are confirmed Jan-Sep with RSZ sources', () => {
+test('published 2026 periods are confirmed Jan-Dec with RSZ sources', () => {
   const keys = Object.keys(wb.periods);
   assert.deepEqual(keys, ['2026_01', '2026_03', '2026_04', '2026_07', '2026_09', '2026_10']);
-  for (const k of keys.slice(0, 5)) {
+  for (const k of keys) {
     assert.equal(wb.periods[k].status, 'confirmed', k);
     assert.match(wb.periods[k].source_url, /^https:\/\/www\.socialsecurity\.be\//);
   }
-  assert.equal(wb.periods['2026_10'].value, null);
+  assert.deepEqual(wb.periods['2026_10'].value, wb.periods['2026_09'].value); // RSZ 2026/4 repeats the September table
 });
 
 test('invalid inputs are rejected', () => {

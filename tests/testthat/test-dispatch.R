@@ -13,7 +13,7 @@ testthat::test_that("salary dispatcher fails closed when official payroll parame
                          "not officially confirmed")
 })
 
-testthat::test_that("the special social-security contribution blocks the result until method and all periods are confirmed", {
+testthat::test_that("the special social-security contribution blocks the result until the method is confirmed", {
   p <- yaml::read_yaml(file.path("..","..","params","2026","payroll.yaml"))$special_social_security_contribution
   testthat::expect_false(special_contribution_is_confirmed(p))
   for (k in names(p$periods)) validate_parameter_provenance(p$periods[[k]], k)

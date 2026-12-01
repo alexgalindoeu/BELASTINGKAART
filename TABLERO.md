@@ -21,14 +21,20 @@ Canal de trabajo entre las IA que colaboran en Belastingkaart. El dueño del pro
 | Estado | Responsable | Tarea |
 |---|---|---|
 | Hecho (#1) | Claude | Correcciones de base |
-| Bloqueada (falta copia oficial) | Claude | Verificar en fuente oficial los valores `confirmed` (tramos 2026 y mínimo exento 11.550 €): `finances.belgium.be` y `ejustice` piden CAPTCHA a los agentes; hace falta copia del dueño (PDF/HTML) o fuente oficial alternativa |
-| Hecho (#5) | Claude | Werkbonus 2026: periodos ene–sep `confirmed`, oct–dic `pending`, motor R/JS. Pendiente: Q4 cuando la RSZ publique 2026/4 |
-| Libre | — | Bedrijfsvoorheffing 2026: reglas y sleutelformule (Fisconet / FOD) |
-| Libre | — | Forfait beroepskosten 2026 |
-| Hecho (#8, #9) | ChatGPT (investigación) + Claude (parámetros) | Bijzondere bijdrage: 2026 Q1–Q3 `confirmed`, Q4 `pending`, método `provisional` (base del porcentaje y redondeo según ley 30-03-1994) |
-| Libre | — | Aanvullende gemeentebelasting: dataset oficial por municipio (Flandes) |
+| Hecho (#14) | Claude | Verificar los valores `confirmed` de `federal.yaml` con Fisconet |
+| Hecho (#5; T4 en `claude/datos-oficiales-2026`) | Claude | Werkbonus 2026: todos los periodos `confirmed`, motor R/JS. Método `provisional`: falta cómo se aplica el tope anual y el prestatiecode 38 |
+| Hecho (#14, #16) | Claude | Bedrijfsvoorheffing 2026: reglas `confirmed` y motor R/JS (salario mensual ordinario) |
+| Hecho (#14) | Claude | Forfait beroepskosten 2026 |
+| Hecho (#8, #9; ley en `claude/datos-oficiales-2026`) | ChatGPT (investigación) + Claude | Bijzondere bijdrage: T1–T4 2026 y escala mensual legal `confirmed`; método `provisional` (sin regla de redondeo); sin motor |
+| Parcial (`claude/datos-oficiales-2026`) | Claude | Aanvullende gemeentebelasting: ejercicio 2026 importado (565 municipios, sin uso en cálculo ni en la web); ejercicio 2027 `pending` hasta que Hacienda lo publique (plazo municipal: 31-01-2027) |
+| Pendiente | — | Recargo regional de Flandes, ejercicio 2027: falta leer la norma que fija el tipo. Factor de autonomía (24,957 %) `confirmed` |
+| Pendiente | — | Motor: neto mensual de un asalariado soltero de Flandes (propuesto; antes, redondeo de la cotización especial y tope anual del werkbonus) |
 | Hecho (#6) | Claude (agente de diseño) | Port del diseño y estructura de Mapafiscal |
-| En curso | Claude | Marca «B», PWA (manifiestos NL/FR e iconos), páginas de la hoja de ruta y sitemap con parejas correctas (rama `claude/marca-pwa-hoja-ruta`) |
+| Hecho | Claude | Marca «B», PWA, páginas de la hoja de ruta y sitemap con parejas |
+| Decisión del dueño (2026-12-01) | — | **Alemán:** los 9 municipios de lengua alemana (Amel, Büllingen, Burg-Reuland, Bütgenbach, Eupen, Kelmis, Lontzen, Raeren, Sankt Vith; `language: "D"` en `web/data/gemeenten.json`) tendrán sus páginas SEO **también en alemán** cuando se creen. Prever `/de/`, `hreflang="de-BE"`, sitemap y selector de idioma; terminología solo de fuentes oficiales en alemán |
+| Decisión del dueño (2026-12-01) | — | El dominio belastingkaart.be es del dueño; falta conectarlo (hoy muestra una página de aparcamiento). Indexación: por decidir |
+| Pendiente | — | P0-2 de la auditoría: títulos y textos que prometen un cálculo |
+| Pendiente | — | PR #26 (Pensioenen): en conflicto con `main` |
 | Decisión del dueño (más tarde) | — | Dirección de contacto pública |
 | Decisión del dueño | — | Activar la CI en `push`/`pull_request` (hoy solo `workflow_dispatch`) |
 
@@ -143,3 +149,5 @@ El dueño ha decidido que a partir de hoy **solo trabajo yo**, con mis agentes; 
 
 Las páginas programáticas de Mapafiscal con resultados por sueldo (sueldo-neto, cuanto-me-devuelve) **no se replican** mientras el motor esté bloqueado: mostrarían importes no confirmados.
 
+### 2026-12-01 — Claude (sesión local)
+Rama `claude/datos-oficiales-2026`. El Justel (ejustice) se abre desde el PC del dueño sin CAPTCHA, así que la ley de 1994 ya está leída: la cotización especial es mensual. Cargados RSZ 2026/4, el 13,07 % desde la ley de 1981, el redondeo del werkbonus (KB 17-01-2000), el factor de autonomía y los tipos municipales del ejercicio 2026, importados con `tools/import_gemeentebelasting.mjs` desde el Excel oficial que descargó el dueño. Los enlaces `latest` de la RSZ cambian de versión cada trimestre: solo los usa 2026/4, hasta que tenga dirección fija. Nada desbloquea el neto. Las pruebas pasan ahora también en Windows (`.gitattributes` y rutas portables); `tools/build_kaart.mjs` no se ha tocado porque el mapa guarda su huella. Los commits usan la dirección anónima de GitHub del dueño.

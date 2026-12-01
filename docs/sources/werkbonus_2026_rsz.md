@@ -5,6 +5,8 @@
 - **Scope:** the employee-contribution reduction (sociale werkbonus). The fiscal werkbonus (bedrijfsvoorheffing / personenbelasting) is **not** covered here.
 - **Transcription:** quotes are verbatim, copied from the HTML text with only whitespace normalised. Table cells are reproduced exactly as written, including the original operators "≤", ">" and "en".
 
+> **Update 2026-12-01.** RSZ 2026/4 is published: the `latest` address now shows 2026/4 and `2026-3` has its own fixed address. Every amount of 2026/4 equals 2026/3 (NL, and FR = NL); the tussentijdse instructies 2026/4 are empty. The rounding of PA and PB (two decimals, 0,005 upwards) is stated by the KB of 17 January 2000 (https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2000011730&table_name=wet). Statements below about 2026/4 and `latest` describe 2026-11-24.
+
 ## 0. Pages consulted
 
 | ID | Version | Language | URL | Result |

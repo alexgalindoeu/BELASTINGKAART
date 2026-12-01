@@ -3,7 +3,7 @@
   "income_year": 2026,
   "assessment_year": 2027,
   "generated_from": "params/2026/*.yaml",
-  "generated_at": "2026-11-25",
+  "generated_at": "2026-12-01",
   "federal": {
     "personal_income_tax": {
       "brackets": {
@@ -142,19 +142,20 @@
     "employee_contribution": {
       "rate": {
         "value": 0.1307,
-        "status": "provisional",
+        "status": "confirmed",
         "jurisdiction": "federal",
         "income_year": 2026,
         "assessment_year": null,
-        "effective_from": null,
-        "effective_to": null,
-        "source_name": "RSZ / ONSS",
-        "source_url": "https://www.socialsecurity.be/site_nl/employer/infos/employers_nsso/which-contributions.htm",
-        "source_title": "Welke soorten bijdragen bestaan er?",
-        "retrieved_at": "2026-11-24",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "source_name": "Belgisch Staatsblad / Moniteur belge — Justel",
+        "source_url": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1981062902&table_name=wet",
+        "source_title": "Wet van 29 juni 1981 houdende de algemene beginselen van de sociale zekerheid voor werknemers, art. 38, § 2",
+        "confirmation_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html",
+        "retrieved_at": "2026-12-01",
         "unit": "fraction_of_gross_remuneration",
         "rounding": "not_applicable_to_rate",
-        "notes": "Official RSZ page states 13.07% for employees in the private sector. Low-wage employees do not pay the full amount where the work bonus applies. Confirm exact year-specific validity and covered remuneration before release. Do not generalise this rate to all public-sector categories or special regimes."
+        "notes": "Art. 38, § 2 (NL and FR, consolidated to 01-06-2026) sets the employee rates: 1° 7,5 pct. (pensions), 2° 1,15 pct. (sickness benefits), 3° 0,87 pct. (unemployment), 4° 3,55 pct. (health care). Sum: 13,07 pct. The total is stated for every quarter of 2026 by the RSZ instructions 2026/1, 2026/2, 2026/3 and 2026/4 ('de normale werknemersbijdragen (13,07% van het brutoloon)'). Scope: employees subject to all four branches. Not for miners, statutory civil servants or other special regimes. For arbeiders the wage is taken at 108%. The rounding of the contribution amount itself is not stated here."
       },
       "work_bonus": {
         "method": {
@@ -165,7 +166,7 @@
             "prestation_fraction_cap": 1,
             "wage_base_percentage": 100,
             "basic_amount_rounding": "half_up_eurocent",
-            "reduction_rounding": "eurocent_per_official_examples",
+            "reduction_rounding": "half_up_eurocent_per_component",
             "contribution_cap_order": ["luik_b", "luik_a"],
             "annual_cap_application": null
           },
@@ -176,12 +177,13 @@
           "effective_from": "2026-01-01",
           "effective_to": null,
           "source_name": "RSZ / ONSS",
-          "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html",
+          "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html",
           "source_title": "Administratieve instructies RSZ 2026/3 — Werkbonus, berekening in drie stappen",
-          "retrieved_at": "2026-11-24",
+          "law_url": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2000011730&table_name=wet",
+          "retrieved_at": "2026-12-01",
           "unit": "method",
-          "rounding": "W/J and W/H: nearest eurocent (0,005 EUR wordt 0,01 EUR); J/D and H/U: two decimals (0,005 wordt 0,01), max 1; R: rekenkundig afgerond op de dichtstbijzijnde eurocent",
-          "notes": "Verbatim rules: S is based on the gross wage at 100% for both arbeiders and bedienden; P = R (full prestaties), P = (J/D) x R or P = (H/U) x R; P may not exceed the personal social-security contributions due, and any shortfall is cut first from luik B and then from luik A. J and H count prestatiecodes 1, 3, 4, 5, 20 and, from version 2026/3, 38. Provisional because (1) rounding P to the eurocent is only shown in the official worked examples, not stated as a rule; (2) how the annual cap applies when it changes within the year is not stated; (3) the meaning and effective date of prestatiecode 38 are not given. Exclusions from W (looncodes 3, 6, 13, 14, 15, 16, 22, 23, end-of-year premiums up to S, departure holiday pay) and the flat 80,57 EUR reduction of S for a limited group of employers are not modelled."
+          "rounding": "W/J and W/H: nearest eurocent (0,005 EUR wordt 0,01 EUR); J/D and H/U: two decimals (0,005 wordt 0,01), max 1; R, PA and PB: half-up to the eurocent (KB 17.01.2000)",
+          "notes": "Verbatim rules: S is based on the gross wage at 100% for both arbeiders and bedienden; P = R (full prestaties), P = (J/D) x R or P = (H/U) x R; P may not exceed the personal social-security contributions due, and any shortfall is cut first from luik B and then from luik A. J and H count prestatiecodes 1, 3, 4, 5, 20 and, from version 2026/3, 38. The rounding of P is settled by the KB of 17 January 2000, NL and FR: 'PA en PB worden tot op het tweede cijfer na de komma afgerond, en 0,005 wordt naar boven afgerond', and P = PA + PB. Still provisional because (1) how the annual cap applies when it changes within the year is not stated; (2) the meaning and effective date of prestatiecode 38 are not given; (3) for incomplete full-time months the KB rounds W/J to 'de dichtstbijzijnde eenheid, waarbij 0,5 naar boven', the RSZ instructions to the eurocent (full months are not affected; the engine follows RSZ). Exclusions from W (looncodes 3, 6, 13, 14, 15, 16, 22, 23, end-of-year premiums up to S, departure holiday pay) and the flat 80,57 EUR reduction of S for a limited group of employers are not modelled."
         },
         "periods": {
           "2026_01": {
@@ -345,12 +347,12 @@
             "effective_from": "2026-07-01",
             "effective_to": "2026-08-31",
             "source_name": "RSZ / ONSS",
-            "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html",
+            "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html",
             "source_title": "Administratieve instructies RSZ 2026/3 — Werkbonus, loonschijven juli en augustus 2026",
             "retrieved_at": "2026-11-24",
             "unit": "EUR_per_month_reference_wage_S",
             "rounding": "R rekenkundig afgerond op de dichtstbijzijnde eurocent",
-            "notes": "Loonschijven en verminderingsbedragen die gelden voor juli en augustus 2026. The 2026/3 version is only reachable through the `latest` URL. Cross-checked against tussentijdse instructies 2026/2 (03/07/2026). R = max if S <= threshold; R = max - slope x (S - threshold) if threshold < S <= upper; R = 0 above upper. 'Bedienden' = declared at 100%; 'arbeiders' = declared at 108%."
+            "notes": "Loonschijven en verminderingsbedragen die gelden voor juli en augustus 2026. Cross-checked against tussentijdse instructies 2026/2 (03/07/2026). R = max if S <= threshold; R = max - slope x (S - threshold) if threshold < S <= upper; R = 0 above upper. 'Bedienden' = declared at 100%; 'arbeiders' = declared at 108%."
           },
           "2026_09": {
             "value": {
@@ -385,30 +387,56 @@
             "income_year": 2026,
             "assessment_year": null,
             "effective_from": "2026-09-01",
-            "effective_to": null,
+            "effective_to": "2026-09-30",
             "source_name": "RSZ / ONSS",
-            "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html",
+            "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html",
             "source_title": "Administratieve instructies RSZ 2026/3 — Werkbonus, bedragen vanaf 1 september 2026",
             "retrieved_at": "2026-11-24",
             "unit": "EUR_per_month_reference_wage_S",
             "rounding": "R rekenkundig afgerond op de dichtstbijzijnde eurocent",
-            "notes": "De volgende bedragen gelden vanaf 1 september 2026. The source gives no end date; whether it still applies from October 2026 is pending (see period 2026_10). The annual cap is the one stated 'vanaf 1 juli 2026'; no separate cap is given for September. R = max if S <= threshold; R = max - slope x (S - threshold) if threshold < S <= upper; R = 0 above upper. 'Bedienden' = declared at 100%; 'arbeiders' = declared at 108%."
+            "notes": "De volgende bedragen gelden vanaf 1 september 2026. Effective_to is the end of quarter 2026/3; version 2026/4 repeats the same table (see period 2026_10). The annual cap is the one stated 'vanaf 1 juli 2026'; no separate cap is given for September. R = max if S <= threshold; R = max - slope x (S - threshold) if threshold < S <= upper; R = 0 above upper. 'Bedienden' = declared at 100%; 'arbeiders' = declared at 108%."
           },
           "2026_10": {
-            "value": null,
-            "status": "pending",
+            "value": {
+              "luik_a": {
+                "threshold": 2937.93,
+                "upper": 3403.62,
+                "bedienden": {
+                  "max": 127.54,
+                  "slope": 0.2739
+                },
+                "arbeiders": {
+                  "max": 137.74,
+                  "slope": 0.2958
+                }
+              },
+              "luik_b": {
+                "threshold": 2300.62,
+                "upper": 2937.93,
+                "bedienden": {
+                  "max": 171.99,
+                  "slope": 0.2699
+                },
+                "arbeiders": {
+                  "max": 185.75,
+                  "slope": 0.2915
+                }
+              },
+              "annual_cap_per_calendar_year": 3594.36
+            },
+            "status": "confirmed",
             "jurisdiction": "federal",
             "income_year": 2026,
             "assessment_year": null,
             "effective_from": "2026-10-01",
             "effective_to": "2026-12-31",
             "source_name": "RSZ / ONSS",
-            "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/intermediates",
-            "source_title": "Administratieve instructies RSZ 2026/4 — not yet published",
-            "retrieved_at": "2026-11-24",
+            "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/workers_reductions/workbonus.html",
+            "source_title": "Administratieve instructies RSZ 2026/4 — Werkbonus, bedragen vanaf 1 september 2026",
+            "retrieved_at": "2026-12-01",
             "unit": "EUR_per_month_reference_wage_S",
             "rounding": "R rekenkundig afgerond op de dichtstbijzijnde eurocent",
-            "notes": "The 2026/4 DmfA instructions return 404 and the 2026/3 tussentijdse instructies (last item 20/10/2026) contain no werkbonus item. Do not assume that the September 2026 table still applies; this period blocks any October–December calculation until an official text is published."
+            "notes": "Quarter 2026/4: 'De volgende bedragen gelden vanaf 1 september 2026.' Every amount in NL 2026/4 equals NL 2026/3, and FR 2026/4 equals NL 2026/4 (compared number by number on 2026-12-01). The tussentijdse instructies 2026/4 were empty on that date: check them again at the end of the quarter. The `latest` URL is the 2026/4 version until 2027/1 is published (the fixed 2026-4 URL does not exist yet); replace it then."
           }
         }
       }
@@ -733,7 +761,7 @@
           "legal_cohabitants_equal_to_spouses": true,
           "order": "after employee social-security contributions and after bedrijfsvoorheffing",
           "quarter_end_reconciliation": "at the last pay of the quarter the quarterly amount is fixed; excess refunded, shortfall withheld in month 3",
-          "rate_base_interpretation": null,
+          "rate_base_interpretation": "monthly_excess_per_month",
           "rounding": null
         },
         "status": "provisional",
@@ -741,14 +769,114 @@
         "income_year": 2026,
         "assessment_year": null,
         "effective_from": "2026-01-01",
-        "effective_to": null,
+        "effective_to": "2026-12-31",
         "source_name": "RSZ / ONSS",
-        "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/special_contributions/other_specialcontributions/specialsocialsecuritycontribution.html",
+        "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/special_contributions/other_specialcontributions/specialsocialsecuritycontribution.html",
         "source_title": "Administratieve instructies RSZ 2026/3 — Bijzondere bijdrage voor de sociale zekerheid",
-        "retrieved_at": "2026-11-24",
+        "law_url": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1994033031&table_name=wet",
+        "retrieved_at": "2026-12-01",
         "unit": "method",
-        "rounding": "not stated in the RSZ instructions",
-        "notes": "Provisional because: (1) the quarterly bands apply a rate to 'het gedeelte van het maandloon dat ... overschrijdt'. Read literally (once per quarter on the monthly excess) the amount jumps at the band limits (e.g. 14.44 vs 43.32); applied to the quarterly excess (3 x monthly) the bands join exactly (43.32 = 3 x 14.44; 5836.14 = 3 x 1945.38; 6570.54 = 3 x 2190.18). The latter is almost certainly intended but is an inference; it must be settled from the legal text (wet van 30 maart 1994, art. 106 e.v.). (2) No rounding rule is stated. (3) 'Echtgenoot met beroepsinkomsten' follows the bedrijfsvoorheffing definition (limit linked to the reduction for other family burdens), which is not yet modelled. (4) Monthly advances are published only for one category. The final annual settlement by the tax administration is a separate calculation."
+        "rounding": "not stated in the RSZ instructions nor in art. 109 of the law of 30 March 1994",
+        "notes": "The rate base is settled by art. 109, § 1, of the law of 30 March 1994: the withholding is a MONTHLY amount and the rate applies to the part of the monthly wage above the monthly limit (see legal_monthly_schedule). The RSZ quarterly amounts are three times the legal monthly ones (30.99 = 3 x 10.33; 82.05 = 3 x 27.35; 118.83 = 3 x 39.61; 182.82 = 3 x 60.94). The quarterly wage still decides the band, with the reconciliation at the last pay of the quarter. Still provisional because: (1) no rounding rule is stated; (2) for a spouse with income the RSZ monthly advance has a minimum of 5.90 EUR where the law says 5.15 EUR; (3) 'echtgenoot met beroepsinkomsten' follows the bedrijfsvoorheffing definition, not yet wired. The annual settlement (art. 108, household income) is a separate calculation."
+      },
+      "legal_monthly_schedule": {
+        "value": {
+          "individual": [
+            {
+              "q_from": 5836.14,
+              "q_to": 6570.54,
+              "fixed": 0,
+              "rate": 0.0422,
+              "rate_above_monthly": 1945.38,
+              "rate_up_to_monthly": 2190.18
+            },
+            {
+              "q_from": 6570.55,
+              "q_to": 11211,
+              "fixed": 10.33,
+              "rate": 0.011,
+              "rate_above_monthly": 2190.18,
+              "rate_up_to_monthly": 3737
+            },
+            {
+              "q_from": 11211.01,
+              "q_to": 12300,
+              "fixed": 27.35,
+              "rate": 0.0338,
+              "rate_above_monthly": 3737,
+              "rate_up_to_monthly": 4100
+            },
+            {
+              "q_from": 12300.01,
+              "q_to": 18116.46,
+              "fixed": 39.61,
+              "rate": 0.011,
+              "rate_above_monthly": 4100,
+              "rate_up_to_monthly": 6038.82
+            },
+            {
+              "q_above": 18116.46,
+              "q_to": null,
+              "fixed": 60.94
+            }
+          ],
+          "joint_spouse_with_income": [
+            {
+              "q_from": 3285.29,
+              "q_to": 5836.14,
+              "fixed": 5.15
+            },
+            {
+              "q_from": 5836.14,
+              "q_to": 6570.54,
+              "fixed": 0,
+              "rate": 0.059,
+              "rate_above_monthly": 1945.38,
+              "rate_up_to_monthly": 2190.18,
+              "minimum": 5.15
+            },
+            {
+              "q_above": 6570.54,
+              "q_to": null,
+              "fixed": 14.44,
+              "rate": 0.011,
+              "rate_above_monthly": 2190.18,
+              "maximum": 51.64
+            }
+          ],
+          "joint_spouse_without_income": [
+            {
+              "q_from": 5836.14,
+              "q_to": 6570.54,
+              "fixed": 0,
+              "rate": 0.059,
+              "rate_above_monthly": 1945.38,
+              "rate_up_to_monthly": 2190.18
+            },
+            {
+              "q_above": 6570.54,
+              "q_to": null,
+              "fixed": 14.44,
+              "rate": 0.011,
+              "rate_above_monthly": 2190.18,
+              "maximum": 60.94
+            }
+          ]
+        },
+        "status": "confirmed",
+        "jurisdiction": "federal",
+        "income_year": 2026,
+        "assessment_year": null,
+        "effective_from": "2022-04-01",
+        "effective_to": "2027-12-31",
+        "source_name": "Belgisch Staatsblad / Moniteur belge — Justel",
+        "source_url": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1994033031&table_name=wet",
+        "source_title": "Wet van 30 maart 1994 houdende sociale bepalingen, art. 109, § 1 (W 28.03.2022, in werking 01.04.2022)",
+        "source_url_fr": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=1994033031&table_name=loi",
+        "retrieved_at": "2026-12-01",
+        "unit": "EUR_per_month",
+        "rounding": "not stated in art. 109",
+        "notes": "NL and FR texts agree on every amount. Arbeiders: wage at 108%. The law of 15 July 2026 (B.S. 29.07.2026) amends art. 109 with effect from 1 January 2028: read in the text adopted by the Chamber (DOC 56 1243/009, art. 92 and 95; plenary 1243/011 identical), not yet checked in the Belgisch Staatsblad. Confirmed for 2026 because the RSZ instructions 2026/1 to 2026/4 publish the same scale. Recheck before any use for 2027."
       },
       "periods": {
         "2026_q1": {
@@ -1173,30 +1301,210 @@
           "effective_from": "2026-07-01",
           "effective_to": "2026-09-30",
           "source_name": "RSZ / ONSS",
-          "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/special_contributions/other_specialcontributions/specialsocialsecuritycontribution.html",
+          "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/special_contributions/other_specialcontributions/specialsocialsecuritycontribution.html",
           "source_title": "Administratieve instructies RSZ 2026/3 — Bijzondere bijdrage voor de sociale zekerheid",
           "retrieved_at": "2026-11-24",
           "unit": "EUR_per_quarter_and_EUR_per_month_advance",
           "rounding": "not stated in the RSZ instructions",
-          "notes": "Schedule as published in the RSZ instructions for quarter 2026/3 (reachable only via the `latest` URL). Identical in NL and FR and in versions 2025/4 to 2026/3. Amounts are not indexed between these versions."
+          "notes": "Schedule as published in the RSZ instructions for quarter 2026/3. Identical in NL and FR and in versions 2025/4 to 2026/3. Amounts are not indexed between these versions."
         },
         "2026_q4": {
-          "value": null,
-          "status": "pending",
+          "value": {
+            "quarterly": {
+              "joint_spouse_with_income": [
+                {
+                  "q_from": 3285.29,
+                  "q_from_inclusive": true,
+                  "q_to": 5836.14,
+                  "q_to_inclusive": false,
+                  "fixed": 15.45
+                },
+                {
+                  "q_from": 5836.14,
+                  "q_from_inclusive": true,
+                  "q_to": 6570.54,
+                  "q_to_inclusive": true,
+                  "fixed": 0,
+                  "rate": 0.059,
+                  "rate_above_monthly": 1945.38,
+                  "rate_up_to_monthly": 2190.18,
+                  "minimum": 15.45
+                },
+                {
+                  "q_from": 6570.54,
+                  "q_from_inclusive": false,
+                  "q_to": null,
+                  "fixed": 43.32,
+                  "rate": 0.011,
+                  "rate_above_monthly": 2190.18,
+                  "maximum": 154.92
+                }
+              ],
+              "joint_spouse_without_income": [
+                {
+                  "q_from": 5836.14,
+                  "q_from_inclusive": true,
+                  "q_to": 6570.54,
+                  "q_to_inclusive": true,
+                  "fixed": 0,
+                  "rate": 0.059,
+                  "rate_above_monthly": 1945.38,
+                  "rate_up_to_monthly": 2190.18
+                },
+                {
+                  "q_from": 6570.54,
+                  "q_from_inclusive": false,
+                  "q_to": null,
+                  "fixed": 43.32,
+                  "rate": 0.011,
+                  "rate_above_monthly": 2190.18,
+                  "maximum": 182.82
+                }
+              ],
+              "individual": [
+                {
+                  "q_from": 5836.14,
+                  "q_from_inclusive": true,
+                  "q_to": 6570.54,
+                  "q_to_inclusive": true,
+                  "fixed": 0,
+                  "rate": 0.0422,
+                  "rate_above_monthly": 1945.38,
+                  "rate_up_to_monthly": 2190.18
+                },
+                {
+                  "q_from": 6570.54,
+                  "q_from_inclusive": false,
+                  "q_to": 11211,
+                  "q_to_inclusive": true,
+                  "fixed": 30.99,
+                  "rate": 0.011,
+                  "rate_above_monthly": 2190.18,
+                  "rate_up_to_monthly": 3737
+                },
+                {
+                  "q_from": 11211,
+                  "q_from_inclusive": false,
+                  "q_to": 12300,
+                  "q_to_inclusive": true,
+                  "fixed": 82.05,
+                  "rate": 0.0338,
+                  "rate_above_monthly": 3737,
+                  "rate_up_to_monthly": 4100
+                },
+                {
+                  "q_from": 12300,
+                  "q_from_inclusive": false,
+                  "q_to": 18116.46,
+                  "q_to_inclusive": true,
+                  "fixed": 118.83,
+                  "rate": 0.011,
+                  "rate_above_monthly": 4100,
+                  "rate_up_to_monthly": 6038.82
+                },
+                {
+                  "q_from": 18116.46,
+                  "q_from_inclusive": false,
+                  "q_to": null,
+                  "fixed": 182.82
+                }
+              ]
+            },
+            "monthly_advance": {
+              "joint_spouse_with_income": [
+                {
+                  "m_from": 1095.1,
+                  "m_to": 1945.38,
+                  "fixed": 5.15
+                },
+                {
+                  "m_from": 1945.38,
+                  "m_to": 2190.18,
+                  "fixed": 0,
+                  "rate": 0.059,
+                  "rate_above_monthly": 1945.38,
+                  "minimum": 5.9
+                },
+                {
+                  "m_from": 2190.18,
+                  "m_to": null,
+                  "fixed": 14.44,
+                  "rate": 0.011,
+                  "rate_above_monthly": 2190.18,
+                  "maximum": 51.64
+                }
+              ],
+              "other_categories": null
+            }
+          },
+          "status": "confirmed",
           "jurisdiction": "federal",
           "income_year": 2026,
           "assessment_year": null,
           "effective_from": "2026-10-01",
           "effective_to": "2026-12-31",
           "source_name": "RSZ / ONSS",
-          "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/download",
-          "source_title": "Administratieve instructies RSZ 2026/4 — not yet published",
-          "retrieved_at": "2026-11-24",
+          "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/special_contributions/other_specialcontributions/specialsocialsecuritycontribution.html",
+          "source_title": "Administratieve instructies RSZ 2026/4 — Bijzondere bijdrage voor de sociale zekerheid",
+          "retrieved_at": "2026-12-01",
           "unit": "EUR_per_quarter_and_EUR_per_month_advance",
           "rounding": "not stated in the RSZ instructions",
-          "notes": "The 2026/4 instructions are not published (2026-11-24). Do not assume the 2026/3 schedule applies to Q4."
+          "notes": "Schedule as published in the RSZ instructions for quarter 2026/4. Every amount equals version 2026/3, and NL equals FR (compared number by number on 2026-12-01). The `latest` URL is the 2026/4 version until 2027/1 is published; replace it then."
         }
       }
+    }
+  },
+  "regional": {
+    "autonomy_factor": {
+      "value": 0.24957,
+      "status": "confirmed",
+      "jurisdiction": "federal",
+      "income_year": 2026,
+      "assessment_year": 2027,
+      "effective_from": "2018-01-01",
+      "effective_to": null,
+      "source_name": "Belgisch Staatsblad / Moniteur belge — Justel",
+      "source_url": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2017121901&table_name=wet",
+      "source_url_fr": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=2017121901&table_name=loi",
+      "source_title": "Koninklijk besluit van 19 december 2017 tot vaststelling van de autonomiefactor bedoeld in artikel 5/2, § 1, BFW",
+      "retrieved_at": "2026-12-01",
+      "unit": "fraction_of_state_tax",
+      "rounding": "three decimals of the percentage (art. 5/2 BFW)",
+      "notes": "Verbatim: 'De definitieve autonomiefactor [...] wordt [...] vastgesteld op 24,957 %'; 'Wat de inkomstenbelastingen betreft, is dit besluit evenwel van toepassing vanaf aanslagjaar 2018.' Art. 5/2 § 1 BFW: the factor fixed this way applies to 'aanslagjaar 2018 en [...] de volgende aanslagjaren'. Justel lists no amendment of the decree (checked 2026-12-01)."
+    },
+    "flemish_surcharge": {
+      "value": null,
+      "status": "pending",
+      "jurisdiction": "flanders",
+      "income_year": 2026,
+      "assessment_year": 2027,
+      "effective_from": null,
+      "effective_to": null,
+      "source_name": "Belgisch Staatsblad / Moniteur belge — Justel",
+      "source_url": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1989011630&table_name=wet",
+      "source_title": "BFW 16.01.1989, art. 5/1 — legal basis only; the Flemish rule that sets the rate for aanslagjaar 2027 was not found",
+      "retrieved_at": "2026-12-01",
+      "unit": "fraction_of_reduced_state_tax",
+      "rounding": "not yet established",
+      "notes": "Flemish budget documents mention a rate, but the decree that sets it and its validity for assessment year 2027 have not been read. Nothing is entered."
+    }
+  },
+  "municipal": {
+    "rates_list": {
+      "value": null,
+      "status": "pending",
+      "jurisdiction": "municipal",
+      "income_year": 2026,
+      "assessment_year": 2027,
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-12-31",
+      "source_name": "FOD Financiën / SPF Finances",
+      "source_url": "https://fin.belgium.be/nl/particulieren/belastingaangifte/aanslagbiljet/gemeentebelasting",
+      "source_title": "Gemeentebelasting — tarievenlijst aanslagjaar 2027, not yet published",
+      "retrieved_at": "2026-12-01",
+      "unit": "percentage_of_total_tax",
+      "rounding": "at most one decimal (art. 468 WIB 92)",
+      "notes": "Art. 468 WIB 92: the municipal regulation must be in force by 31 January 2027 at the latest; otherwise the percentage of the previous assessment year applies. Which municipalities change their rate is therefore not known yet. Import the 2027 list with tools/import_gemeentebelasting.mjs when FOD Financiën publishes it."
     }
   },
   "zelfstandigen": {

@@ -191,7 +191,7 @@ test('the validation pages list every parameter with status and source, and neve
         assert.ok(!body.includes(form), `${route} shows the amount ${form}`);
     for (const { id, p } of params) {
       assert.ok(html.includes(`<code>${id}</code>`), `${route} lists ${id}`);
-      assert.ok(html.includes(`href="${p.source_url}"`), `${route} links the source of ${id}`);
+      assert.ok(html.includes(`href="${p.source_url.replace(/&/g, '&amp;')}"`), `${route} links the source of ${id}`);
     }
     assert.doesNotMatch(html, /"notes"|EUR_/, route);
   }

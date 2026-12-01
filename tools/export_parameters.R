@@ -12,6 +12,8 @@ if (!dir.exists(base)) stop("No parameter directory for income year ", year)
 federal <- yaml::read_yaml(file.path(base, "federal.yaml"))
 social <- yaml::read_yaml(file.path(base, "social_security.yaml"))
 payroll <- yaml::read_yaml(file.path(base, "payroll.yaml"))
+regional <- yaml::read_yaml(file.path(base, "regional.yaml"))
+municipal <- yaml::read_yaml(file.path(base, "municipal.yaml"))
 # Official figures shown on the content pages (audit P2-16): same provenance schema.
 content_sections <- c("zelfstandigen", "pensioensparen", "wonen")
 content <- lapply(content_sections, function(s) { x <- yaml::read_yaml(file.path(base, paste0(s, ".yaml"))); x[names(x) != "meta"] })
@@ -25,6 +27,8 @@ payload <- list(
   federal = federal[names(federal) != "meta"],
   social_security = social[names(social) != "meta"],
   payroll = payroll[names(payroll) != "meta"],
+  regional = regional[names(regional) != "meta"],
+  municipal = municipal[names(municipal) != "meta"],
   zelfstandigen = content$zelfstandigen,
   pensioensparen = content$pensioensparen,
   wonen = content$wonen,

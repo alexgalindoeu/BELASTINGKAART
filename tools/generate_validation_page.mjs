@@ -42,6 +42,10 @@ const LABELS = [
   [/^wonen\.general_rate$/, 'Verkooprecht: algemeen tarief', 'Droit de vente : taux général'],
   [/^wonen\.supplementary_duties_surcharge$/, 'Verkooprecht: belastingverhoging op aanvullende rechten', 'Droit de vente : majoration des droits complémentaires'],
   [/^wonen\.cadastral_income_indexation$/, 'Kadastraal inkomen: indexatiecoëfficiënt', 'Revenu cadastral : coefficient d’indexation'],
+  [/^payroll\.special_social_security_contribution\.legal_monthly_schedule$/, 'Bijzondere bijdrage voor de sociale zekerheid: wettelijke maandschaal', 'Cotisation spéciale pour la sécurité sociale : barème mensuel légal'],
+  [/^regional\.autonomy_factor$/, 'Autonomiefactor van de gewesten', 'Facteur d’autonomie des régions'],
+  [/^regional\.flemish_surcharge$/, 'Gewestelijke opcentiemen: Vlaams Gewest', 'Centimes additionnels régionaux : Région flamande'],
+  [/^municipal\.rates_list$/, 'Aanvullende gemeentebelasting: tarieven per gemeente', 'Taxe communale additionnelle : taux par commune'],
   [/^payroll\.special_social_security_contribution\.periods\./, 'Bijzondere bijdrage voor de sociale zekerheid: schaal voor de periode', 'Cotisation spéciale pour la sécurité sociale : barème pour la période']
 ];
 const STATUS = {

@@ -4,6 +4,7 @@
 // (index), "not covered" list, actions, FAQ, sources, related links and the trust line.
 //   node tools/build_zelfstandigen.mjs           write the pages
 //   node tools/build_zelfstandigen.mjs --check   exit 1 if a page is missing or stale
+import { pathToFileURL } from 'node:url';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { WEB, SITE } from './lib/pages.mjs';
@@ -156,7 +157,7 @@ export function allSectionPages() {
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const check = process.argv.includes('--check');
   const stale = [];
   for (const page of allSectionPages()) {

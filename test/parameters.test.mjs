@@ -5,11 +5,11 @@ import { readFile } from 'node:fs/promises';
 const yaml = await readFile(new URL('../params/2026/social_security.yaml', import.meta.url), 'utf8');
 const data = JSON.parse(await readFile(new URL('../web/data/parameters.json', import.meta.url), 'utf8'));
 
-test('2026 social-security rate is sourced but remains provisional for year-specific use', () => {
+test('2026 social-security rate is confirmed; the work-bonus method stays provisional', () => {
   assert.match(yaml, /value: 0\.1307/);
-  assert.match(yaml, /status: provisional/);
+  assert.match(yaml, /value: 0\.1307\n    status: confirmed/);
   assert.match(yaml, /socialsecurity\.be/);
-  assert.match(yaml, /work_bonus:[\s\S]*status: pending/);
+  assert.match(yaml, /work_bonus:[\s\S]*method:[\s\S]*status: provisional/);
 });
 
 test('federal 2026 brackets and basic allowance have official provenance', () => {

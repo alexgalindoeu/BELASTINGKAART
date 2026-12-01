@@ -17,17 +17,18 @@ testthat::test_that("work-bonus cases match the shared R/JS fixture (incl. offic
   }
 })
 
-testthat::test_that("the period in force is selected by date and Q4 2026 is pending", {
+testthat::test_that("the period in force is selected by date, including Q4 2026", {
   for (s in fx$period_selection)
     testthat::expect_equal(work_bonus_period(wb, s$date)$key, s$key, label = s$date)
-  testthat::expect_equal(work_bonus_period(wb, "2026-10-01")$status, "pending")
-  testthat::expect_error(work_bonus_month(work_bonus_period(wb, "2026-11-15"), 2000, 1, "bedienden", 261.40),
+  testthat::expect_equal(work_bonus_period(wb, "2026-10-01")$status, "confirmed")
+  testthat::expect_equal(wb$periods[["2026_10"]]$value, wb$periods[["2026_09"]]$value)
+  testthat::expect_error(work_bonus_month(list(value = NULL, key = "x"), 2000, 1, "bedienden", 261.40),
                          "not available")
   testthat::expect_error(work_bonus_period(wb, "2025-12-31"), "No work-bonus period")
   testthat::expect_error(work_bonus_period(wb, "2027-01-01"), "No work-bonus period")
 })
 
-testthat::test_that("the work bonus blocks public results while Q4 and the method are not confirmed", {
+testthat::test_that("the work bonus blocks public results while the method is not confirmed", {
   testthat::expect_false(work_bonus_is_confirmed(wb))
   testthat::expect_identical(wb$method$status, "provisional")
 })

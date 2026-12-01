@@ -1,0 +1,30 @@
+meta:
+  country: BE
+  jurisdiction: municipal
+  income_year: 2026
+  assessment_year: 2027
+  status: pending
+  notes: >-
+    Municipal surcharge for income year 2026 / assessment year 2027: not published yet. The
+    rates of assessment year 2026 are in params/2025/municipal.yaml and are never used here.
+
+# Not named aanvullende_gemeentebelasting: that key holds the rate per NIS code read by the engine.
+rates_list:
+  value: null
+  status: pending
+  jurisdiction: municipal
+  income_year: 2026
+  assessment_year: 2027
+  effective_from: 2026-01-01
+  effective_to: 2026-12-31
+  source_name: FOD Financiën / SPF Finances
+  source_url: https://fin.belgium.be/nl/particulieren/belastingaangifte/aanslagbiljet/gemeentebelasting
+  source_title: Gemeentebelasting — tarievenlijst aanslagjaar 2027, not yet published
+  retrieved_at: 2026-12-01
+  unit: percentage_of_total_tax
+  rounding: at most one decimal (art. 468 WIB 92)
+  notes: >-
+    Art. 468 WIB 92: the municipal regulation must be in force by 31 January 2027 at the latest;
+    otherwise the percentage of the previous assessment year applies. Which municipalities change
+    their rate is therefore not known yet. Import the 2027 list with
+    tools/import_gemeentebelasting.mjs when FOD Financiën publishes it.

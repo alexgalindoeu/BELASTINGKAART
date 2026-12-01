@@ -6,7 +6,7 @@
 //   3. if the downloaded source is cached (.cache/kaart/), rebuilding gives the same file byte for byte.
 import { readFile, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { validateKaart, generatorHash, applyList, KAART_PAGES } from './lib/kaart.mjs';
 
@@ -45,7 +45,7 @@ export async function checkKaart({ rebuild = true } = {}) {
   return { errors, kaart, rebuilt: rebuild && cached };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { errors, kaart, rebuilt } = await checkKaart();
   if (errors.length) { console.error('check:kaart failed:\n  ' + errors.join('\n  ')); process.exit(1); }
   console.log(`check:kaart ok: ${kaart.count} municipalities, coverage ${kaart.coverage.join(', ')}${rebuilt ? ', rebuilt from cache identically' : ' (no cached source: schema and hash only)'}`);

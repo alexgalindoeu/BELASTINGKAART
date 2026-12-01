@@ -1,0 +1,48 @@
+meta:
+  country: BE
+  jurisdiction: federal
+  income_year: 2026
+  assessment_year: 2027
+  status: partial
+  notes: >-
+    Parameters of the regional step of the personal income tax (BFW 16.01.1989, Titel III/1).
+    Only the autonomy factor is confirmed. No regional step is calculated.
+
+autonomy_factor:
+  value: 0.24957
+  status: confirmed
+  jurisdiction: federal
+  income_year: 2026
+  assessment_year: 2027
+  effective_from: 2018-01-01
+  effective_to: null
+  source_name: Belgisch Staatsblad / Moniteur belge — Justel
+  source_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2017121901&table_name=wet
+  source_url_fr: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=2017121901&table_name=loi
+  source_title: Koninklijk besluit van 19 december 2017 tot vaststelling van de autonomiefactor bedoeld in artikel 5/2, § 1, BFW
+  retrieved_at: 2026-12-01
+  unit: fraction_of_state_tax
+  rounding: three decimals of the percentage (art. 5/2 BFW)
+  notes: >-
+    Verbatim: 'De definitieve autonomiefactor [...] wordt [...] vastgesteld op 24,957 %'; 'Wat de
+    inkomstenbelastingen betreft, is dit besluit evenwel van toepassing vanaf aanslagjaar 2018.'
+    Art. 5/2 § 1 BFW: the factor fixed this way applies to 'aanslagjaar 2018 en [...] de volgende
+    aanslagjaren'. Justel lists no amendment of the decree (checked 2026-12-01).
+
+flemish_surcharge:
+  value: null
+  status: pending
+  jurisdiction: flanders
+  income_year: 2026
+  assessment_year: 2027
+  effective_from: null
+  effective_to: null
+  source_name: Belgisch Staatsblad / Moniteur belge — Justel
+  source_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1989011630&table_name=wet
+  source_title: BFW 16.01.1989, art. 5/1 — legal basis only; the Flemish rule that sets the rate for aanslagjaar 2027 was not found
+  retrieved_at: 2026-12-01
+  unit: fraction_of_reduced_state_tax
+  rounding: not yet established
+  notes: >-
+    Flemish budget documents mention a rate, but the decree that sets it and its validity for
+    assessment year 2027 have not been read. Nothing is entered.
