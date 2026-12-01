@@ -29,8 +29,9 @@ They are not interchangeable. The UI must state which result it displays.
 | Flat-rate professional expenses | Confirmed: 30%, max 6,070 EUR (art. 51 WIB 92; withholding: 30% up to 20,233.33, max 6,070) |
 | Special social-security contribution | Q1–Q4 2026 schedules confirmed (RSZ 2026/1 to 2026/4) and legal monthly schedule confirmed (law of 30 March 1994, art. 109; see [sources/bijzondere_bijdrage_wet_1994.md](sources/bijzondere_bijdrage_wet_1994.md)). Method provisional: no rounding rule, minimum for a spouse with income. No engine yet |
 | Municipal surcharge | Assessment year 2027 pending (list not published). Assessment year 2026 imported in `params/2025/municipal.yaml`, not used; see [sources/gemeentebelasting_fod_2026.md](sources/gemeentebelasting_fod_2026.md). Monthly withholding already includes a flat 7% |
-| Regional step | Autonomy factor 24.957% confirmed (KB of 19 December 2017). Regional surcharge rates for assessment year 2027 pending; no engine |
+| Regional step | Autonomy factor 24.957% confirmed (KB of 19 December 2017). Flemish surcharge 33.257% provisional (default rule of art. 81quater BFW; no Flemish decree found, absence for AJ 2027 not proven); no engine |
 | Family-specific tax allowance | Withholding: confirmed tables (children, other family burdens). Annual tax: art. 132 confirmed, art. 133 pending |
-| Full monthly net salary | Blocked |
+| Monthly net, one profile | Engine in R (`R/12_monthly_net.R`) and JS (`BKTaxEngine.monthlyNet`), 315 shared cases computed independently with exact integers. Profile: private-sector bediende, Flanders, single, no dependants, full-time and full months, regular wage constant within the quarter, one employer. Internal only: blocked by two provisional roundings (employee contribution and special contribution to the cent). No page uses it |
+| Full monthly net salary (public) | Blocked |
 
 A result is enabled only when every dependency for the selected profile is confirmed.

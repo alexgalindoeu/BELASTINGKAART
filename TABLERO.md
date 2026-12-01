@@ -27,8 +27,8 @@ Canal de trabajo entre las IA que colaboran en Belastingkaart. El dueño del pro
 | Hecho (#14) | Claude | Forfait beroepskosten 2026 |
 | Hecho (#8, #9; ley en `claude/datos-oficiales-2026`) | ChatGPT (investigación) + Claude | Bijzondere bijdrage: T1–T4 2026 y escala mensual legal `confirmed`; método `provisional` (sin regla de redondeo); sin motor |
 | Parcial (`claude/datos-oficiales-2026`) | Claude | Aanvullende gemeentebelasting: ejercicio 2026 importado (565 municipios, sin uso en cálculo ni en la web); ejercicio 2027 `pending` hasta que Hacienda lo publique (plazo municipal: 31-01-2027) |
-| Pendiente | — | Recargo regional de Flandes, ejercicio 2027: falta leer la norma que fija el tipo. Factor de autonomía (24,957 %) `confirmed` |
-| Pendiente | — | Motor: neto mensual de un asalariado soltero de Flandes (propuesto; antes, redondeo de la cotización especial y tope anual del werkbonus) |
+| Parcial | Claude | Recargo regional de Flandes, ejercicio 2027: 33,257 % `provisional` (regla por defecto, art. 81quater BFW). Falta probar que ningún decreto flamenco lo cambia |
+| Hecho (`claude/neto-mensual`), bloqueado al público | Claude | Motor: neto mensual de un bediende soltero de Flandes, en R y JS con paridad (315 casos). Lo bloquean dos redondeos `provisional`: cotización del 13,07 % y cotización especial. Decisión del dueño: preguntarlo a la RSZ o buscar otra fuente. El tope del werkbonus, el prestatiecode 38 y los meses incompletos no afectan a este perfil |
 | Hecho (#6) | Claude (agente de diseño) | Port del diseño y estructura de Mapafiscal |
 | Hecho | Claude | Marca «B», PWA, páginas de la hoja de ruta y sitemap con parejas |
 | Decisión del dueño (2026-12-01) | — | **Alemán:** los 9 municipios de lengua alemana (Amel, Büllingen, Burg-Reuland, Bütgenbach, Eupen, Kelmis, Lontzen, Raeren, Sankt Vith; `language: "D"` en `web/data/gemeenten.json`) tendrán sus páginas SEO **también en alemán** cuando se creen. Prever `/de/`, `hreflang="de-BE"`, sitemap y selector de idioma; terminología solo de fuentes oficiales en alemán |

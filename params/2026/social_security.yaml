@@ -33,6 +33,25 @@ employee_contribution:
       (13,07% van het brutoloon)'). Scope: employees subject to all four branches. Not for
       miners, statutory civil servants or other special regimes. For arbeiders the wage is
       taken at 108%. The rounding of the contribution amount itself is not stated here.
+  amount_rounding:
+    value: half_up_eurocent_per_month
+    status: provisional
+    jurisdiction: federal
+    income_year: 2026
+    assessment_year: null
+    effective_from: 2026-01-01
+    effective_to: 2026-12-31
+    source_name: RSZ / ONSS
+    source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html
+    source_title: Administratieve instructies RSZ 2026/3 — Werkbonus, rekenvoorbeelden
+    retrieved_at: 2026-12-01
+    unit: method
+    rounding: no explicit rule found
+    notes: >-
+      Rounding of the monthly contribution amount. Only the worked examples show it ('263,36 EUR
+      (=13,07% van 2.015)'; '188,58 EUR, nl. 13,07% van 1442,88'); neither is a half-cent case and
+      no rule states it (KB 28.11.1969, law of 29.06.1981 and RSZ 2026/4 searched). Provisional:
+      it blocks any public net amount.
   work_bonus:
     # Sociale werkbonus (reduction of the 13.07% personal contribution), RSZ DmfA
     # administrative instructions. Transcribed from www.socialsecurity.be on 2026-11-24;
@@ -75,6 +94,35 @@ employee_contribution:
         instructions to the eurocent (full months are not affected; the engine follows RSZ). Exclusions from W (looncodes 3, 6, 13, 14,
         15, 16, 22, 23, end-of-year premiums up to S, departure holiday pay) and the flat
         80,57 EUR reduction of S for a limited group of employers are not modelled.
+    method_full_month_bediende:
+      # Scope-limited method: one private-sector bediende with a single employer, full-time, full
+      # months. None of the open points of 'method' can occur in this scope.
+      value:
+        reference_wage: S = W
+        prestation_fraction: 1
+        rounding: half_up_eurocent_per_component
+        contribution_cap_order: [luik_b, luik_a]
+        annual_cap_can_bind: false
+      status: confirmed
+      jurisdiction: federal
+      income_year: 2026
+      assessment_year: null
+      effective_from: 2026-01-01
+      effective_to: 2026-12-31
+      source_name: Belgisch Staatsblad / Moniteur belge — Justel
+      source_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2000011730&table_name=wet
+      source_title: Koninklijk besluit van 17 januari 2000, art. 1 (werkbonus), samen met art. 2, § 2, van de wet van 20 december 1999
+      law_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1999122043&table_name=wet
+      retrieved_at: 2026-12-01
+      unit: method
+      rounding: R, PA and PB half-up to the eurocent (KB 17.01.2000)
+      notes: >-
+        KB 17.01.2000: full-time worker with full months: S = W, PA = R(pA), PB = R(pB), two decimals,
+        0,005 upwards; P = PA + PB. Annual cap (law of 20.12.1999, art. 2 § 2): 12 x the maximum monthly
+        amount. A bediende with one employer gets at most the monthly maximum, which only rises in 2026,
+        so after m months the total is at most m times the current maximum and cannot exceed 12 times it.
+        Prestatiecode 38 concerns statutory public staff only; W/J rounding concerns incomplete months only.
+        Arbeiders (1,08), several employers and incomplete months stay under 'method' (provisional).
     periods:
       '2026_01':
         value:

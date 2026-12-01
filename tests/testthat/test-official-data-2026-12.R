@@ -39,6 +39,7 @@ testthat::test_that("regional and municipal parameters: only the autonomy factor
   for (n in c("autonomy_factor", "flemish_surcharge")) validate_parameter_provenance(r[[n]], n)
   validate_parameter_provenance(m$rates_list, "rates_list")
   testthat::expect_equal(r$autonomy_factor$value, 0.24957)
+  testthat::expect_equal(r$flemish_surcharge$value, round(0.24957 / (1 - 0.24957), 5))
   testthat::expect_false(parameter_is_usable(r$flemish_surcharge))
   testthat::expect_false(parameter_is_usable(m$rates_list))
   testthat::expect_null(m$aanvullende_gemeentebelasting)

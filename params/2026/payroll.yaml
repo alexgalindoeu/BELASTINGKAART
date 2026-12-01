@@ -294,6 +294,32 @@ special_social_security_contribution:
       income the RSZ monthly advance has a minimum of 5.90 EUR where the law says 5.15 EUR;
       (3) 'echtgenoot met beroepsinkomsten' follows the bedrijfsvoorheffing definition, not yet
       wired. The annual settlement (art. 108, household income) is a separate calculation.
+  method_individual_constant_quarter:
+    # Scope-limited method: individual assessment, one employer, same gross wage in the three months.
+    value:
+      band: quarterly wage = 3 x monthly wage (declared wage at 100%)
+      monthly_amount: legal_monthly_schedule.individual
+      third_month: three times the monthly amount minus the amounts already withheld
+      rounding: half_up_eurocent_per_month
+    status: provisional
+    jurisdiction: federal
+    income_year: 2026
+    assessment_year: null
+    effective_from: 2026-01-01
+    effective_to: 2026-12-31
+    source_name: Belgisch Staatsblad / Moniteur belge — Justel
+    source_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1994033132&table_name=wet
+    source_title: Koninklijk besluit van 31 maart 1994 tot uitvoering van artikel 109, § 5, van de wet van 30 maart 1994, art. 1
+    source_url_fr: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=1994033132&table_name=loi
+    retrieved_at: 2026-12-01
+    unit: method
+    rounding: no explicit rule found
+    notes: >-
+      Art. 1 (NL and FR): each month the employer withholds the monthly amount of the band when the wage
+      reaches one third of its lower limit; at the last pay of the quarter 'het verschil tussen drie maal
+      het maandbedrag [...] verminderd met het bedrag van de inhoudingen die voor dat kwartaal reeds werden
+      verricht'. With the same wage in the three months the three amounts are equal. Art. 2: each employer
+      separately. Provisional only because no text states the rounding of the monthly amount to the cent.
   legal_monthly_schedule:
     # Art. 109, § 1, second and third paragraphs. q_*: declared quarterly wage; the rate applies
     # to the part of the monthly wage above rate_above_monthly. Amounts per month.
@@ -326,9 +352,8 @@ special_social_security_contribution:
     rounding: not stated in art. 109
     notes: >-
       NL and FR texts agree on every amount. Arbeiders: wage at 108%. The law of 15 July 2026
-      (B.S. 29.07.2026) amends art. 109 with effect from 1 January 2028: read in the text adopted
-      by the Chamber (DOC 56 1243/009, art. 92 and 95; plenary 1243/011 identical), not yet
-      checked in the Belgisch Staatsblad. Confirmed for 2026 because the RSZ instructions 2026/1
+      (B.S. 29.07.2026, Numac 2026005724), art. 92 and 95, replaces art. 109 § 1: 'Artikel 92 treedt
+      in werking op 1 januari 2028' (read in the Belgisch Staatsblad on 2026-12-01). Confirmed for 2026 because the RSZ instructions 2026/1
       to 2026/4 publish the same scale. Recheck before any use for 2027.
   periods:
     '2026_q1':

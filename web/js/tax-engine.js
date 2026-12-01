@@ -425,6 +425,73 @@
     return progressiveTax(taxableIncome, brackets);
   }
 
+  // --- Monthly net wage of one profile. Mirrors R/12_monthly_net.R; no page uses it yet.
+  // Profile: private-sector bediende, Flanders, single, no dependants, full-time, full months, regular
+  // monthly wage, the same gross in the three months of the quarter, one employer, income year 2026.
+  const MN_PROFILE = { region: "flanders", category: "bedienden", spouse_situation: "single", children: 0,
+    other_dependents: 0, full_time: true, full_month: true, constant_quarter: true, single_employer: true,
+    private_sector: true, resident: true, payment_type: "regular_monthly" };
+
+  function mnNotModelled(input) {
+    const out = [];
+    for (const [k, v] of Object.entries(MN_PROFILE))
+      if (input[k] !== v) out.push(`${k} must be '${v}' (only profile modelled)`);
+    for (const k of ["group_insurance_contributions", "overtime_hours", "other_deductions", "benefits_in_kind"])
+      if ((input[k] ?? 0) !== 0) out.push(k + " is not modelled");
+    if (input.disabled === true) out.push("disability reductions are not modelled");
+    if (!/^2026-(0[1-9]|1[0-2])$/.test(input.wage_month ?? "")) out.push("wage_month must be a month of 2026");
+    return out;
+  }
+
+  function mnSpecial(gross, bands) {
+    const q = 3 * gross;
+    if (q < bands[0].q_from - 1e-9) return 0;
+    const b = bands.find(x => x.q_to == null || q <= x.q_to + 1e-9);
+    return roundHalfUp(b.fixed + (b.rate ?? 0) * (b.rate == null ? 0 : gross - b.rate_above_monthly));
+  }
+
+  // status: "not_modelled", "blocked" (a parameter of the chain is not confirmed: no amounts),
+  // "provisional" (only with allow_provisional === true: internal research and tests) or "confirmed".
+  function calculateMonthlyNet(input, parameters) {
+    const none = { net: null, steps: [] };
+    const nm = mnNotModelled(input);
+    if (nm.length) return { status: "not_modelled", ...none, missing: [], not_modelled: nm };
+    const gross = input.gross_monthly;
+    if (typeof gross !== "number" || !Number.isFinite(gross) || gross <= 0) throw new RangeError("gross_monthly must be positive and finite");
+    if (Math.abs(gross * 100 - Math.round(gross * 100)) > 1e-6) throw new RangeError("gross_monthly must be in whole cents");
+    if (!input.pay_date) throw new Error("pay_date is required to select the withholding period");
+    const ec = parameters?.social_security?.employee_contribution, wb = ec?.work_bonus;
+    const sp = parameters?.payroll?.special_social_security_contribution, w = parameters?.payroll?.professional_withholding;
+    let wbp = null, bvp = null;
+    try { wbp = workBonusPeriod(wb, input.wage_month + "-01"); } catch { wbp = null; }
+    try { bvp = bvPeriod(w, input.pay_date); } catch { bvp = null; }
+    const quarter = "2026_q" + Math.ceil(Number(input.wage_month.slice(5)) / 3);
+    const chain = [["employee rate", ec?.rate], ["rounding of the employee contribution", ec?.amount_rounding],
+      ["work bonus method", wb?.method_full_month_bediende], ["work bonus period", wbp],
+      ["withholding method", w?.method], ["withholding period", bvp],
+      ["special contribution method", sp?.method_individual_constant_quarter],
+      ["special contribution legal schedule", sp?.legal_monthly_schedule], ["special contribution " + quarter, sp?.periods?.[quarter]]];
+    const ok = ["confirmed", ...(input.allow_provisional === true ? ["provisional"] : [])];
+    const missing = chain.filter(([, p]) => !p || p.value == null || !ok.includes(p.status)).map(([k]) => k);
+    if (missing.length) return { status: "blocked", ...none, missing, not_modelled: [] };
+    const steps = [];
+    const add = (id, value, rule) => { steps.push({ id, value, rule }); return value; };
+    add("gross", gross, "input");
+    const full = add("contribution_before_bonus", roundHalfUp(ec.rate.value * gross), "law 29.06.1981 art. 38 § 2 (13,07 %)");
+    const m = workBonusMonth(wbp, gross, 1, "bedienden", full);
+    add("work_bonus_luik_a", m.PA, "KB 17.01.2000; RSZ table " + wbp.key);
+    add("work_bonus_luik_b", m.PB, "KB 17.01.2000; RSZ table " + wbp.key);
+    const due = add("employee_contribution", roundHalfUp(full - m.P), "contribution minus work bonus");
+    const taxable = add("taxable_gross", roundHalfUp(gross - due), "Bijlage III nr. 25.1");
+    const b = bvCompute({ gross_monthly: gross, social_contributions: due, spouse_situation: "single",
+      work_bonus_luik_a: m.PA, work_bonus_luik_b: m.PB }, bvp.value);
+    add("withholding", b.withholding, "Bijlage III KB/WIB 92, period " + bvp.key);
+    const s = add("special_contribution", mnSpecial(gross, sp.legal_monthly_schedule.value.individual), "law 30.03.1994 art. 109 § 1; KB 31.03.1994 art. 1");
+    const net = add("net", roundHalfUp(taxable - b.withholding - s), "taxable gross - withholding - special contribution");
+    const provisional = chain.some(([, p]) => p.status !== "confirmed");
+    return { status: provisional ? "provisional" : "confirmed", net, steps, missing: [], not_modelled: [] };
+  }
+
   function calculate() {
     return {
       status: "blocked",
@@ -467,6 +534,7 @@
       municipalSurcharge: pbMunicipalSurcharge,
       calculate: pbCalculate
     }),
+    monthlyNet: Object.freeze({ calculate: calculateMonthlyNet }),
     calculate
   });
 })();

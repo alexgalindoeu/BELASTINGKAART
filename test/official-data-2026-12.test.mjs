@@ -58,11 +58,11 @@ test('the net result stays blocked: both methods are still provisional', () => {
   assert.equal(data.calculation_status, 'blocked_until_all_required_parameters_confirmed');
 });
 
-test('regional and municipal parameters for assessment year 2027: factor confirmed, the rest pending', () => {
+test('regional and municipal parameters for assessment year 2027: factor confirmed, Flemish rate provisional, municipal rates pending', () => {
   assert.equal(data.regional.autonomy_factor.value, 0.24957);
   assert.equal(data.regional.autonomy_factor.status, 'confirmed');
-  assert.equal(data.regional.flemish_surcharge.status, 'pending');
-  assert.equal(data.regional.flemish_surcharge.value, null);
+  assert.equal(data.regional.flemish_surcharge.status, 'provisional');
+  assert.equal(data.regional.flemish_surcharge.value, Math.round(0.24957 / (1 - 0.24957) * 1e5) / 1e5);
   assert.equal(data.municipal.rates_list.status, 'pending');
   assert.equal(data.municipal.rates_list.value, null);
   // The keys read by the engine and by the map must not exist.

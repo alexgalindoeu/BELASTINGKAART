@@ -20,9 +20,10 @@ The FR text ("Le montant de la retenue est de : …") carries the same amounts. 
 ## What it settles, and what it does not
 
 - **Settled:** the withholding is a monthly amount and the rate applies to the monthly excess. The quarterly amounts of the RSZ instructions are three times the legal monthly ones.
-- **Open:** art. 109 states no rounding. For a spouse with income, the RSZ monthly advance has a minimum of 5,90 EUR; the law says 5,15 EUR per month.
+- **Implementing decree:** KB of 31 March 1994, art. 1 (https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1994033132&table_name=wet): each month the monthly amount of the band; at the last pay of the quarter "het verschil tussen drie maal het maandbedrag […] verminderd met het bedrag van de inhoudingen die voor dat kwartaal reeds werden verricht". FR identical.
+- **Open:** neither art. 109 nor the KB states a rounding. For a spouse with income, the RSZ monthly advance has a minimum of 5,90 EUR; the law says 5,15 EUR per month.
 - **Separate:** art. 108 (annual contribution on household income, settled by the tax administration, art. 110) is not modelled.
 
 ## Reform of 2026
 
-Justel lists "Wet van 15-07-2026 gepubliceerd op 29-07-2026" as amending art. 106-110 and 125; the consolidated text does not contain it yet. The text adopted by the Chamber (DOC 56 1243/009, plenary 1243/011: identical) replaces art. 109 § 1 in its art. 92 and says in art. 95: "Artikel 92 treedt in werking op 1 januari 2028." So 2026 and 2027 wages are not affected. The publication in the Belgisch Staatsblad itself has not been read yet.
+Justel lists "Wet van 15-07-2026 gepubliceerd op 29-07-2026" as amending art. 106-110 and 125; the consolidated text does not contain it yet. The text adopted by the Chamber (DOC 56 1243/009, plenary 1243/011: identical) replaces art. 109 § 1 in its art. 92 and says in art. 95: "Artikel 92 treedt in werking op 1 januari 2028." So 2026 and 2027 wages are not affected. Read in the Belgisch Staatsblad of 29.07.2026 (Numac 2026005724) on 2026-12-01: same sentence.

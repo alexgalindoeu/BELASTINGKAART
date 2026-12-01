@@ -6,7 +6,7 @@ meta:
   status: partial
   notes: >-
     Parameters of the regional step of the personal income tax (BFW 16.01.1989, Titel III/1).
-    Only the autonomy factor is confirmed. No regional step is calculated.
+    Only the autonomy factor is confirmed; the Flemish rate is provisional. No regional step is calculated.
 
 autonomy_factor:
   value: 0.24957
@@ -30,8 +30,8 @@ autonomy_factor:
     aanslagjaren'. Justel lists no amendment of the decree (checked 2026-12-01).
 
 flemish_surcharge:
-  value: null
-  status: pending
+  value: 0.33257
+  status: provisional
   jurisdiction: flanders
   income_year: 2026
   assessment_year: 2027
@@ -39,10 +39,15 @@ flemish_surcharge:
   effective_to: null
   source_name: Belgisch Staatsblad / Moniteur belge — Justel
   source_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1989011630&table_name=wet
-  source_title: BFW 16.01.1989, art. 5/1 — legal basis only; the Flemish rule that sets the rate for aanslagjaar 2027 was not found
+  source_title: Bijzondere wet van 16 januari 1989, art. 81quater, 1° (default regional surcharge)
+  source_url_fr: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=1989011630&table_name=loi
   retrieved_at: 2026-12-01
   unit: fraction_of_reduced_state_tax
-  rounding: not yet established
+  rounding: percentage rounded to the third decimal (art. 81quater, 1°)
   notes: >-
-    Flemish budget documents mention a rate, but the decree that sets it and its validity for
-    assessment year 2027 have not been read. Nothing is entered.
+    Verbatim: 'Voor de aanslagjaren 2015 en volgende zijn de volgende regels van toepassing tot wanneer
+    de gewesten hun eigen regels hebben aangenomen inzake gewestelijke opcentiemen [...] 1° de gewestelijke
+    opcentiemen zijn gelijk aan de breuk met in de teller de autonomiefactor [...] en in de noemer de factor
+    1 min de autonomiefactor'. FR identical. 0,24957 / 0,75043 = 33,257 %. Provisional: no Flemish decree
+    with its own rate was found, but its absence for assessment year 2027 is not proven. The decree of
+    13.12.2017 with the same rate is Walloon: never cite it for Flanders.
