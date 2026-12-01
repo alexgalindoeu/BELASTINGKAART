@@ -14,8 +14,8 @@ const OG_ALT = {
   fr: 'Belastingkaart : la fiscalité belge, expliquée clairement. Brut-net pour salariés, sur la base de sources officielles.'
 };
 const SITE_DESCRIPTION = {
-  nl: 'Bruto-netto simulator en onafhankelijke uitleg over de Belgische loonfiscaliteit voor werknemers, op basis van officiële bronnen.',
-  fr: 'Simulateur brut-net et explications indépendantes sur la fiscalité belge des salaires, basés sur des sources officielles.'
+  nl: 'Bruto-netto simulator in opbouw en onafhankelijke uitleg over de Belgische loonfiscaliteit voor werknemers, op basis van officiële bronnen.',
+  fr: 'Simulateur brut-net en préparation et explications indépendantes sur la fiscalité belge des salaires, basés sur des sources officielles.'
 };
 // schema.org type per page; anything not listed is a WebPage.
 const PAGE_TYPE = {

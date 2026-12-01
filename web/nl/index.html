@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bruto netto berekenen in België | Belastingkaart</title>
-<meta name="description" content="Bereken je nettoloon in België: van bruto naar netto voor werknemers, met RSZ-bijdragen en bedrijfsvoorheffing volgens officiële bronnen.">
+<title>Bruto-netto in België: simulator in opbouw | Belastingkaart</title>
+<meta name="description" content="Van bruto naar netto in België, uitgelegd met officiële bronnen. De simulator is in opbouw: er verschijnt nog geen nettoloon.">
 <link rel="canonical" href="https://belastingkaart.be/nl/">
 <link rel="alternate" hreflang="nl-BE" href="https://belastingkaart.be/nl/">
 <link rel="alternate" hreflang="fr-BE" href="https://belastingkaart.be/fr/">
@@ -13,8 +13,8 @@
 <script src="../js/taal.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Belastingkaart">
-<meta property="og:title" content="Bruto netto berekenen in België | Belastingkaart">
-<meta property="og:description" content="Bereken je nettoloon in België: van bruto naar netto voor werknemers, met RSZ-bijdragen en bedrijfsvoorheffing volgens officiële bronnen.">
+<meta property="og:title" content="Bruto-netto in België: simulator in opbouw | Belastingkaart">
+<meta property="og:description" content="Van bruto naar netto in België, uitgelegd met officiële bronnen. De simulator is in opbouw: er verschijnt nog geen nettoloon.">
 <meta property="og:url" content="https://belastingkaart.be/nl/">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:locale:alternate" content="fr_BE">
@@ -24,11 +24,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Belastingkaart: Belgische fiscaliteit, helder uitgelegd. Bruto-netto voor werknemers, op basis van officiële bronnen.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bruto netto berekenen in België | Belastingkaart">
-<meta name="twitter:description" content="Bereken je nettoloon in België: van bruto naar netto voor werknemers, met RSZ-bijdragen en bedrijfsvoorheffing volgens officiële bronnen.">
+<meta name="twitter:title" content="Bruto-netto in België: simulator in opbouw | Belastingkaart">
+<meta name="twitter:description" content="Van bruto naar netto in België, uitgelegd met officiële bronnen. De simulator is in opbouw: er verschijnt nog geen nettoloon.">
 <meta name="twitter:image" content="https://belastingkaart.be/og-nl.png">
 <meta name="twitter:image:alt" content="Belastingkaart: Belgische fiscaliteit, helder uitgelegd. Bruto-netto voor werknemers, op basis van officiële bronnen.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://belastingkaart.be/#organization","name":"Belastingkaart","url":"https://belastingkaart.be/","logo":"https://belastingkaart.be/icons/icon-512.png"},{"@type":"WebSite","@id":"https://belastingkaart.be/#website","name":"Belastingkaart","url":"https://belastingkaart.be/","description":"Bruto-netto simulator en onafhankelijke uitleg over de Belgische loonfiscaliteit voor werknemers, op basis van officiële bronnen.","inLanguage":["nl-BE","fr-BE"],"publisher":{"@id":"https://belastingkaart.be/#organization"}},{"@type":"WebPage","@id":"https://belastingkaart.be/nl/#webpage","url":"https://belastingkaart.be/nl/","name":"Bruto netto berekenen in België","description":"Bereken je nettoloon in België: van bruto naar netto voor werknemers, met RSZ-bijdragen en bedrijfsvoorheffing volgens officiële bronnen.","inLanguage":"nl-BE","isPartOf":{"@id":"https://belastingkaart.be/#website"},"publisher":{"@id":"https://belastingkaart.be/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://belastingkaart.be/og-nl.png","width":1200,"height":630}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://belastingkaart.be/#organization","name":"Belastingkaart","url":"https://belastingkaart.be/","logo":"https://belastingkaart.be/icons/icon-512.png"},{"@type":"WebSite","@id":"https://belastingkaart.be/#website","name":"Belastingkaart","url":"https://belastingkaart.be/","description":"Bruto-netto simulator in opbouw en onafhankelijke uitleg over de Belgische loonfiscaliteit voor werknemers, op basis van officiële bronnen.","inLanguage":["nl-BE","fr-BE"],"publisher":{"@id":"https://belastingkaart.be/#organization"}},{"@type":"WebPage","@id":"https://belastingkaart.be/nl/#webpage","url":"https://belastingkaart.be/nl/","name":"Bruto-netto in België: simulator in opbouw","description":"Van bruto naar netto in België, uitgelegd met officiële bronnen. De simulator is in opbouw: er verschijnt nog geen nettoloon.","inLanguage":"nl-BE","isPartOf":{"@id":"https://belastingkaart.be/#website"},"publisher":{"@id":"https://belastingkaart.be/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://belastingkaart.be/og-nl.png","width":1200,"height":630}}]}</script>
 <!-- bk-head:end -->
 <meta name="theme-color" content="#1f3fc4">
 <meta name="color-scheme" content="light dark">
@@ -96,7 +96,7 @@
       <h1 id="hero-title">Wat blijft er over van je <span class="marker">brutoloon</span>?</h1>
       <p class="lead">Ontdek hoe sociale bijdragen, bedrijfsvoorheffing en gemeentebelasting je nettoloon bepalen. Volgens de Belgische regels van je gewest en je gemeente, gratis, zonder registratie en zonder dat je gegevens je browser verlaten.</p>
     </div>
-    <form class="quickcalc" id="quickcalc" autocomplete="off" novalidate aria-label="Snelle berekening">
+    <form class="quickcalc" id="quickcalc" autocomplete="off" novalidate aria-label="Snelle simulator, in opbouw">
       <div class="quickcalc-fields">
         <div class="field"><label for="qc-gross">Je bruto maandloon</label><span class="with-suffix"><input type="text" inputmode="decimal" id="qc-gross" placeholder="3.500"><span class="suffix" aria-hidden="true">€</span></span></div>
         <div class="field"><label for="qc-region">Gewest</label><select id="qc-region"><option value="flanders">Vlaams Gewest</option><option value="brussels">Brussels Hoofdstedelijk Gewest</option><option value="wallonia">Waals Gewest</option></select></div>
@@ -107,7 +107,7 @@
         <div class="ruler" aria-label="Gewesten"><div class="ruler-track"><i data-region="flanders" class="yours"><span>Vlaanderen</span></i><i data-region="brussels"><span>Brussel</span></i><i data-region="wallonia"><span>Wallonië</span></i></div></div>
         <p class="quickcalc-sentence">De bedragen per gewest verschijnen hier zodra elke regel officieel bevestigd en getest is.</p>
         <div class="quickcalc-actions"><a class="btn btn-primary" href="#simulator" data-qc-go>Naar de volledige simulator <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn-text" href="methodologie/">Hoe we rekenen</a></div>
-        <p class="quickcalc-note">Snelle berekening voor een werknemer, alleenstaand en zonder kinderen ten laste. In de simulator vul je je gezin, je gemeente en je werkregime in.</p>
+        <p class="quickcalc-note">Simulator in opbouw, voor een werknemer, alleenstaand en zonder kinderen ten laste. In de volledige simulator vul je ook je gezin, je gemeente en je werkregime in.</p>
       </div>
     </form>
     <div class="cover-map" data-kaart data-kaart-src="../data/kaart_be.json" data-kaart-params="../data/parameters.json">
@@ -139,20 +139,20 @@
     <li class="tool"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="2,9 7,9 7,21 2,21"/><polygon class="r" points="9.5,4 14.5,4 14.5,21 9.5,21"/><polygon points="17,12 22,12 22,21 17,21"/></svg><h3><a href="scenarios/">Scenario’s en vergelijkingen</a></h3><p>Wat als je loon, gemeente of gezin verandert?</p></li>
   </ul>
 
-  <div class="section-head" id="principles"><h2>Waarom je de cijfers kunt vertrouwen</h2></div>
+  <div class="section-head" id="principles"><h2>Waarom er nog geen nettoloon staat</h2></div>
   <div class="trust-figures">
     <div><span class="figure-xl">3</span><span>gewesten, elk met hun eigen regels: Vlaanderen, Brussel en Wallonië</span></div>
     <div><span class="figure-xl">2</span><span>talen, Nederlands en Frans, met dezelfde motor en dezelfde resultaten</span></div>
     <div><span class="figure-xl">0</span><span>schattingen: een parameter zonder officiële bevestiging blijft open en houdt het resultaat tegen</span></div>
-    <div><span class="figure-xl">0</span><span>gegevens verstuurd: de berekening gebeurt in je browser, zonder registratie</span></div>
+    <div><span class="figure-xl">0</span><span>gegevens verstuurd: alles gebeurt in je browser, zonder registratie</span></div>
   </div>
 
   <section class="view" id="simulator" aria-labelledby="simulator-title">
     <div class="view-head">
       <div>
         <p class="eyebrow">Bruto-netto · Inkomstenjaar 2026</p>
-        <h2 class="view-title" id="simulator-title">Bereken je nettoloon</h2>
-        <p class="lead">Met je echte situatie: loon, gewest en gemeente, gezin en werkregime. Federale belasting, sociale bijdragen en gemeentebelasting worden afzonderlijk berekend en toegelicht.</p>
+        <h2 class="view-title" id="simulator-title">Simulator in opbouw</h2>
+        <p class="lead">Met je echte situatie: loon, gewest en gemeente, gezin en werkregime. Je kunt je gegevens al invullen en controleren. Het nettoloon verschijnt pas wanneer alle regels bevestigd en getest zijn.</p>
       </div>
     </div>
   <div class="calc">
@@ -189,7 +189,7 @@
         <input type="hidden" name="assessmentYear" value="2027">
       </fieldset>
       <div class="form-actions">
-        <button class="btn btn-primary" type="submit">Berekenen <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-primary" type="submit">Gegevens controleren <span class="arrow" aria-hidden="true">→</span></button>
         <p class="help">Je gegevens blijven in je browser en worden nergens naartoe gestuurd.</p>
       </div>
     </form>

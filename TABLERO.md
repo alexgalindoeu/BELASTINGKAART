@@ -33,7 +33,7 @@ Canal de trabajo entre las IA que colaboran en Belastingkaart. El dueño del pro
 | Hecho | Claude | Marca «B», PWA, páginas de la hoja de ruta y sitemap con parejas |
 | Decisión del dueño (2026-12-01) | — | **Alemán:** los 9 municipios de lengua alemana (Amel, Büllingen, Burg-Reuland, Bütgenbach, Eupen, Kelmis, Lontzen, Raeren, Sankt Vith; `language: "D"` en `web/data/gemeenten.json`) tendrán sus páginas SEO **también en alemán** cuando se creen. Prever `/de/`, `hreflang="de-BE"`, sitemap y selector de idioma; terminología solo de fuentes oficiales en alemán |
 | Decisión del dueño (2026-12-01) | — | El dominio belastingkaart.be es del dueño; falta conectarlo (hoy muestra una página de aparcamiento). Indexación: por decidir |
-| Pendiente | — | P0-2 de la auditoría: títulos y textos que prometen un cálculo |
+| Hecho (`claude/textos-en-preparacion`) | Claude | P0-2 de la auditoría: títulos, descripciones y textos que prometían un cálculo; `test/no-net-promise.test.mjs` lo vigila mientras el motor esté bloqueado |
 | Pendiente | — | PR #26 (Pensioenen): en conflicto con `main` |
 | Decisión del dueño (más tarde) | — | Dirección de contacto pública |
 | Decisión del dueño | — | Activar la CI en `push`/`pull_request` (hoy solo `workflow_dispatch`) |
