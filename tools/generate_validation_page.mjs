@@ -7,6 +7,7 @@
 //   node tools/generate_validation_page.mjs --check   exit 1 if a page is stale
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { WEB } from './lib/pages.mjs';
 import { renderPage, INFO_PAGES, longDate } from './lib/shell.mjs';
 import { escapeAttr } from './lib/head.mjs';
@@ -199,7 +200,7 @@ ${params.map(x => card(x, lang)).join('\n')}
   }));
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const data = JSON.parse(await readFile(path.join(WEB, 'data/parameters.json'), 'utf8'));
   const pages = validationPages(data);

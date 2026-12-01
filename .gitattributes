@@ -1,0 +1,8 @@
+# Same line endings on every system: generated pages are compared byte for byte in the tests.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.woff2 binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary
