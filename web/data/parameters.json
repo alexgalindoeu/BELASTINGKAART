@@ -840,6 +840,29 @@
         "rounding": "no explicit rule found",
         "notes": "Art. 1 (NL and FR): each month the employer withholds the monthly amount of the band when the wage reaches one third of its lower limit; at the last pay of the quarter 'het verschil tussen drie maal het maandbedrag [...] verminderd met het bedrag van de inhoudingen die voor dat kwartaal reeds werden verricht'. With the same wage in the three months the three amounts are equal. Art. 2: each employer separately. Provisional only because no text states the rounding of the monthly amount to the cent."
       },
+      "method_joint_constant_quarter": {
+        "value": {
+          "band": "quarterly wage = 3 x monthly wage (declared wage at 100%)",
+          "spouse_with_income": "own professional income above 290 EUR net per month (Bijlage III nr. 40.2)",
+          "spouse_without_income": "no own professional income, or at most 290 EUR net per month",
+          "excluded_wages": "monthly wage from 1945.38 to 2045.37 with a spouse with income (law and RSZ disagree on the minimum)",
+          "rounding": "half_up_eurocent_per_month"
+        },
+        "status": "provisional",
+        "jurisdiction": "federal",
+        "income_year": 2026,
+        "assessment_year": null,
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "source_name": "Belgisch Staatsblad / Moniteur belge — Justel",
+        "source_url": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1994033031&table_name=wet",
+        "source_title": "Wet van 30 maart 1994, art. 109, § 1, derde tot vijfde lid, en koninklijk besluit van 31 maart 1994, art. 1",
+        "law_url": "https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1994033132&table_name=wet",
+        "retrieved_at": "2026-12-01",
+        "unit": "method",
+        "rounding": "no explicit rule found",
+        "notes": "Art. 109, fifth paragraph (NL and FR): a spouse 'die, overeenkomstig de reglementering inzake bedrijfsvoorheffing, persoonlijk beroepsinkomsten heeft die meer bedragen dan het bedrag dat als grondslag dient voor de vermindering [...] voor andere gezinslasten'. RSZ: legal cohabitants are spouses. Pensions of the spouse and the year of marriage (no joint assessment) are not modelled. Provisional: no text states the rounding; minimum of 5.15 EUR (law) against 5.90 EUR (RSZ months 1-2)."
+      },
       "legal_monthly_schedule": {
         "value": {
           "individual": [

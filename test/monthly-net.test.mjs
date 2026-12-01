@@ -11,12 +11,12 @@ const engine = context.window.BKTaxEngine;
 const calc = engine.monthlyNet.calculate;
 const fx = JSON.parse(await readFile(new URL('./fixtures/monthly_net_cases.json', import.meta.url), 'utf8'));
 const data = JSON.parse(await readFile(new URL('../web/data/parameters.json', import.meta.url), 'utf8'));
-const inputOf = c => ({ ...fx.base, gross_monthly: c.gross_monthly, wage_month: c.wage_month, pay_date: c.pay_date });
+const inputOf = c => ({ ...fx.base, gross_monthly: c.gross_monthly, wage_month: c.wage_month, pay_date: c.pay_date, ...(c.family ?? {}) });
 const sample = { ...inputOf(fx.cases.find(c => c.name === '2026-12 paid 2026-12-31 gross 3500.00')) };
 const internal = (x = {}) => ({ ...sample, allow_provisional: true, ...x });
 
 test('JS matches the independent fixture to the cent, step by step', () => {
-  assert.ok(fx.cases.length >= 300);
+  assert.ok(fx.cases.length >= 1000);
   for (const c of fx.cases) {
     const r = calc({ ...inputOf(c), allow_provisional: true }, data);
     assert.equal(r.status, 'provisional', c.name);
@@ -63,9 +63,10 @@ test('a pending parameter blocks even the internal call; everything confirmed gi
 });
 
 test('any other profile is not modelled, and an absent field is not assumed', () => {
-  const bad = { region: 'brussels', category: 'arbeiders', spouse_situation: 'spouse_no_income', children: 1, other_dependents: 1, full_time: false,
+  const bad = { region: 'brussels', category: 'arbeiders', spouse_situation: 'spouse_pension_le_579', joint_assessment: true, spouse_income_kind: 'pension',
+    children: -1, children_disabled: 0.5, dependents_66_care: '1', other_dependents: null, other_dependents_disabled: NaN, single_parent: 'no', self_disabled: 0, full_time: false,
     full_month: false, constant_quarter: false, single_employer: false, private_sector: false, resident: false, payment_type: 'holiday_pay',
-    wage_month: '2027-01', group_insurance_contributions: 10, overtime_hours: 1, other_deductions: 5, benefits_in_kind: 5, disabled: true };
+    wage_month: '2027-01', group_insurance_contributions: 10, overtime_hours: 1, other_deductions: 5, benefits_in_kind: 5 };
   for (const [k, v] of Object.entries(bad)) {
     const r = calc(internal({ [k]: v }), data);
     assert.equal(r.status, 'not_modelled', k);
@@ -73,6 +74,30 @@ test('any other profile is not modelled, and an absent field is not assumed', ()
   }
   for (const k of Object.keys(fx.base)) { const i = internal(); delete i[k]; assert.equal(calc(i, data).status, 'not_modelled', k); }
   assert.equal(calc(internal({ pay_date: '2027-01-04' }), data).status, 'blocked'); // no 2027 withholding rules
+});
+
+test('couples: definition of the spouse, excluded wages and the joint method', () => {
+  const W = { spouse_situation: 'spouse_with_income', joint_assessment: true, spouse_income_kind: 'work' };
+  for (const x of [{ joint_assessment: false }, { spouse_income_kind: 'pension' }, { spouse_income_kind: 'none' }])
+    assert.equal(calc(internal({ ...W, ...x }), data).status, 'not_modelled', JSON.stringify(x));
+  for (const [g, s] of [[1945.37, 'provisional'], [1945.38, 'not_modelled'], [2000, 'not_modelled'], [2045.37, 'not_modelled'], [2045.38, 'provisional']])
+    assert.equal(calc(internal({ ...W, gross_monthly: g }), data).status, s, String(g));
+  const r = calc({ ...sample, ...W }, data);
+  assert.equal(r.status, 'blocked');
+  assert.deepEqual([...r.missing], ['rounding of the employee contribution', 'special contribution method']);
+  const p = structuredClone(data);
+  p.payroll.special_social_security_contribution.method_joint_constant_quarter = { status: 'pending', value: null };
+  assert.equal(calc(internal(W), p).status, 'blocked');
+  assert.equal(calc(internal(), p).status, 'provisional'); // the single profile does not depend on it
+  assert.throws(() => calc(internal({ children: 1, children_disabled: 2 }), data), /cannot exceed/);
+  assert.throws(() => calc(internal({ ...W, single_parent: true, children: 1 }), data), /single_parent/);
+});
+
+test('a lower withholding never lowers the net: children, and one earner against two', () => {
+  for (const g of [2500, 3500, 6000]) {
+    let prev = -1;
+    for (let n = 0; n <= 9; n++) { const r = calc(internal({ gross_monthly: g, children: n }), data); assert.ok(r.net >= prev); prev = r.net; }
+  }
 });
 
 test('invalid amounts are rejected', () => {

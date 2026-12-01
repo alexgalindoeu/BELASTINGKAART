@@ -45,6 +45,7 @@ const LABELS = [
   [/^social_security\.employee_contribution\.amount_rounding$/, 'Persoonlijke RSZ-bijdrage: afronding van het bedrag', 'Cotisation personnelle ONSS : arrondi du montant'],
   [/^social_security\.employee_contribution\.work_bonus\.method_full_month_bediende$/, 'Werkbonus: methode voor bedienden met volledige maanden', 'Bonus à l’emploi : méthode pour employés à mois complets'],
   [/^payroll\.special_social_security_contribution\.method_individual_constant_quarter$/, 'Bijzondere bijdrage: methode voor individuele aanslag, vast kwartaalloon', 'Cotisation spéciale : méthode pour imposition individuelle, salaire trimestriel constant'],
+  [/^payroll\.special_social_security_contribution\.method_joint_constant_quarter$/, 'Bijzondere bijdrage: methode voor gemeenschappelijke aanslag, vast kwartaalloon', 'Cotisation spéciale : méthode pour imposition commune, salaire trimestriel constant'],
   [/^payroll\.special_social_security_contribution\.legal_monthly_schedule$/, 'Bijzondere bijdrage voor de sociale zekerheid: wettelijke maandschaal', 'Cotisation spéciale pour la sécurité sociale : barème mensuel légal'],
   [/^regional\.autonomy_factor$/, 'Autonomiefactor van de gewesten', 'Facteur d’autonomie des régions'],
   [/^regional\.flemish_surcharge$/, 'Gewestelijke opcentiemen: Vlaams Gewest', 'Centimes additionnels régionaux : Région flamande'],

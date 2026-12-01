@@ -425,29 +425,52 @@
     return progressiveTax(taxableIncome, brackets);
   }
 
-  // --- Monthly net wage of one profile. Mirrors R/12_monthly_net.R; no page uses it yet.
-  // Profile: private-sector bediende, Flanders, single, no dependants, full-time, full months, regular
-  // monthly wage, the same gross in the three months of the quarter, one employer, income year 2026.
-  const MN_PROFILE = { region: "flanders", category: "bedienden", spouse_situation: "single", children: 0,
-    other_dependents: 0, full_time: true, full_month: true, constant_quarter: true, single_employer: true,
-    private_sector: true, resident: true, payment_type: "regular_monthly" };
+  // --- Monthly net wage. Mirrors R/12_monthly_net.R; no page uses it yet.
+  // Worker: private-sector bediende, Flanders, full-time, full months, regular monthly wage, the same
+  // gross in the three months of the quarter, one employer, income year 2026. Family: see MN_FAMILY.
+  const MN_PROFILE = { region: "flanders", category: "bedienden", full_time: true, full_month: true, constant_quarter: true,
+    single_employer: true, private_sector: true, resident: true, payment_type: "regular_monthly" };
+  // spouse_situation -> [joint assessment, kind of spouse income, category of the special contribution]
+  const MN_FAMILY = {
+    single: [false, "none", "individual"],
+    spouse_with_income: [true, "work", "joint_spouse_with_income"],              // own work income above 290 EUR net a month
+    spouse_other_income_le_290: [true, "work", "joint_spouse_without_income"],   // at most 290 EUR net a month
+    spouse_no_income: [true, "none", "joint_spouse_without_income"]
+  };
+  const MN_COUNTS = ["children", "children_disabled", "dependents_66_care", "other_dependents", "other_dependents_disabled"];
+  const MN_FLAGS = ["single_parent", "self_disabled", "spouse_disabled", "both_spouses_66"];
 
   function mnNotModelled(input) {
     const out = [];
+    // Every field must be stated: an absent field is not assumed.
     for (const [k, v] of Object.entries(MN_PROFILE))
       if (input[k] !== v) out.push(`${k} must be '${v}' (only profile modelled)`);
+    const fam = Object.hasOwn(MN_FAMILY, input.spouse_situation) ? MN_FAMILY[input.spouse_situation] : null;
+    if (!fam) out.push("spouse_situation is not modelled");
+    else {
+      if (input.joint_assessment !== fam[0]) out.push("joint_assessment does not match spouse_situation (year of marriage or separation is not modelled)");
+      if (input.spouse_income_kind !== fam[1]) out.push("spouse_income_kind is not modelled for this spouse_situation");
+    }
+    for (const k of MN_COUNTS) if (!Number.isInteger(input[k]) || input[k] < 0) out.push(k + " must be stated as a non-negative integer");
+    for (const k of MN_FLAGS) if (typeof input[k] !== "boolean") out.push(k + " must be stated as true or false");
     for (const k of ["group_insurance_contributions", "overtime_hours", "other_deductions", "benefits_in_kind"])
       if ((input[k] ?? 0) !== 0) out.push(k + " is not modelled");
-    if (input.disabled === true) out.push("disability reductions are not modelled");
     if (!/^2026-(0[1-9]|1[0-2])$/.test(input.wage_month ?? "")) out.push("wage_month must be a month of 2026");
     return out;
   }
 
+  // First band whose upper limit is not exceeded. The minimum conflict zone returns null.
   function mnSpecial(gross, bands) {
     const q = 3 * gross;
     if (q < bands[0].q_from - 1e-9) return 0;
-    const b = bands.find(x => x.q_to == null || q <= x.q_to + 1e-9);
-    return roundHalfUp(b.fixed + (b.rate ?? 0) * (b.rate == null ? 0 : gross - b.rate_above_monthly));
+    // The bands of 5.836,14 meet: from that quarterly wage on, the second one applies (RSZ: '>= 5.836,14').
+    let b = bands.find(x => x.q_to == null || q <= x.q_to + 1e-9);
+    const i = bands.indexOf(b);
+    if (i + 1 < bands.length && bands[i + 1].q_from != null && q >= bands[i + 1].q_from - 1e-9) b = bands[i + 1];
+    let x = b.fixed + (b.rate == null ? 0 : b.rate * (gross - b.rate_above_monthly));
+    if (b.minimum != null && x < 5.90 - 1e-9) return null; // law 5,15 EUR, RSZ 5,90 EUR
+    if (b.maximum != null) x = Math.min(x, b.maximum);
+    return roundHalfUp(x);
   }
 
   // status: "not_modelled", "blocked" (a parameter of the chain is not confirmed: no amounts),
@@ -469,11 +492,13 @@
     const chain = [["employee rate", ec?.rate], ["rounding of the employee contribution", ec?.amount_rounding],
       ["work bonus method", wb?.method_full_month_bediende], ["work bonus period", wbp],
       ["withholding method", w?.method], ["withholding period", bvp],
-      ["special contribution method", sp?.method_individual_constant_quarter],
+      ["special contribution method", input.spouse_situation === "single" ? sp?.method_individual_constant_quarter : sp?.method_joint_constant_quarter],
       ["special contribution legal schedule", sp?.legal_monthly_schedule], ["special contribution " + quarter, sp?.periods?.[quarter]]];
     const ok = ["confirmed", ...(input.allow_provisional === true ? ["provisional"] : [])];
     const missing = chain.filter(([, p]) => !p || p.value == null || !ok.includes(p.status)).map(([k]) => k);
     if (missing.length) return { status: "blocked", ...none, missing, not_modelled: [] };
+    const s = mnSpecial(gross, sp.legal_monthly_schedule.value[MN_FAMILY[input.spouse_situation][2]]);
+    if (s === null) return { status: "not_modelled", ...none, missing: [], not_modelled: ["minimum of the special contribution: law (5,15 EUR) and RSZ (5,90 EUR) disagree for this wage"] };
     const steps = [];
     const add = (id, value, rule) => { steps.push({ id, value, rule }); return value; };
     add("gross", gross, "input");
@@ -483,10 +508,11 @@
     add("work_bonus_luik_b", m.PB, "KB 17.01.2000; RSZ table " + wbp.key);
     const due = add("employee_contribution", roundHalfUp(full - m.P), "contribution minus work bonus");
     const taxable = add("taxable_gross", roundHalfUp(gross - due), "Bijlage III nr. 25.1");
-    const b = bvCompute({ gross_monthly: gross, social_contributions: due, spouse_situation: "single",
+    const family = Object.fromEntries(["spouse_situation", ...MN_COUNTS, ...MN_FLAGS].map(k => [k, input[k]]));
+    const b = bvCompute({ ...family, gross_monthly: gross, social_contributions: due,
       work_bonus_luik_a: m.PA, work_bonus_luik_b: m.PB }, bvp.value);
     add("withholding", b.withholding, "Bijlage III KB/WIB 92, period " + bvp.key);
-    const s = add("special_contribution", mnSpecial(gross, sp.legal_monthly_schedule.value.individual), "law 30.03.1994 art. 109 § 1; KB 31.03.1994 art. 1");
+    add("special_contribution", s, "law 30.03.1994 art. 109 § 1; KB 31.03.1994 art. 1");
     const net = add("net", roundHalfUp(taxable - b.withholding - s), "taxable gross - withholding - special contribution");
     const provisional = chain.some(([, p]) => p.status !== "confirmed");
     return { status: provisional ? "provisional" : "confirmed", net, steps, missing: [], not_modelled: [] };
