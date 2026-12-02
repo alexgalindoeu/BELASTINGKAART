@@ -739,7 +739,8 @@ details.result-rules .result-list { margin-top: 6px; padding-top: 0; border-top:
 .quickcalc-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; padding: 16px 0 14px; }
 .quickcalc-fields .field { margin: 0; }
 .quickcalc-fields label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.quickcalc-fields input { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: 19px; text-align: right; }
+.quickcalc-fields .with-suffix input { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: 19px; }
+.home .section-head:is(#roadmap, #principles) { margin-bottom: 0; }
 .quickcalc-res { padding: 14px 0 18px; border-top: 1px solid var(--line); }
 .quickcalc-figure { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .quickcalc-figure .figure-xl { font-stretch: 125%; font-size: clamp(40px, 5vw, 56px); letter-spacing: -.045em; color: var(--ink-3); }

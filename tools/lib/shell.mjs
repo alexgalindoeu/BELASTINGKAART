@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import path from 'node:path';
 import { SITE, WEB } from './pages.mjs';
 import { applyHead, escapeAttr } from './head.mjs';
+import { BRAND_SVG } from './brand-mark.mjs';
 
 // The menu registry of the site (web/js/menu.js) is the single source for the static header
 // nav and the footer links of every page, generated or hand-written (tools/apply_shell.mjs).
@@ -13,7 +14,6 @@ const menuContext = { window: {} };
 vm.runInNewContext(readFileSync(path.join(WEB, 'js/menu.js'), 'utf8'), menuContext);
 export const MENU = menuContext.window.BKMenu;
 
-const BRAND_SVG = '<svg class="brand-icon" viewBox="0 -2 102 86" aria-hidden="true" focusable="false"><path class="p" fill-rule="evenodd" d="M16,4H62L77,18V28L68,37L84,52V66L70,80H2Z M28,16L25,33H57L62,28V21L57,16Z M23,47L19,68H64L70,62V54L63,47Z"/><polygon class="p2" points="46,80 60,80 99,30 91,18"/></svg>';
 const THEME_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path class="fill" d="M12 4a8 8 0 0 1 0 16z"/></svg>';
 
 // Information pages, NL route -> FR route.
@@ -81,7 +81,8 @@ export function markForeignTitles(html, lang) {
 }
 // Everything a page gets from the shared shell besides nav and footer (used by every generator
 // and by tools/apply_shell.mjs, so their --check modes agree).
-export const finalizePage = (html, lang) => markForeignTitles(fixLangSwitch(html, lang), lang);
+export const finalizePage = (html, lang) => markForeignTitles(fixLangSwitch(html, lang), lang)
+  .replace(/<svg class="brand-icon"[^>]*>[\s\S]*?<\/svg>/g, BRAND_SVG);
 
 // Static header nav (the no-JavaScript fallback of js/ui.js), from MENU.NAV.
 export function navHtml(lang, route) {

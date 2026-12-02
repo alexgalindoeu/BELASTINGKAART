@@ -56,17 +56,17 @@
   const NAV = {
     nl: [
       { label: "Simulator", href: "#simulator" },
-      { label: "Kaart", href: "kaart/" },
-      { label: "Methodologie", href: "methodologie/" },
-      { label: "Bronnen", href: "bronnen/" },
-      { label: "Contact", href: "contact/" }
+      { label: "Gemeenten vergelijken", href: "kaart/" },
+      { label: "Scenario’s", href: "scenarios/" },
+      { label: "Maandloon", href: "maandloon/" },
+      { label: "Pensioensparen", href: "pensioensparen/" }
     ],
     fr: [
       { label: "Simulateur", href: "#simulator" },
-      { label: "Carte", href: "carte/" },
-      { label: "Méthodologie", href: "methodologie/" },
-      { label: "Sources", href: "sources/" },
-      { label: "Contact", href: "contact/" }
+      { label: "Comparer les communes", href: "carte/" },
+      { label: "Scénarios", href: "scenarios/" },
+      { label: "Salaire mensuel", href: "salaire-mensuel/" },
+      { label: "Épargne-pension", href: "epargne-pension/" }
     ]
   };
 
