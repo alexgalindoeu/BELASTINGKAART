@@ -32,7 +32,7 @@ Canal de trabajo entre las IA que colaboran en Belastingkaart. El dueño del pro
 | Hecho (#6) | Claude (agente de diseño) | Port del diseño y estructura de Mapafiscal |
 | Hecho | Claude | Marca «B», PWA, páginas de la hoja de ruta y sitemap con parejas |
 | Decisión del dueño (2026-12-01) | — | **Alemán:** los 9 municipios de lengua alemana (Amel, Büllingen, Burg-Reuland, Bütgenbach, Eupen, Kelmis, Lontzen, Raeren, Sankt Vith; `language: "D"` en `web/data/gemeenten.json`) tendrán sus páginas SEO **también en alemán** cuando se creen. Prever `/de/`, `hreflang="de-BE"`, sitemap y selector de idioma; terminología solo de fuentes oficiales en alemán |
-| Decisión del dueño (2026-12-01) | — | El dominio belastingkaart.be es del dueño; falta conectarlo (hoy muestra una página de aparcamiento). Indexación: por decidir |
+| Decisión del dueño (2026-12-02) | — | Dominio belastingkaart.be: como Mapafiscal (DNS en Cloudflare con nube gris, web en GitHub Pages con dominio propio y HTTPS). **Sin indexación** hasta que la web sea sólida: `LAUNCH_HOLD` en `tools/lib/head.mjs` pone `noindex` en todas las páginas; para lanzar, ponerlo a `false`, `npm run build:head` y quitar `test/launch-hold.test.mjs` |
 | Hecho (`claude/textos-en-preparacion`) | Claude | P0-2 de la auditoría: títulos, descripciones y textos que prometían un cálculo; `test/no-net-promise.test.mjs` lo vigila mientras el motor esté bloqueado |
 | Pendiente | — | PR #26 (Pensioenen): en conflicto con `main` |
 | Decisión del dueño (más tarde) | — | Dirección de contacto pública |

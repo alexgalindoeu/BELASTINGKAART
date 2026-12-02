@@ -37,7 +37,7 @@ export function parsePage(html, route) {
     if (lang) alternates[lang] = attr(tag, 'href');
   }
   const canonicalTag = links.find(t => attr(t, 'rel') === 'canonical');
-  const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] || '';
+  const robots = html.match(/<meta name="robots" content="([^"]*)">/)?.[1] || '';
   return {
     route,
     lang: route.slice(0, 2),

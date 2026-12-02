@@ -22,6 +22,12 @@ const PAGE_TYPE = {
   'nl/contact/': 'ContactPage', 'fr/contact/': 'ContactPage',
   'nl/over-belastingkaart/': 'AboutPage', 'fr/a-propos/': 'AboutPage'
 };
+// Owner's decision (2026-12-02): no search-engine indexing until the site is solid. While true, every
+// page carries <meta name="robots" content="noindex" data-launch-hold>; robots.txt still allows crawling
+// so that search engines can read it. Set to false on launch and run npm run build:head.
+export const LAUNCH_HOLD = true;
+export const LAUNCH_HOLD_META = '<meta name="robots" content="noindex" data-launch-hold>';
+
 export const BRAND_SUFFIX = ' | Belastingkaart';
 
 export function decode(s) {
@@ -82,6 +88,7 @@ export function headBlock(html, route) {
   const n = (p, c) => `<meta name="${p}" content="${escapeAttr(c)}">`;
   return [
     START,
+    ...(LAUNCH_HOLD ? [LAUNCH_HOLD_META] : []),
     `<script src="${prefix}js/taal.js"></script>`,
     m('og:type', 'website'), m('og:site_name', 'Belastingkaart'), m('og:title', meta.title),
     m('og:description', meta.description), m('og:url', url), m('og:locale', OG_LOCALE[lang]),
