@@ -11,6 +11,7 @@ import { checkKaart } from '../tools/check_kaart.mjs';
 
 const kaart = JSON.parse(await readFile(path.join(WEB, 'data/kaart_be.json'), 'utf8'));
 const params = JSON.parse(await readFile(path.join(WEB, 'data/parameters.json'), 'utf8'));
+const rates2026 = JSON.parse(await readFile(path.join(WEB, 'data/gemeentebelasting.json'), 'utf8'));
 const ctx = { console };
 vm.runInNewContext(await readFile(path.join(WEB, 'js/kaart.js'), 'utf8'), ctx);
 const K = ctx.BKKaart;
@@ -75,7 +76,24 @@ test('paths are valid SVG path data inside the viewBox', () => {
   for (const k of ['municipal', 'provinces', 'region']) assert.match(kaart.borders[k], PATH_RE, k);
 });
 
-test('the real parameters keep the map neutral: no rate is confirmed today', () => {
+test('the official rates of assessment year 2026 colour the map, always with their year', async () => {
+  const { build, SOURCE } = await import('../tools/export_gemeentebelasting.mjs');
+  assert.deepEqual(rates2026, build(await readFile(path.join(WEB, '..', SOURCE), 'utf8')), 'run npm run build:gemeentebelasting');
+  assert.deepEqual([rates2026.assessment_year, rates2026.income_year], [2026, 2025]);
+  assert.deepEqual({ ...K.yearOf(rates2026) }, { assessment: 2026, income: 2025 });
+  const on = Object.assign(K.choropleth(kaart, K.rateTable(rates2026)), { year: K.yearOf(rates2026) });
+  assert.equal(on.active, true);
+  assert.equal(on.rates['31043'], 0);      // Knokke-Heist
+  assert.equal(on.rates['44021'], 0.065);  // Gent
+  assert.match(K.legendMarkup(kaart, on, 'nl'), /aanslagjaar 2026 \(inkomsten 2025\)/);
+  assert.match(K.legendMarkup(kaart, on, 'fr'), /exercice d’imposition 2026 \(revenus 2025\)/);
+  const gent = kaart.municipalities.find(m => m.nis === '44021');
+  assert.match(K.tipMarkup(kaart, gent, on, 'nl', null), /aanslagjaar 2026\) 6,5%/);
+  assert.equal(K.yearOf({ municipal_surcharge: rates2026.municipal_surcharge }), null, 'a table without its year is never used');
+  for (const lang of ['nl', 'fr']) assert.match(await page(lang), /data-kaart-params="\.\.\/\.\.\/data\/gemeentebelasting\.json"/);
+});
+
+test('the parameters of income year 2026 hold no municipal rate yet', () => {
   const state = K.choropleth(kaart, K.rateTable(params));
   assert.equal(state.active, false);
 });

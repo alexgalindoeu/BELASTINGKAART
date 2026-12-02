@@ -6,7 +6,7 @@
 - **Year:** the PDF edition of the same list (`municipal-tax-rate-2026.pdf`, SHA-256 `051211d85f05367002c31ad1879b294af50b8c14119d2127451bc976bd5e1606`) is titled "Municipal tax rates (%) for tax assessment year 2026": income year 2025.
 - **Content:** 565 rows, one per municipality of the Statbel nomenclature (285 + 261 + 19), mergers of 2024-2025 included. Excel and PDF hold the same 565 values. In the text extracted from the PDF two blocks are shifted by one row, so only the Excel file is imported.
 - **Names:** Dutch in Flanders, French in Brussels, French or German in Wallonia. "Saint-Nicolas" is the Walloon municipality; Sint-Niklaas is listed in Dutch.
-- **Import:** `node tools/import_gemeentebelasting.mjs <file.xlsx> 2026 2026-12-01 <page>` → `params/2025/municipal.yaml`. Not exported to the website, not used in any calculation.
+- **Import:** `node tools/import_gemeentebelasting.mjs <file.xlsx> 2026 2026-12-01 <page>` → `params/2025/municipal.yaml`. Shown on the map with its year through `web/data/gemeentebelasting.json` (`npm run build:gemeentebelasting`); not used in any calculation.
 
 ## Assessment year 2027
 

@@ -19,7 +19,8 @@
 //     "bk:gemeente" event).
 //
 // Colour: neutral region tint until EVERY municipality drawn has an officially confirmed rate of the
-// aanvullende gemeentebelasting in parameters.json (RATE_PATH). Only then the diverging ramp
+// aanvullende gemeentebelasting in the data file (RATE_PATH) and the file states its assessment and income
+// year (data/gemeentebelasting.json); the legend and the tooltip always print that year. Only then the diverging ramp
 // (lower ← yours → higher) and the rate in the tooltip are shown. A single pending, provisional or
 // missing value keeps the whole map neutral.
 (function (root) {
@@ -30,6 +31,7 @@
       yours: "Jouw gemeente", you: "Jij", tapAgain: "Tik nog eens om deze gemeente als jouw gemeente te kiezen",
       chosen: (n, r) => `Jouw gemeente: ${n} (${r}).`, lower: "Lager tarief", higher: "Hoger tarief",
       rate: "Aanvullende gemeentebelasting", same: "Hetzelfde tarief als in", lowerThan: "lager dan in", higherThan: "hoger dan in",
+      year: (a, i) => `Tarieven aanslagjaar ${a} (inkomsten ${i}), FOD Financiën`, yearShort: a => `aanslagjaar ${a}`,
       pp: "procentpunt", notFound: q => `Geen gemeente gevonden voor „${q}”.`, all: "Heel de kaart",
       zoomed: n => `Ingezoomd op ${n}.`
     },
@@ -37,6 +39,7 @@
       yours: "Votre commune", you: "Vous", tapAgain: "Touchez à nouveau pour choisir cette commune comme la vôtre",
       chosen: (n, r) => `Votre commune : ${n} (${r}).`, lower: "Taux plus bas", higher: "Taux plus élevé",
       rate: "Taxe communale additionnelle", same: "Même taux qu’à", lowerThan: "de moins qu’à", higherThan: "de plus qu’à",
+      year: (a, i) => `Taux de l’exercice d’imposition ${a} (revenus ${i}), SPF Finances`, yearShort: a => `exercice ${a}`,
       pp: "point de pourcentage", notFound: q => `Aucune commune trouvée pour « ${q} ».`, all: "Toute la carte",
       zoomed: n => `Zoom sur ${n}.`
     }
@@ -53,6 +56,9 @@
     for (const k of RATE_PATH) node = node && node[k];
     return node && typeof node === "object" ? node : null;
   }
+  // A rate table is used only when the file says which assessment and income year it belongs to.
+  const yearOf = params => params && Number.isInteger(params.assessment_year) && Number.isInteger(params.income_year)
+    ? { assessment: params.assessment_year, income: params.income_year } : null;
   const rateOf = e => (e && Number.isFinite(Number(e.rate ?? e.value)) ? Number(e.rate ?? e.value) : NaN);
   // {active:true, rates:{nis:rate}} only when every municipality drawn has status "confirmed" and a number.
   function choropleth(kaart, table) {
@@ -97,7 +103,7 @@
   const pct = (v, lang) => (100 * v).toLocaleString(lang === "fr" ? "fr-BE" : "nl-BE", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + (lang === "fr" ? " %" : "%");
   function ariaLabel(kaart, m, state, lang, yours) {
     let s = `${nameOf(m, lang)}, ${regionName(kaart, m, lang)}`;
-    if (state.active) s += `: ${pct(state.rates[m.nis], lang)}`;
+    if (state.active) s += `: ${pct(state.rates[m.nis], lang)}${state.year ? ` (${T[lang].yearShort(state.year.assessment)})` : ""}`;
     if (m.nis === yours) s += ` (${T[lang].yours})`;
     return s;
   }
@@ -122,7 +128,8 @@
     const yoursGroup = `<span class="legend-group"><span class="legend-yours"></span>${t.yours}</span>`;
     if (state.active) {
       const steps = ["--m-g3", "--m-g2", "--m-g1", "--m-0", "--m-r1", "--m-r2", "--m-r3"];
-      return `<span class="legend-group">${t.lower}<span class="legend-ramp">${steps.map(s => `<span style="background:var(${s})"></span>`).join("")}</span>${t.higher}</span>${yoursGroup}`;
+      const year = state.year ? `<span class="legend-year">${esc(t.year(state.year.assessment, state.year.income))}</span>` : "";
+      return `<span class="legend-group">${t.lower}<span class="legend-ramp">${steps.map(s => `<span style="background:var(${s})"></span>`).join("")}</span>${t.higher}</span>${yoursGroup}${year}`;
     }
     return kaart.coverage.map(r => `<span class="legend-group"><span class="legend-ramp"><span style="background:var(${REGION_VAR[r]})"></span></span>${esc(kaart.regions[r].name[lang])}</span>`).join("") + yoursGroup;
   }
@@ -130,7 +137,7 @@
     const t = T[lang], st = prepare(kaart, state, yours);
     let h = `<b>${esc(nameOf(m, lang))}</b>${esc(regionName(kaart, m, lang))}`;
     if (st.active) {
-      h += `<br>${t.rate} ${pct(st.rates[m.nis], lang)}`;
+      h += `<br>${t.rate}${st.year ? ` (${t.yearShort(st.year.assessment)})` : ""} ${pct(st.rates[m.nis], lang)}`;
       const y = yours && kaart.municipalities.find(x => x.nis === yours);
       if (y && y.nis !== m.nis) {
         const d = st.rates[m.nis] - st.rates[y.nis];
@@ -178,7 +185,8 @@
     const kaart = await getJson(block.dataset.kaartSrc);
     let params = null;
     if (block.dataset.kaartParams) params = await getJson(block.dataset.kaartParams).catch(() => null);
-    const state = choropleth(kaart, rateTable(params));
+    const year = yearOf(params);
+    const state = year ? Object.assign(choropleth(kaart, rateTable(params)), { year }) : { active: false, reason: "no-year" };
     block.dataset.kaartState = state.active ? "rates" : "regions";
     const byNis = new Map(kaart.municipalities.map(m => [m.nis, m]));
     let yours = null;
@@ -319,7 +327,7 @@
     return { kaart, state };
   }
 
-  const api = { RATE_PATH, T, rateTable, choropleth, ramp, svgMarkup, legendMarkup, tipMarkup, ariaLabel, neighbour, search, mount };
+  const api = { RATE_PATH, T, rateTable, yearOf, choropleth, ramp, svgMarkup, legendMarkup, tipMarkup, ariaLabel, neighbour, search, mount };
   root.BKKaart = api;
   if (root.document && root.document.querySelectorAll) {
     const start = () => root.document.querySelectorAll("[data-kaart]").forEach(b => mount(b).catch(err => {

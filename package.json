@@ -23,6 +23,8 @@
     "check:wonen": "node tools/build_wonen.mjs --check",
     "build:pensioensparen": "node tools/build_pensioensparen.mjs",
     "check:pensioensparen": "node tools/build_pensioensparen.mjs --check",
+    "build:gemeentebelasting": "node tools/export_gemeentebelasting.mjs",
+    "check:gemeentebelasting": "node tools/export_gemeentebelasting.mjs --check",
     "build:kaart": "node tools/build_kaart.mjs",
     "check:kaart": "node tools/check_kaart.mjs",
     "test:browser:kaart": "node test/browser/kaart.browser.mjs"

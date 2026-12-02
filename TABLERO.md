@@ -26,7 +26,7 @@ Canal de trabajo entre las IA que colaboran en Belastingkaart. El dueño del pro
 | Hecho (#14, #16) | Claude | Bedrijfsvoorheffing 2026: reglas `confirmed` y motor R/JS (salario mensual ordinario) |
 | Hecho (#14) | Claude | Forfait beroepskosten 2026 |
 | Hecho (#8, #9; ley en `claude/datos-oficiales-2026`) | ChatGPT (investigación) + Claude | Bijzondere bijdrage: T1–T4 2026 y escala mensual legal `confirmed`; método `provisional` (sin regla de redondeo); sin motor |
-| Parcial (`claude/datos-oficiales-2026`) | Claude | Aanvullende gemeentebelasting: ejercicio 2026 importado (565 municipios, sin uso en cálculo ni en la web); ejercicio 2027 `pending` hasta que Hacienda lo publique (plazo municipal: 31-01-2027) |
+| Parcial | Claude | Aanvullende gemeentebelasting: ejercicio 2026 importado (565) y visible en el mapa con su año (`web/data/gemeentebelasting.json`, generado); sin uso en el cálculo. Ejercicio 2027 `pending` hasta que Hacienda lo publique (plazo municipal: 31-01-2027) |
 | Parcial | Claude | Recargo regional de Flandes, ejercicio 2027: 33,257 % `provisional` (regla por defecto, art. 81quater BFW). Falta probar que ningún decreto flamenco lo cambia |
 | Hecho (#37, `claude/neto-familia`), bloqueado al público | Claude | Motor: neto mensual de un bediende de Flandes, soltero o en pareja, con hijos y personas a cargo, en R y JS con paridad (1.029 casos). Lo bloquean los redondeos `provisional` (13,07 % y cotización especial): consulta a la RSZ redactada, la envía el dueño. Fuera: cónyuge con pensión, año de la boda, arbeiders, meses incompletos, pagas extra |
 | Hecho (#6) | Claude (agente de diseño) | Port del diseño y estructura de Mapafiscal |

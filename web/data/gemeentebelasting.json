@@ -1,0 +1,2273 @@
+{
+ "generated_from": "params/2025/municipal.yaml",
+ "income_year": 2025,
+ "assessment_year": 2026,
+ "source_name": "FOD Financiën / SPF Finances",
+ "source_url": "https://fin.belgium.be/nl/particulieren/belastingaangifte/aanslagbiljet/gemeentebelasting",
+ "retrieved_at": "2026-12-01",
+ "unit": "fraction_of_total_tax",
+ "municipal_surcharge": {
+  "municipalities": {
+   "11001": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "11002": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "11004": {
+    "status": "confirmed",
+    "rate": 0.071
+   },
+   "11005": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "11008": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "11009": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "11013": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "11016": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "11018": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "11021": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "11022": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "11023": {
+    "status": "confirmed",
+    "rate": 0.055
+   },
+   "11024": {
+    "status": "confirmed",
+    "rate": 0.057
+   },
+   "11025": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "11029": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "11030": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "11035": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "11037": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "11038": {
+    "status": "confirmed",
+    "rate": 0.068
+   },
+   "11039": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "11040": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "11044": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "11050": {
+    "status": "confirmed",
+    "rate": 0.055
+   },
+   "11052": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "11053": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "11054": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "11055": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "11057": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "12002": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "12005": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "12007": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "12009": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "12014": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "12021": {
+    "status": "confirmed",
+    "rate": 0.072
+   },
+   "12025": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "12026": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "12029": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "12035": {
+    "status": "confirmed",
+    "rate": 0.071
+   },
+   "12040": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "12041": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "13001": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "13002": {
+    "status": "confirmed",
+    "rate": 0.072
+   },
+   "13003": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "13004": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "13006": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "13008": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "13010": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "13011": {
+    "status": "confirmed",
+    "rate": 0.072
+   },
+   "13012": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "13013": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "13014": {
+    "status": "confirmed",
+    "rate": 0.057
+   },
+   "13016": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "13017": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "13019": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "13021": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "13023": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "13025": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "13029": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "13031": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "13035": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "13036": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "13037": {
+    "status": "confirmed",
+    "rate": 0.074
+   },
+   "13040": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "13044": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "13046": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "13049": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "13053": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "21001": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "21002": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "21003": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "21004": {
+    "status": "confirmed",
+    "rate": 0.049
+   },
+   "21005": {
+    "status": "confirmed",
+    "rate": 0.058
+   },
+   "21006": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "21007": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "21008": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "21009": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "21010": {
+    "status": "confirmed",
+    "rate": 0.074
+   },
+   "21011": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "21012": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "21013": {
+    "status": "confirmed",
+    "rate": 0.063
+   },
+   "21014": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "21015": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "21016": {
+    "status": "confirmed",
+    "rate": 0.056
+   },
+   "21017": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "21018": {
+    "status": "confirmed",
+    "rate": 0.054
+   },
+   "21019": {
+    "status": "confirmed",
+    "rate": 0.057
+   },
+   "23002": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "23003": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "23009": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "23016": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "23025": {
+    "status": "confirmed",
+    "rate": 0.074
+   },
+   "23027": {
+    "status": "confirmed",
+    "rate": 0.071
+   },
+   "23033": {
+    "status": "confirmed",
+    "rate": 0.068
+   },
+   "23038": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "23039": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "23044": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "23045": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "23047": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "23050": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "23052": {
+    "status": "confirmed",
+    "rate": 0.071
+   },
+   "23060": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "23062": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "23064": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "23077": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "23081": {
+    "status": "confirmed",
+    "rate": 0.067
+   },
+   "23086": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "23088": {
+    "status": "confirmed",
+    "rate": 0.072
+   },
+   "23094": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "23096": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "23097": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "23098": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "23099": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "23100": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "23101": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "23102": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "23103": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "23104": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "23105": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "23106": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "24001": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "24007": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "24008": {
+    "status": "confirmed",
+    "rate": 0.076
+   },
+   "24009": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "24011": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "24014": {
+    "status": "confirmed",
+    "rate": 0.072
+   },
+   "24016": {
+    "status": "confirmed",
+    "rate": 0.076
+   },
+   "24020": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "24028": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "24033": {
+    "status": "confirmed",
+    "rate": 0.067
+   },
+   "24038": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "24041": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "24043": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "24045": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "24048": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "24054": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "24055": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "24059": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "24062": {
+    "status": "confirmed",
+    "rate": 0.067
+   },
+   "24066": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "24086": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "24094": {
+    "status": "confirmed",
+    "rate": 0.068
+   },
+   "24104": {
+    "status": "confirmed",
+    "rate": 0.067
+   },
+   "24107": {
+    "status": "confirmed",
+    "rate": 0.086
+   },
+   "24109": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "24130": {
+    "status": "confirmed",
+    "rate": 0.083
+   },
+   "24133": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "24134": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "24135": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "24137": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "25005": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "25014": {
+    "status": "confirmed",
+    "rate": 0.055
+   },
+   "25015": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25018": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25023": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25031": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25037": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "25043": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25044": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "25048": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "25050": {
+    "status": "confirmed",
+    "rate": 0.066
+   },
+   "25068": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "25072": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "25084": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "25091": {
+    "status": "confirmed",
+    "rate": 0.066
+   },
+   "25105": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25107": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25110": {
+    "status": "confirmed",
+    "rate": 0.057
+   },
+   "25112": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "25117": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25118": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "25119": {
+    "status": "confirmed",
+    "rate": 0.058
+   },
+   "25120": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "25121": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "25122": {
+    "status": "confirmed",
+    "rate": 0.083
+   },
+   "25123": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "25124": {
+    "status": "confirmed",
+    "rate": 0.084
+   },
+   "31003": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "31004": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "31005": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "31006": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "31012": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "31022": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "31033": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "31040": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "31042": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "31043": {
+    "status": "confirmed",
+    "rate": 0
+   },
+   "32003": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "32006": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "32010": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "32011": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "32030": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "33011": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "33016": {
+    "status": "confirmed",
+    "rate": 0.09
+   },
+   "33021": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "33029": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "33037": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "33039": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "33040": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "33041": {
+    "status": "confirmed",
+    "rate": 0.074
+   },
+   "34002": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "34003": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "34009": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "34013": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "34022": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "34023": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "34025": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "34027": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "34040": {
+    "status": "confirmed",
+    "rate": 0.068
+   },
+   "34041": {
+    "status": "confirmed",
+    "rate": 0.068
+   },
+   "34042": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "34043": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "35002": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "35005": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "35006": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "35011": {
+    "status": "confirmed",
+    "rate": 0.03
+   },
+   "35013": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "35014": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "35029": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "36006": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "36007": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "36008": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "36010": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "36011": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "36012": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "36015": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "36019": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "37002": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "37010": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "37011": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "37017": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "37020": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "37021": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "37022": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "38002": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "38008": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "38014": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "38016": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "38025": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "41002": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "41011": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "41018": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "41024": {
+    "status": "confirmed",
+    "rate": 0.072
+   },
+   "41027": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "41034": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "41048": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "41063": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "41081": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "41082": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "42003": {
+    "status": "confirmed",
+    "rate": 0.076
+   },
+   "42004": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "42006": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "42008": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "42010": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "42011": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "42023": {
+    "status": "confirmed",
+    "rate": 0.074
+   },
+   "42025": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "42026": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "42028": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "43002": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "43005": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "43007": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "43010": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "43014": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "43018": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "44013": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "44019": {
+    "status": "confirmed",
+    "rate": 0.074
+   },
+   "44020": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "44021": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "44052": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "44064": {
+    "status": "confirmed",
+    "rate": 0.055
+   },
+   "44081": {
+    "status": "confirmed",
+    "rate": 0.059
+   },
+   "44083": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "44084": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "44085": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "44086": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "44087": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "44088": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "45035": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "45041": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "45059": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "45060": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "45061": {
+    "status": "confirmed",
+    "rate": 0.081
+   },
+   "45062": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "45063": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "45064": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "45065": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "45068": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "46020": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "46021": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "46024": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "46025": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "46029": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "46030": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "51004": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "51008": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "51009": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "51012": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "51014": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "51017": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "51019": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "51065": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "51067": {
+    "status": "confirmed",
+    "rate": 0.082
+   },
+   "51068": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "51069": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "52010": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "52011": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "52012": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "52015": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "52018": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "52021": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "52022": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "52025": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "52048": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "52055": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "52074": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "52075": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "53014": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "53020": {
+    "status": "confirmed",
+    "rate": 0.084
+   },
+   "53028": {
+    "status": "confirmed",
+    "rate": 0.086
+   },
+   "53039": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "53044": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "53046": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "53053": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "53065": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "53068": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "53070": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "53082": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "53083": {
+    "status": "confirmed",
+    "rate": 0.082
+   },
+   "53084": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "55004": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "55035": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "55040": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "55050": {
+    "status": "confirmed",
+    "rate": 0.076
+   },
+   "55085": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "55086": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "56001": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "56005": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "56016": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "56022": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "56029": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "56044": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "56049": {
+    "status": "confirmed",
+    "rate": 0.081
+   },
+   "56051": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "56078": {
+    "status": "confirmed",
+    "rate": 0.084
+   },
+   "56086": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "56088": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "57003": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "57018": {
+    "status": "confirmed",
+    "rate": 0.082
+   },
+   "57027": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "57062": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "57064": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "57072": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "57081": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "57093": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "57094": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "57095": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "57096": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "57097": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "58001": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "58002": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "58003": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "58004": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "61003": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "61010": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "61012": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "61019": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "61024": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "61028": {
+    "status": "confirmed",
+    "rate": 0.082
+   },
+   "61031": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "61039": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "61041": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "61043": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "61048": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "61063": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "61068": {
+    "status": "confirmed",
+    "rate": 0.084
+   },
+   "61072": {
+    "status": "confirmed",
+    "rate": 0.084
+   },
+   "61079": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "61080": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "61081": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "62003": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62006": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62009": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62011": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "62015": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62022": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "62026": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "62027": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "62032": {
+    "status": "confirmed",
+    "rate": 0.081
+   },
+   "62038": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62051": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62060": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "62063": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "62079": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "62093": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62096": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62099": {
+    "status": "confirmed",
+    "rate": 0.084
+   },
+   "62100": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62108": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "62118": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "62119": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "62120": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "62121": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "62122": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "63001": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "63003": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "63004": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "63012": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "63013": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "63020": {
+    "status": "confirmed",
+    "rate": 0.082
+   },
+   "63023": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "63035": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "63038": {
+    "status": "confirmed",
+    "rate": 0.068
+   },
+   "63040": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "63045": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "63046": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "63048": {
+    "status": "confirmed",
+    "rate": 0.068
+   },
+   "63049": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "63057": {
+    "status": "confirmed",
+    "rate": 0.072
+   },
+   "63058": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "63061": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "63067": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "63072": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "63073": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "63075": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "63076": {
+    "status": "confirmed",
+    "rate": 0.071
+   },
+   "63079": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "63080": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "63084": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "63086": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "63087": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "63088": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "63089": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "64008": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "64015": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "64021": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "64023": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "64025": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "64029": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "64034": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "64047": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "64056": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "64063": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "64065": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "64074": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "64075": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "64076": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "71002": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "71004": {
+    "status": "confirmed",
+    "rate": 0.076
+   },
+   "71011": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "71016": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "71017": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "71020": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "71024": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "71034": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "71037": {
+    "status": "confirmed",
+    "rate": 0.067
+   },
+   "71045": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "71053": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "71066": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "71067": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "71070": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "71071": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "71072": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "72003": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "72004": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "72018": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "72020": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "72021": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "72030": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "72037": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "72038": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "72039": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "72041": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "72042": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "72043": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "73001": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "73022": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "73028": {
+    "status": "confirmed",
+    "rate": 0.05
+   },
+   "73042": {
+    "status": "confirmed",
+    "rate": 0.069
+   },
+   "73066": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "73098": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "73107": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "73109": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "73110": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "73111": {
+    "status": "confirmed",
+    "rate": 0.071
+   },
+   "81001": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "81003": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "81004": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "81013": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "81015": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "82009": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "82014": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "82032": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "82036": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "82037": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "82038": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "82039": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "83012": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "83013": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "83028": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "83031": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "83034": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "83040": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "83044": {
+    "status": "confirmed",
+    "rate": 0.077
+   },
+   "83049": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "83055": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "84009": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "84010": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "84016": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "84029": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "84033": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "84035": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "84043": {
+    "status": "confirmed",
+    "rate": 0.073
+   },
+   "84050": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "84059": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "84068": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "84075": {
+    "status": "confirmed",
+    "rate": 0.078
+   },
+   "84077": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "85007": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "85009": {
+    "status": "confirmed",
+    "rate": 0.07
+   },
+   "85011": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "85024": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "85026": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "85034": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "85039": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "85045": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "85046": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "85047": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "91005": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "91013": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "91015": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "91030": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "91034": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "91054": {
+    "status": "confirmed",
+    "rate": 0.065
+   },
+   "91059": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "91064": {
+    "status": "confirmed",
+    "rate": 0.088
+   },
+   "91072": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "91103": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "91114": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "91120": {
+    "status": "confirmed",
+    "rate": 0.079
+   },
+   "91141": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "91142": {
+    "status": "confirmed",
+    "rate": 0.082
+   },
+   "91143": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "92003": {
+    "status": "confirmed",
+    "rate": 0.086
+   },
+   "92006": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "92035": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "92045": {
+    "status": "confirmed",
+    "rate": 0.083
+   },
+   "92048": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "92054": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "92087": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "92094": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "92097": {
+    "status": "confirmed",
+    "rate": 0.083
+   },
+   "92101": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "92114": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "92137": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "92138": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "92140": {
+    "status": "confirmed",
+    "rate": 0.06
+   },
+   "92141": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "92142": {
+    "status": "confirmed",
+    "rate": 0.076
+   },
+   "93010": {
+    "status": "confirmed",
+    "rate": 0.075
+   },
+   "93014": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "93018": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "93022": {
+    "status": "confirmed",
+    "rate": 0.085
+   },
+   "93056": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "93088": {
+    "status": "confirmed",
+    "rate": 0.08
+   },
+   "93090": {
+    "status": "confirmed",
+    "rate": 0.085
+   }
+  }
+ }
+}

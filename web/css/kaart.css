@@ -71,9 +71,11 @@
 /* ---- legend and hint ------------------------------------------------------- */
 .cover-map .legend { margin-top: 8px; }
 .legend { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; color: var(--ink-2); }
+.legend-year { flex-basis: 100%; color: var(--ink-3); }
 .legend-group { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .legend-ramp { display: flex; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
 .legend-ramp span { width: 28px; height: 12px; }
+@media (max-width: 480px) { .legend-ramp span { width: 18px; } .legend-group { flex-wrap: wrap; white-space: normal; } }
 .legend-yours { width: 14px; height: 12px; border-radius: 3px; background: var(--m-tu); display: inline-block; box-shadow: 0 0 0 1.5px var(--ink); }
 
 /* ---- full-page map: search, live status and the list alternative ------------ */
