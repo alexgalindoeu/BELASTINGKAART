@@ -91,9 +91,9 @@ main:focus { outline: none; }
 .appbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 92%, transparent);
   -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 .appbar-in { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); height: 60px; display: flex; align-items: center; gap: 28px; }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); flex: none; }
+.brand { display: flex; align-items: baseline; gap: 1px; text-decoration: none; color: var(--ink); flex: none; }
 .brand:hover { color: var(--ink); }
-.brand-icon { width: 30px; height: 24.4px; flex: none; overflow: visible; }
+.brand-icon { width: 30px; height: 24.4px; flex: none; align-self: center; overflow: visible; transform: translateY(-1px); }
 .brand-icon .p { fill: var(--brand); transform-box: fill-box; transition: transform var(--dur-slow) var(--ease); }
 .brand-icon .p2 { fill: var(--accent); transform-box: fill-box; transition: transform var(--dur-slow) var(--ease); }
 .brand:is(:hover, :focus-visible) .brand-icon .p2 { transform: translateX(8%); }

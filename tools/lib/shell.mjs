@@ -82,7 +82,8 @@ export function markForeignTitles(html, lang) {
 // Everything a page gets from the shared shell besides nav and footer (used by every generator
 // and by tools/apply_shell.mjs, so their --check modes agree).
 export const finalizePage = (html, lang) => markForeignTitles(fixLangSwitch(html, lang), lang)
-  .replace(/<svg class="brand-icon"[^>]*>[\s\S]*?<\/svg>/g, BRAND_SVG);
+  .replace(/<svg class="brand-icon"[^>]*>[\s\S]*?<\/svg>/g, BRAND_SVG)
+  .replaceAll('<span class="brand-name">Belastingkaart</span>', '<span class="brand-name"><span class="sr-only">B</span>elastingkaart</span>');
 
 // Static header nav (the no-JavaScript fallback of js/ui.js), from MENU.NAV.
 export function navHtml(lang, route) {
