@@ -24,6 +24,7 @@ dhp_not_modelled <- function(input) {
       out <- c(out, paste(k, "must be stated as a non-negative integer"))
   }
   for (k in DHP_FLAGS) if (!isTRUE(input[[k]]) && !isFALSE(input[[k]])) out <- c(out, paste(k, "must be stated as true or false"))
+  if (!length(out) && input$children_disabled > input$children) out <- c(out, "children_disabled cannot exceed children (a disabled child is one of the children)")
   if (!length(out) && input$children + input$children_disabled > 12) out <- c(out, "more than 12 children (nr. 54 table ends at 12)")
   out
 }

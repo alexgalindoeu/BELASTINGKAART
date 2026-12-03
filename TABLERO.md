@@ -38,7 +38,7 @@ Canal de trabajo entre las IA que colaboran en Belastingkaart. El dueño del pro
 | Pendiente | — | PR #26 (Pensioenen): en conflicto con `main` |
 | Decisión del dueño (más tarde) | — | Dirección de contacto pública |
 | Decisión del dueño | — | Activar la CI en `push`/`pull_request` (hoy solo `workflow_dispatch`) |
-| En curso (`claude/pagas-extra`) | Claude | Pagas extra 2026: tablas de retención de Bijlage III nrs. 53-57 cargadas (método `provisional`); falta la cotización de la RSZ sobre la paga doble y el motor interno. Hecho además: la retención mensual coincide con los simuladores oficiales de Hacienda en 15.000+ casos. Los decretos del paso al euro no resuelven el redondeo de la cotización especial |
+| Hecho (`claude/paga-doble`) | Claude | Paga doble de vacaciones 2026 (bediende, sector privado): retención RSZ del 13,07 % confirmada y motor interno R/JS con 677 casos independientes; bloqueado al público mientras el método de Bijlage III nrs. 53-57 siga `provisional`. Pendiente: prima de fin de año. Hecho además: la retención mensual coincide con los simuladores oficiales de Hacienda en 15.000+ casos. Los decretos del paso al euro no resuelven el redondeo de la cotización especial |
 
 ## Conversación
 

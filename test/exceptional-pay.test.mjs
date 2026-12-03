@@ -36,3 +36,54 @@ test('the method stays provisional: the base of the rate is not defined by Bijla
   assert.equal(ex.method.value.base_after_social_withholdings, null);
   assert.equal(data.calculation_status, 'blocked_until_all_required_parameters_confirmed');
 });
+
+// --- Internal engine for the double holiday pay (BKTaxEngine.exceptionalPay), never used by a page.
+const vm = await import('node:vm');
+const ctx = { window: {} };
+vm.runInNewContext(await readFile(new URL('../web/js/tax-engine.js', import.meta.url), 'utf8'), ctx);
+const dhp = ctx.window.BKTaxEngine.exceptionalPay.doubleHolidayPay;
+const fxd = JSON.parse(await readFile(new URL('./fixtures/double_holiday_pay_cases.json', import.meta.url), 'utf8'));
+const dIn = (c, x = {}) => ({ ...fxd.base, ...c.input, ...x });
+const dSample = fxd.cases.find(c => c.name.startsWith('2026-11-30 monthly 3500.00 {}'));
+
+test('double holiday pay: JS matches the independent fixture to the cent, step by step', () => {
+  assert.ok(fxd.cases.length >= 600);
+  for (const k of ['nr57_no_withholding', 'child_exemption', 'child_reduction'])
+    assert.ok(fxd.cases.some(c => c.expected[k] > 0), 'fixture covers ' + k);
+  for (const c of fxd.cases) {
+    const r = dhp(dIn(c, { allow_provisional: true }), data);
+    assert.equal(r.status, 'provisional', c.name);
+    const got = Object.fromEntries(r.steps.map(s => [s.id, s.value]));
+    assert.deepEqual(Object.keys(got).sort(), Object.keys(c.expected).sort(), c.name);
+    for (const [k, e] of Object.entries(c.expected)) assert.ok(Math.abs(got[k] - e) < 1e-9, `${c.name} ${k}: ${got[k]} != ${e}`);
+    assert.ok(Math.abs(got.special_employee_deduction + got.withholding + got.net - c.input.amount) < 1e-6, c.name + ' adds up');
+  }
+});
+
+test('double holiday pay: sample 3500/month, 3220 holiday pay', () => {
+  assert.deepEqual(dSample.expected, { double_holiday_pay: 3220, special_employee_deduction: 420.85, annual_normal_gross: 42000,
+    rate: 0.4239, child_exemption: 0, taxable_base: 2799.15, child_reduction: 0, withholding: 1186.56, net: 1612.59 });
+});
+
+test('double holiday pay: the public call is blocked only by the provisional method', () => {
+  const r = dhp(dIn(dSample), data);
+  assert.equal(r.status, 'blocked'); assert.equal(r.net, null); assert.equal(r.steps.length, 0);
+  assert.deepEqual([...r.missing], ['exceptional pay method']);
+  const ok = structuredClone(data); ok.payroll.exceptional_pay_withholding.method.status = 'confirmed';
+  const c = dhp(dIn(dSample), ok);
+  assert.equal(c.status, 'confirmed'); assert.equal(c.net, 1612.59);
+  for (const [path, label] of [[['social_security', 'employee_contribution', 'double_holiday_pay_deduction'], 'double holiday pay deduction'],
+    [['payroll', 'exceptional_pay_withholding', 'periods', '2026_11'], 'exceptional pay period']]) {
+    const x = structuredClone(data); path.reduce((o, k) => o[k], x).status = 'pending';
+    assert.ok(dhp(dIn(dSample, { allow_provisional: true }), x).missing.includes(label), label);
+  }
+  assert.equal(dhp(dIn(dSample, { allow_provisional: true, pay_date: '2027-01-04' }), data).status, 'blocked');
+});
+
+test('double holiday pay: other profiles are not modelled and bad amounts throw', () => {
+  for (const [k, v] of [['category', 'arbeiders'], ['private_sector', false], ['resident', false], ['spouse_situation', 'x'],
+    ['children', -1], ['children', 1.5], ['single_parent', 'no'], ['children', 13], ['children_disabled', 2]])
+    assert.equal(dhp(dIn(dSample, { allow_provisional: true, [k]: v }), data).status, 'not_modelled', k);
+  for (const k of ['amount', 'normal_monthly_gross']) for (const v of [0, -1, NaN, Infinity, '3220', 3220.001])
+    assert.throws(() => dhp(dIn(dSample, { [k]: v }), data), new RegExp(k));
+});

@@ -545,6 +545,7 @@
     if (!DHP_SPOUSE.includes(input.spouse_situation)) out.push("spouse_situation is not modelled");
     for (const k of DHP_COUNTS) if (!Number.isInteger(input[k]) || input[k] < 0) out.push(k + " must be stated as a non-negative integer");
     for (const k of DHP_FLAGS) if (typeof input[k] !== "boolean") out.push(k + " must be stated as true or false");
+    if (!out.length && input.children_disabled > input.children) out.push("children_disabled cannot exceed children (a disabled child is one of the children)");
     if (!out.length && input.children + input.children_disabled > 12) out.push("more than 12 children (nr. 54 table ends at 12)");
     return out;
   }
