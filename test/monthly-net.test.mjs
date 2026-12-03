@@ -38,6 +38,13 @@ test('the public call is blocked without any amount, and only the special-contri
   assert.equal(engine.calculate().status, 'blocked');
 });
 
+test('ordinary contribution rounds half a cent upward (cases by Codex; 3050 x 13,07 % = 398,635)', () => {
+  for (const [gross, expected] of [[1187.04, 155.15], [2015, 263.36], [3049.99, 398.63], [3050, 398.64], [3050.01, 398.64]]) {
+    const r = calc(internal({ gross_monthly: gross }), data);
+    assert.equal(r.steps.find(s => s.id === 'contribution_before_bonus').value, expected, String(gross));
+  }
+});
+
 test('a pending parameter blocks even the internal call; everything confirmed gives "confirmed"', () => {
   const paths = [p => p.social_security.employee_contribution.rate, p => p.social_security.employee_contribution.amount_rounding,
     p => p.social_security.employee_contribution.work_bonus.method_full_month_bediende,

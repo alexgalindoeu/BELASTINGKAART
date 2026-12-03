@@ -172,7 +172,7 @@
         "retrieved_at": "2026-12-03",
         "unit": "method",
         "rounding": "half-up to the eurocent (VBA Format \"0.00\")",
-        "notes": "The official RSZ macro for the monthly work-bonus reduction ('calculez, par mois, la réduction des cotisations personnelles à appliquer', technical library for employers) computes the personal contribution due as Round(Round(wage x worker factor) x 0,1307), where Round is CDbl(Format(Number, \"0.00\")): arithmetic rounding to the cent, 0,005 upwards. Source read from the file itself on 2026-12-03 (sha256 e95a5507e87d855d948d9f628b4d55e1257afd55353174e86d7ac14bcbd33107); lead found by ChatGPT (Codex). Consistent with the RSZ worked examples (263,36 = 13,07% of 2.015; 188,58 = 13,07% of 1.442,88). The quarterly DmfA declaration is separate."
+        "notes": "The official RSZ macro for the monthly work-bonus reduction ('calculez, par mois, la réduction des cotisations personnelles à appliquer', technical library for employers) computes the personal contribution due as Round(Round(wage x worker factor) x 0,1307), where Round is CDbl(Format(Number, \"0.00\")): arithmetic rounding to the cent, 0,005 upwards. Source read from the file itself on 2026-12-03 (sha256 e95a5507e87d855d948d9f628b4d55e1257afd55353174e86d7ac14bcbd33107); lead found by ChatGPT (Codex). Consistent with the RSZ worked examples (263,36 = 13,07% of 2.015; 188,58 = 13,07% of 1.442,88). The quarterly DmfA declaration is separate. More context (BOSA payroll manual for federal contractual staff, not used as a source for the private sector): docs/sources/employee_contribution_rounding_2026.md."
       },
       "work_bonus": {
         "method": {

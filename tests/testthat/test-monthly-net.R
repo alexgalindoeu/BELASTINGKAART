@@ -21,6 +21,16 @@ testthat::test_that("the public call is blocked without amounts; only the specia
   testthat::expect_identical(r$missing, "special contribution method")
 })
 
+testthat::test_that("the ordinary contribution rounds half a cent upward (cases by Codex)", {
+  cases <- c(`1187.04` = 155.15, `2015` = 263.36, `3049.99` = 398.63, `3050` = 398.64, `3050.01` = 398.64)
+  for (gross in names(cases)) {
+    input <- mn_input(mn_sample, gross_monthly = as.numeric(gross), allow_provisional = TRUE)
+    result <- calculate_monthly_net(input, mn_params)
+    step <- Filter(function(s) s$id == "contribution_before_bonus", result$steps)[[1L]]
+    testthat::expect_equal(step$value, cases[[gross]], label = gross)
+  }
+})
+
 testthat::test_that("a pending parameter blocks the internal call and full confirmation unblocks the public one", {
   paths <- list(c("social_security", "employee_contribution", "rate"), c("social_security", "employee_contribution", "amount_rounding"),
     c("social_security", "employee_contribution", "work_bonus", "method_full_month_bediende"),
