@@ -159,19 +159,20 @@
       },
       "amount_rounding": {
         "value": "half_up_eurocent_per_month",
-        "status": "provisional",
+        "status": "confirmed",
         "jurisdiction": "federal",
         "income_year": 2026,
         "assessment_year": null,
         "effective_from": "2026-01-01",
         "effective_to": "2026-12-31",
         "source_name": "RSZ / ONSS",
-        "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html",
-        "source_title": "Administratieve instructies RSZ 2026/3 — Werkbonus, rekenvoorbeelden",
-        "retrieved_at": "2026-12-01",
+        "source_url": "https://www.socialsecurity.be/site_fr/employer/applics/dmfa/documents/doc/cotpersbij.docm?v=6",
+        "source_title": "Macro werkbonus / bonus à l'emploi (cotpersbij.docm), version 2026.05.a of 30/04/2026, class clsWORKBONUS, property CEILING",
+        "page_url": "https://www.socialsecurity.be/site_fr/employer/general/techlib.htm",
+        "retrieved_at": "2026-12-03",
         "unit": "method",
-        "rounding": "no explicit rule found",
-        "notes": "Rounding of the monthly contribution amount. Only the worked examples show it ('263,36 EUR (=13,07% van 2.015)'; '188,58 EUR, nl. 13,07% van 1442,88'); neither is a half-cent case and no rule states it (KB 28.11.1969, law of 29.06.1981 and RSZ 2026/4 searched). Provisional: it blocks any public net amount."
+        "rounding": "half-up to the eurocent (VBA Format \"0.00\")",
+        "notes": "The official RSZ macro for the monthly work-bonus reduction ('calculez, par mois, la réduction des cotisations personnelles à appliquer', technical library for employers) computes the personal contribution due as Round(Round(wage x worker factor) x 0,1307), where Round is CDbl(Format(Number, \"0.00\")): arithmetic rounding to the cent, 0,005 upwards. Source read from the file itself on 2026-12-03 (sha256 e95a5507e87d855d948d9f628b4d55e1257afd55353174e86d7ac14bcbd33107); lead found by ChatGPT (Codex). Consistent with the RSZ worked examples (263,36 = 13,07% of 2.015; 188,58 = 13,07% of 1.442,88). The quarterly DmfA declaration is separate."
       },
       "work_bonus": {
         "method": {

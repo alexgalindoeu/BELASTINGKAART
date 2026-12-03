@@ -14,11 +14,11 @@ testthat::test_that("R matches the independent fixture to the cent, step by step
   }
 })
 
-testthat::test_that("the public call is blocked without amounts; only the two roundings are missing", {
+testthat::test_that("the public call is blocked without amounts; only the special-contribution method is missing", {
   r <- calculate_monthly_net(mn_input(mn_sample), mn_params)
   testthat::expect_identical(r$status, "blocked")
   testthat::expect_null(r$net); testthat::expect_length(r$steps, 0)
-  testthat::expect_identical(r$missing, c("rounding of the employee contribution", "special contribution method"))
+  testthat::expect_identical(r$missing, "special contribution method")
 })
 
 testthat::test_that("a pending parameter blocks the internal call and full confirmation unblocks the public one", {
@@ -67,7 +67,7 @@ testthat::test_that("couples: definition of the spouse, excluded wages and the j
   testthat::expect_identical(run(spouse_income_kind = "pension")$status, "not_modelled")
   for (g in c(1945.38, 2000, 2045.37)) testthat::expect_identical(run(gross_monthly = g)$status, "not_modelled")
   for (g in c(1945.37, 2045.38)) testthat::expect_identical(run(gross_monthly = g)$status, "provisional")
-  testthat::expect_identical(run(allow_provisional = FALSE)$missing, c("rounding of the employee contribution", "special contribution method"))
+  testthat::expect_identical(run(allow_provisional = FALSE)$missing, "special contribution method")
   validate_parameter_provenance(mn_params$payroll$special_social_security_contribution$method_joint_constant_quarter, "joint")
 })
 
