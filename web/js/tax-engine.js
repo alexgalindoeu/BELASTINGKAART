@@ -530,6 +530,78 @@
     return { status: provisional ? "provisional" : "confirmed", net, steps, missing: [], not_modelled: [] };
   }
 
+  // --- Double holiday pay of a private-sector bediende. Mirrors R/13_exceptional_pay.R; no page uses it.
+  // Assumptions (provisional method): annual normal gross = 12 x normal monthly gross before social
+  // withholdings; the percentage applies after the 13,07 % deduction; nr. 57 tests the twelfth of
+  // (annual normal gross + holiday pay) with the monthly rules, ordinary 13,07 %, no work bonus.
+  const DHP_SPOUSE = ["single", "spouse_with_income", "spouse_other_income_le_290", "spouse_no_income"];
+  const DHP_COUNTS = ["children", "children_disabled", "dependents_66_care", "other_dependents", "other_dependents_disabled"];
+  const DHP_FLAGS = ["single_parent", "self_disabled", "spouse_disabled", "both_spouses_66"];
+
+  function dhpNotModelled(input) {
+    const out = [];
+    for (const [k, v] of Object.entries({ category: "bedienden", private_sector: true, resident: true }))
+      if (input[k] !== v) out.push(`${k} must be '${v}' (only profile modelled)`);
+    if (!DHP_SPOUSE.includes(input.spouse_situation)) out.push("spouse_situation is not modelled");
+    for (const k of DHP_COUNTS) if (!Number.isInteger(input[k]) || input[k] < 0) out.push(k + " must be stated as a non-negative integer");
+    for (const k of DHP_FLAGS) if (typeof input[k] !== "boolean") out.push(k + " must be stated as true or false");
+    if (!out.length && input.children + input.children_disabled > 12) out.push("more than 12 children (nr. 54 table ends at 12)");
+    return out;
+  }
+
+  function calculateDoubleHolidayPay(input, parameters) {
+    const none = { net: null, steps: [] };
+    const nm = dhpNotModelled(input);
+    if (nm.length) return { status: "not_modelled", ...none, missing: [], not_modelled: nm };
+    for (const k of ["amount", "normal_monthly_gross"]) {
+      const x = input[k];
+      if (typeof x !== "number" || !Number.isFinite(x) || x <= 0) throw new RangeError(k + " must be positive and finite");
+      if (Math.abs(x * 100 - Math.round(x * 100)) > 1e-6) throw new RangeError(k + " must be in whole cents");
+    }
+    if (!input.pay_date) throw new Error("pay_date is required to select the period");
+    const ec = parameters?.social_security?.employee_contribution;
+    const ex = parameters?.payroll?.exceptional_pay_withholding, w = parameters?.payroll?.professional_withholding;
+    let exp = null, bvp = null;
+    try { bvp = bvPeriod(w, input.pay_date); } catch { bvp = null; }
+    if (bvp) for (const [k, p] of Object.entries(ex?.periods ?? {}))
+      if (input.pay_date >= String(p.effective_from) && input.pay_date <= String(p.effective_to)) exp = { ...p, key: k };
+    const chain = [["double holiday pay deduction", ec?.double_holiday_pay_deduction], ["rounding of the employee contribution", ec?.amount_rounding],
+      ["employee rate", ec?.rate], ["exceptional pay method", ex?.method], ["exceptional pay period", exp],
+      ["withholding method", w?.method], ["withholding period", bvp]];
+    const ok = ["confirmed", ...(input.allow_provisional === true ? ["provisional"] : [])];
+    const missing = chain.filter(([, p]) => !p || p.value == null || !ok.includes(p.status)).map(([k]) => k);
+    if (missing.length) return { status: "blocked", ...none, missing, not_modelled: [] };
+    const steps = [];
+    const add = (id, value, rule) => { steps.push({ id, value, rule }); return value; };
+    const v = exp.value;
+    const amount = add("double_holiday_pay", input.amount, "input");
+    const social = add("special_employee_deduction", roundHalfUp(ec.double_holiday_pay_deduction.value * amount), "RSZ: 13,07 % on the double holiday pay");
+    const annual = add("annual_normal_gross", roundHalfUp(12 * input.normal_monthly_gross), "assumption: 12 x normal monthly gross (nr. 53)");
+    const twelfth = roundHalfUp((annual + amount) / 12);
+    const fam = Object.fromEntries(["spouse_situation", ...DHP_COUNTS, ...DHP_FLAGS].map(k => [k, input[k]]));
+    const m = bvCompute({ ...fam, gross_monthly: twelfth, social_contributions: roundHalfUp(ec.rate.value * twelfth) }, bvp.value);
+    let wh;
+    if (m.withholding === 0) {
+      add("nr57_no_withholding", twelfth, "nr. 57");
+      wh = add("withholding", 0, "nr. 57");
+    } else {
+      const band = v.rates_by_normal_annual_gross.find(b => b.upper == null || annual <= b.upper + 1e-9);
+      const rate = add("rate", band.holiday_pay, "nr. 53, holiday-pay column");
+      const n = input.children + input.children_disabled;
+      const limit = v.child_exemption_limit_by_count[String(n)];
+      const exempt = add("child_exemption", n >= 1 && annual <= limit ? limit - annual : 0, "nr. 54");
+      const base = add("taxable_base", Math.max(0, roundHalfUp(amount - social - exempt)), "assumption: after the 13,07 % deduction");
+      wh = roundHalfUp(rate * base);
+      let red = 0;
+      if (n >= 1 && n <= 5) { const cr = v.child_reduction[n - 1]; if (annual <= cr.max_normal_annual_gross) red = roundHalfUp(wh * cr.pct); }
+      add("child_reduction", red, "nr. 55");
+      wh = add("withholding", roundHalfUp(wh - red), "nrs. 53-55");
+    }
+    const net = add("net", roundHalfUp(amount - social - wh), "double holiday pay - deduction - withholding");
+    const provisional = chain.some(([, p]) => p.status !== "confirmed");
+    return { status: provisional ? "provisional" : "confirmed", net, steps, missing: [], not_modelled: [] };
+  }
+
   function calculate() {
     return {
       status: "blocked",
@@ -573,6 +645,7 @@
       calculate: pbCalculate
     }),
     monthlyNet: Object.freeze({ calculate: calculateMonthlyNet }),
+    exceptionalPay: Object.freeze({ doubleHolidayPay: calculateDoubleHolidayPay }),
     calculate
   });
 })();

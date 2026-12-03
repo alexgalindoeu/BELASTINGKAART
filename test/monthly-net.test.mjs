@@ -133,7 +133,7 @@ test('no page or script of the website uses the monthly net engine', async () =>
       if (e.isDirectory()) { await walk(u); continue; }
       if (!/\.(js|html)$/.test(e.name) || e.name === 'tax-engine.js') continue;
       const s = await readFile(u, 'utf8');
-      assert.doesNotMatch(s, /monthlyNet|allow_provisional/, u.pathname);
+      assert.doesNotMatch(s, /monthlyNet|exceptionalPay|allow_provisional/, u.pathname);
     }
   }
   await walk(root);

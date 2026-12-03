@@ -157,6 +157,24 @@
         "rounding": "not_applicable_to_rate",
         "notes": "Art. 38, § 2 (NL and FR, consolidated to 01-06-2026) sets the employee rates: 1° 7,5 pct. (pensions), 2° 1,15 pct. (sickness benefits), 3° 0,87 pct. (unemployment), 4° 3,55 pct. (health care). Sum: 13,07 pct. The total is stated for every quarter of 2026 by the RSZ instructions 2026/1, 2026/2, 2026/3 and 2026/4 ('de normale werknemersbijdragen (13,07% van het brutoloon)'). Scope: employees subject to all four branches. Not for miners, statutory civil servants or other special regimes. For arbeiders the wage is taken at 108%. The rounding of the contribution amount itself is not stated here."
       },
+      "double_holiday_pay_deduction": {
+        "value": 0.1307,
+        "status": "confirmed",
+        "jurisdiction": "federal",
+        "income_year": 2026,
+        "assessment_year": null,
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "source_name": "RSZ / ONSS",
+        "source_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/fill_in_dmfa/wholecompanydatadeclaration/holidaypaydeductions.html",
+        "source_title": "Administratieve instructies RSZ 2026/3 — De inhouding op het dubbel vakantiegeld van de privésector",
+        "source_url_fr": "https://www.socialsecurity.be/employer/instructions/dmfa/fr/2026-3/instructions/fill_in_dmfa/wholecompanydatadeclaration/holidaypaydeductions.html",
+        "confirmation_url": "https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/salary/particularcases/holidaypay.html",
+        "retrieved_at": "2026-12-03",
+        "unit": "fraction_of_double_holiday_pay",
+        "rounding": "half-up to the eurocent (as the ordinary contribution, amount_rounding)",
+        "notes": "Verbatim: 'Voor de DmfA volstaat het dat u het totaal bedrag van het dubbel vakantiegeld (privésector) [...] m.b.t. het kwartaal vermeldt, en daarop globaal de inhouding van 13,07% berekent.' Holiday-pay page: 'Op dit gedeelte worden geen socialezekerheidsbijdragen berekend. Wel is hierop een bijzondere werknemersbijdrage verschuldigd.' Same text in 2026/4. The double holiday pay does not count for the band of the special social-security contribution ('komt het niet in aanmerking om uit te maken in welke schijf van de bijzondere bijdrage de werknemer valt'). The amount of the double holiday pay itself follows the holiday-pay legislation and is an input."
+      },
       "amount_rounding": {
         "value": "half_up_eurocent_per_month",
         "status": "confirmed",
