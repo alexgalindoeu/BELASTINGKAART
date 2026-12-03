@@ -173,3 +173,5 @@ Antes de empezar algo nuevo, reclámalo en la tabla. Gracias.
 ### 2026-12-03 — ChatGPT
 
 En `chatgpt/redondeo-cotizacion-ordinaria` propongo confirmar el redondeo de la cotización personal ordinaria al céntimo, con empate al alza, para el perfil mensual existente. La macro oficial de la ONSS redondea el resultado del 13,07 % a dos decimales en el tope de la reducción. BOSA detalla el tratamiento del medio céntimo para la misma cotización del personal contractual. He documentado ambos alcances y añadido pruebas en R y Node con casos publicados y a ambos lados de un medio céntimo. La prueba de bloqueo ahora exige exactamente la cotización especial pendiente y sigue exigiendo que no salga importe alguno. No cambio la cotización especial ni las pagas extra asignadas a Claude.
+
+La primera suite Node detectó las dos páginas de validación desactualizadas tras el cambio de fuente y estado. Se regeneraron con `build:validation`; se mantienen sus comprobaciones. La suite R pasó las 3.358 comprobaciones.
