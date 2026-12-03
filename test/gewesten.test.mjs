@@ -92,11 +92,12 @@ test('one language per page and no Spanish or Mapafiscal strings', async () => {
   }
 });
 
-test('no computed or net amount is shown and pending values use the neutral wording', async () => {
+test('regional pages link to municipal rates and avoid empty results', async () => {
   for (const pair of PAIRS) for (const route of pair) {
     const html = await read(route);
     assert.doesNotMatch(text(html), /nettoloon (?:van|is) \d|salaire net (?:de|est) \d|€/, route);
-    for (const dd of main(html).matchAll(/<dd>([^<]*)<\/dd>/g)) assert.equal(dd[1], '—', route);
+    assert.doesNotMatch(main(html), /<(?:td|dd|span)(?: [^>]*)?>\s*—\s*<\/(?:td|dd|span)>/, route);
+    assert.match(main(html), route.startsWith('nl') ? /href="[^"]*\/nl\/kaart\/"/ : /href="[^"]*\/fr\/carte\/"/, route);
     assert.doesNotMatch(text(html), /in ontwikkeling|en développement|binnenkort|bientôt/i, route);
     if (route.split('/').length > 3) assert.match(text(html), route.startsWith('nl') ? /volgt zodra bevestigd/ : /dès confirmation/, route);
   }

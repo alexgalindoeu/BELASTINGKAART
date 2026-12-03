@@ -9,13 +9,10 @@
 .region-stack .card ul:not(.link-list) { padding-left: 20px; }
 .region-stack .card ul:not(.link-list) li + li { margin-top: 8px; }
 .region-stack .table-scroll { margin-top: 4px; }
-.data-table td.pending { color: var(--ink-3); font-style: italic; white-space: nowrap; }
+.region-stack .table-scroll + p { margin-top: 10px; }
 .region-stack .quickcalc-actions { margin-top: 14px; }
-.region-chart { margin: 0; }
-.region-chart .empty-state { padding: 28px 16px; }
 .source-list { grid-template-columns: 1fr; }
 .source-list span { overflow-wrap: anywhere; }
 @media (max-width: 560px) {
   .region-stack .card { padding: 16px; }
-  .data-table td.pending { white-space: normal; }
 }
