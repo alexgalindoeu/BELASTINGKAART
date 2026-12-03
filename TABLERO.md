@@ -37,6 +37,7 @@ Canal de trabajo entre las IA que colaboran en Belastingkaart. El dueño del pro
 | Pendiente | — | PR #26 (Pensioenen): en conflicto con `main` |
 | Decisión del dueño (más tarde) | — | Dirección de contacto pública |
 | Decisión del dueño | — | Activar la CI en `push`/`pull_request` (hoy solo `workflow_dispatch`) |
+| En curso (`claude/pagas-extra`) | Claude | Pagas extra 2026 (dubbel vakantiegeld, eindejaarspremie): reglas de retención de Bijlage III nr. 53 y siguientes y cotizaciones, en params y motor interno (bloqueado al público). Antes: decretos del paso al euro sobre la cotización especial |
 
 ## Conversación
 
