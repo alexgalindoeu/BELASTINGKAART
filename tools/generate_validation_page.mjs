@@ -50,6 +50,8 @@ const LABELS = [
   [/^regional\.autonomy_factor$/, 'Autonomiefactor van de gewesten', 'Facteur d’autonomie des régions'],
   [/^regional\.flemish_surcharge$/, 'Gewestelijke opcentiemen: Vlaams Gewest', 'Centimes additionnels régionaux : Région flamande'],
   [/^municipal\.rates_list$/, 'Aanvullende gemeentebelasting: tarieven per gemeente', 'Taxe communale additionnelle : taux par commune'],
+  [/^payroll\.exceptional_pay_withholding\.method$/, 'Bedrijfsvoorheffing op exceptionele vergoedingen: methode', 'Précompte professionnel sur les indemnités exceptionnelles : méthode'],
+  [/^payroll\.exceptional_pay_withholding\.periods\./, 'Bedrijfsvoorheffing op vakantiegeld en eindejaarspremie: tarieven voor de periode', 'Précompte professionnel sur le pécule de vacances et la prime de fin d’année : taux pour la période'],
   [/^payroll\.special_social_security_contribution\.periods\./, 'Bijzondere bijdrage voor de sociale zekerheid: schaal voor de periode', 'Cotisation spéciale pour la sécurité sociale : barème pour la période']
 ];
 const STATUS = {

@@ -1536,6 +1536,268 @@
           "notes": "Schedule as published in the RSZ instructions for quarter 2026/4. Every amount equals version 2026/3, and NL equals FR (compared number by number on 2026-12-01). The `latest` URL is the 2026/4 version until 2027/1 is published; replace it then."
         }
       }
+    },
+    "exceptional_pay_withholding": {
+      "method": {
+        "value": {
+          "rate_column": "holiday_pay for vakantiegeld (enkel and dubbel); other for the year-end bonus and other allowances",
+          "rate_selected_by": "annual amount of the normal gross pay of the beneficiary (nr. 53)",
+          "child_exemption": "if the annual normal gross pay is at most the limit for the number of children, the exceptional pay is exempt up to the difference (nr. 54; disabled children count twice, nr. 8)",
+          "child_reduction": "up to five children, a percentage reduction of the withholding when the annual normal gross pay is not above column 3 (nr. 55)",
+          "piece_rate_year_end_bonus": "flat 16,15 pct. without exemption (nr. 56)",
+          "no_withholding_when": "one twelfth of (annual normal gross pay + exceptional pay) gives no withholding under the monthly rules (nr. 57)",
+          "normal_annual_gross_definition": null,
+          "base_after_social_withholdings": null
+        },
+        "status": "provisional",
+        "jurisdiction": "federal",
+        "income_year": 2026,
+        "assessment_year": 2027,
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "source_name": "FOD Financiën / SPF Finances — Fisconet",
+        "source_url": "https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/b14d7617-e298-4210-ab8f-dbb3bced2922",
+        "source_title": "Bijlage III, KB/WIB 92 (inkomsten 2026 - gecoördineerde versie), nrs. 53-57",
+        "source_url_fr": "https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/6c6b27a8-d275-4ab8-bed1-c979ab3d9314",
+        "retrieved_at": "2026-12-03",
+        "unit": "method",
+        "rounding": "half-up to the cent at every step (nr. 12)",
+        "notes": "Verbatim nr. 53: 'Voor andere exceptionele vergoedingen en toelagen dan opzeggingsvergoedingen die een werkgever, buiten de normale bezoldigingen aan leden van zijn personeel betaalt (toevallige commissielonen op een geheel van verrichtingen, bijzondere en exceptionele vergoedingen, vakantiegeld, enz.), wordt de bedrijfsvoorheffing vastgesteld volgens onderstaand tarief, gelet op het jaarbedrag van de normale brutobezoldigingen van de verkrijger van de inkomsten.' FR identical. Provisional because Bijlage III does not define (1) whether the 'jaarbedrag van de normale brutobezoldigingen' is taken before or after the social withholdings, nor how it is projected for a year, and (2) whether the percentage applies to the exceptional pay before or after its own social withholdings (nr. 25.1 states the deduction only for monthly income). The official FOD simulators (Fisconet addenda, checked 2026-12-03) do not cover exceptional pay."
+      },
+      "periods": {
+        "2026_01": {
+          "value": {
+            "rates_by_normal_annual_gross": [
+              {
+                "upper": 10675,
+                "holiday_pay": 0,
+                "other": 0
+              },
+              {
+                "upper": 13660,
+                "holiday_pay": 0.1917,
+                "other": 0.2322
+              },
+              {
+                "upper": 17375,
+                "holiday_pay": 0.212,
+                "other": 0.2523
+              },
+              {
+                "upper": 20840,
+                "holiday_pay": 0.2625,
+                "other": 0.3028
+              },
+              {
+                "upper": 23580,
+                "holiday_pay": 0.313,
+                "other": 0.3533
+              },
+              {
+                "upper": 26340,
+                "holiday_pay": 0.3433,
+                "other": 0.3836
+              },
+              {
+                "upper": 31830,
+                "holiday_pay": 0.3634,
+                "other": 0.4038
+              },
+              {
+                "upper": 34640,
+                "holiday_pay": 0.3937,
+                "other": 0.4341
+              },
+              {
+                "upper": 45860,
+                "holiday_pay": 0.4239,
+                "other": 0.4644
+              },
+              {
+                "upper": 59900,
+                "holiday_pay": 0.4744,
+                "other": 0.5148
+              },
+              {
+                "upper": null,
+                "holiday_pay": 0.535,
+                "other": 0.535
+              }
+            ],
+            "child_reduction": [
+              {
+                "children": 1,
+                "pct": 0.075,
+                "max_normal_annual_gross": 28940
+              },
+              {
+                "children": 2,
+                "pct": 0.2,
+                "max_normal_annual_gross": 28940
+              },
+              {
+                "children": 3,
+                "pct": 0.35,
+                "max_normal_annual_gross": 31835
+              },
+              {
+                "children": 4,
+                "pct": 0.55,
+                "max_normal_annual_gross": 37625
+              },
+              {
+                "children": 5,
+                "pct": 0.75,
+                "max_normal_annual_gross": 40520
+              }
+            ],
+            "piece_rate_year_end_bonus_flat": 0.1615,
+            "child_exemption_limit_by_count": {
+              "1": 18858,
+              "2": 22470,
+              "3": 28960,
+              "4": 36200,
+              "5": 43440,
+              "6": 50680,
+              "7": 57920,
+              "8": 65160,
+              "9": 72400,
+              "10": 79640,
+              "11": 86880,
+              "12": 94120
+            }
+          },
+          "status": "confirmed",
+          "jurisdiction": "federal",
+          "income_year": 2026,
+          "assessment_year": 2027,
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-10-31",
+          "source_name": "FOD Financiën / SPF Finances — Fisconet",
+          "source_url": "https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/a38f6c59-3ab9-49d3-8844-d39f91387663",
+          "source_title": "Regels 1 januari 2026 — Bijlage III KB/WIB 92 (KB 11.12.2025), nrs. 53-57",
+          "retrieved_at": "2026-12-03",
+          "unit": "fraction_of_exceptional_pay_and_EUR_per_year",
+          "rounding": "half-up to the cent (nr. 12)",
+          "notes": "Tables of nrs. 53, 54 and 55 as in force from 1 January 2026. Nr. 54 was replaced for income paid from 1.11.2026 (KB 27.09.2026); nrs. 53, 55 and 56 are unchanged in the coordinated version. Above 12 children: not stated in the table."
+        },
+        "2026_11": {
+          "value": {
+            "rates_by_normal_annual_gross": [
+              {
+                "upper": 10675,
+                "holiday_pay": 0,
+                "other": 0
+              },
+              {
+                "upper": 13660,
+                "holiday_pay": 0.1917,
+                "other": 0.2322
+              },
+              {
+                "upper": 17375,
+                "holiday_pay": 0.212,
+                "other": 0.2523
+              },
+              {
+                "upper": 20840,
+                "holiday_pay": 0.2625,
+                "other": 0.3028
+              },
+              {
+                "upper": 23580,
+                "holiday_pay": 0.313,
+                "other": 0.3533
+              },
+              {
+                "upper": 26340,
+                "holiday_pay": 0.3433,
+                "other": 0.3836
+              },
+              {
+                "upper": 31830,
+                "holiday_pay": 0.3634,
+                "other": 0.4038
+              },
+              {
+                "upper": 34640,
+                "holiday_pay": 0.3937,
+                "other": 0.4341
+              },
+              {
+                "upper": 45860,
+                "holiday_pay": 0.4239,
+                "other": 0.4644
+              },
+              {
+                "upper": 59900,
+                "holiday_pay": 0.4744,
+                "other": 0.5148
+              },
+              {
+                "upper": null,
+                "holiday_pay": 0.535,
+                "other": 0.535
+              }
+            ],
+            "child_reduction": [
+              {
+                "children": 1,
+                "pct": 0.075,
+                "max_normal_annual_gross": 28940
+              },
+              {
+                "children": 2,
+                "pct": 0.2,
+                "max_normal_annual_gross": 28940
+              },
+              {
+                "children": 3,
+                "pct": 0.35,
+                "max_normal_annual_gross": 31835
+              },
+              {
+                "children": 4,
+                "pct": 0.55,
+                "max_normal_annual_gross": 37625
+              },
+              {
+                "children": 5,
+                "pct": 0.75,
+                "max_normal_annual_gross": 40520
+              }
+            ],
+            "piece_rate_year_end_bonus_flat": 0.1615,
+            "child_exemption_limit_by_count": {
+              "1": 19543,
+              "2": 22750,
+              "3": 29060,
+              "4": 36130,
+              "5": 43200,
+              "6": 50270,
+              "7": 57340,
+              "8": 64410,
+              "9": 71480,
+              "10": 78550,
+              "11": 85620,
+              "12": 92690
+            }
+          },
+          "status": "confirmed",
+          "jurisdiction": "federal",
+          "income_year": 2026,
+          "assessment_year": 2027,
+          "effective_from": "2026-11-01",
+          "effective_to": "2026-12-31",
+          "source_name": "FOD Financiën / SPF Finances — Fisconet",
+          "source_url": "https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/b14d7617-e298-4210-ab8f-dbb3bced2922",
+          "source_title": "Bijlage III, KB/WIB 92 (inkomsten 2026 - gecoördineerde versie), KB 27.09.2026, nrs. 53-57",
+          "retrieved_at": "2026-12-03",
+          "unit": "fraction_of_exceptional_pay_and_EUR_per_year",
+          "rounding": "half-up to the cent (nr. 12)",
+          "notes": "Fisconet: '[...] en 54, is van toepassing op de vanaf 1.11.2026 betaalde of toegekende inkomsten (KB 27.09.2026 - B.S. 02.10.2026; Numac: 2026007167)'. Only the nr. 54 limits change; nrs. 53, 55 and 56 are identical to January."
+        }
+      }
     }
   },
   "regional": {

@@ -314,7 +314,9 @@ From 1 November 2026, the limit for exempt income of a spouse is "de belastingvr
 
 These checks are asserted in `test/withholding-2026.test.mjs` and `tests/testthat/test-withholding-2026.R`.
 
-## 6. Exceptional pay (holiday pay, 13th month): reference only, OUT OF SCOPE
+## 6. Exceptional pay (holiday pay, year-end bonus)
+
+> **Update 2026-12-03.** Nrs. 53-57 are now in `params/2026/payroll.yaml` → `exceptional_pay_withholding` (tables `confirmed`, method `provisional`; no engine). Nr. 55 (verbatim, unchanged in B3C-NL): reduction of 7,5 / 20 / 35 / 55 / 75 pct. for 1 to 5 children when the annual normal gross pay is not above 28.940 / 28.940 / 31.835 / 37.625 / 40.520 EUR. Nr. 56: flat 16,15 pct. without exemption for year-end bonuses paid at once and tied to piece or task work. Nr. 57: no withholding when one twelfth of (annual normal gross pay + exceptional pay) gives no withholding under the monthly rules. Open: Bijlage III does not define whether the annual normal gross pay is taken before or after social withholdings, nor the base of the percentage.
 R-NL nr. 53 (rate on "andere exceptionele vergoedingen en toelagen dan opzeggingsvergoedingen […] (toevallige commissielonen op een geheel van verrichtingen, bijzondere en exceptionele vergoedingen, vakantiegeld, enz.)", based on the annual amount of normal gross pay). The table is unchanged in B3C-NL:
 
 | JAARBEDRAG VAN DE NORMALE BRUTO BEZOLDIGINGEN | VAKANTIEGELD | ANDERE VERGOEDINGEN EN TOELAGEN |
@@ -333,10 +335,10 @@ R-NL nr. 53 (rate on "andere exceptionele vergoedingen en toelagen dan opzegging
 
 Nr. 54 (exemption for dependent children, "GRENSBEDRAG"). Jan–Oct (R-NL): 1: 18.858; 2: 22.470; 3: 28.960; 4: 36.200; 5: 43.440; 6: 50.680; 7: 57.920; 8: 65.160; 9: 72.400; 10: 79.640; 11: 86.880; 12: 94.120 EUR. From 1.11.2026 (B3C-NL): 1: 19.543; 2: 22.750; 3: 29.060; 4: 36.130; 5: 43.200; 6: 50.270; 7: 57.340; 8: 64.410; 9: 71.480; 10: 78.550; 11: 85.620; 12: 92.690 EUR.
 
-Nrs. 55–57 (reduction for children, derogations), holiday pay paid by holiday funds (nr. 75 and following) and the rest of Hoofdstuk 6 are **not transcribed** and **not** in `params/`. The monthly calculator must not apply them. A 13th-month or holiday-pay result stays blocked.
+Holiday pay paid by the holiday funds for arbeiders (nr. 69), arrears (nrs. 58-61) and the rest of Hoofdstuk 6 are **not** in `params/`. A holiday-pay or year-end-bonus result stays blocked.
 
 ## 7. PENDING / not covered
-- **Simulators** `SimulatorBV2026verrouilléNL.xlsx` and `SimulatorBV2026novemberverrouille.xlsx` (Fisconet addenda): not downloaded or used. They may serve later as an official cross-check of the engine (they are FOD Financiën files), but they were not inspected here.
+- **Simulators** `SimulatorBV2026verrouilléNL.xlsx` (sha256 in the test file) and `SimulatorBV2026novemberverrouille.xlsx`: downloaded on 2026-12-03 from `https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/addenda/<file name>` (no CAPTCHA). Their formulas (sheet "Bezoldigingen werknemers") and tables (sheet "Bijlagen 1,3,4,5") are transcribed in `test/withholding-official-simulator.test.mjs`: the engine gives the same monthly withholding, cent for cent, in more than 15.000 cases (January and November rules; single, spouse without income, children, other dependants). The simulators start from the wage after social withholdings and do not cover exceptional pay or the work bonus. In the November file the pension sheet still uses the January child table; the wage sheet uses the November one.
 - **Original Staatsblad texts** of KB 11.12.2025 (Numac 2025009487), KB 24.07.2026 (Numac 2026005690) and KB 27.09.2026 (Numac 2026007167): only through ejustice (CAPTCHA). The Fisconet coordinated text quotes their numac and dates. The owner may download them from ejustice to file them, but they are not needed to confirm the values.
 - **Group insurance, overtime, low public-sector income, bedrijfsleiders, non-residents, pay other than monthly:** transcribed only in part or not at all. They are out of scope.
 - The **social** work bonus that feeds the fiscal reduction is still pending for October–December 2026 (`social_security.yaml`, period `2026_10`). A withholding for Oct–Dec stays blocked for anyone entitled to a work bonus until that is published.
