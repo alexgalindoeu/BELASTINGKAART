@@ -35,23 +35,24 @@ employee_contribution:
       taken at 108%. The rounding of the contribution amount itself is not stated here.
   amount_rounding:
     value: half_up_eurocent_per_month
-    status: provisional
+    status: confirmed
     jurisdiction: federal
     income_year: 2026
     assessment_year: null
     effective_from: 2026-01-01
     effective_to: 2026-12-31
     source_name: RSZ / ONSS
-    source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html
-    source_title: Administratieve instructies RSZ 2026/3 — Werkbonus, rekenvoorbeelden
-    retrieved_at: 2026-12-01
+    source_url: https://www.socialsecurity.be/site_fr/employer/applics/dmfa/documents/doc/cotpersbij.docm?v=6
+    source_title: Macro RSZ/ONSS werkbonus, versie 2026.05.a — plafond van de persoonlijke bijdrage
+    retrieved_at: 2026-12-03
     unit: method
-    rounding: no explicit rule found
+    rounding: nearest eurocent, half up
     notes: >-
-      Rounding of the monthly contribution amount. Only the worked examples show it ('263,36 EUR
-      (=13,07% van 2.015)'; '188,58 EUR, nl. 13,07% van 1442,88'); neither is a half-cent case and
-      no rule states it (KB 28.11.1969, law of 29.06.1981 and RSZ 2026/4 searched). Provisional:
-      it blocks any public net amount.
+      Scope: the ordinary monthly contribution of a full-month employee (bediende) at 13.07%.
+      The official RSZ work-bonus macro's CEILING calculation rounds the ordinary contribution
+      with a two-decimal Format mask. The BOSA payroll manual for contractual staff confirms
+      rounding half a cent upward for the same ordinary contribution. See
+      docs/sources/employee_contribution_rounding_2026.md for scope and examples.
   work_bonus:
     # Sociale werkbonus (reduction of the 13.07% personal contribution), RSZ DmfA
     # administrative instructions. Transcribed from www.socialsecurity.be on 2026-11-24;

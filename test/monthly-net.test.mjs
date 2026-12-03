@@ -28,14 +28,21 @@ test('JS matches the independent fixture to the cent, step by step', () => {
   }
 });
 
-test('the public call is blocked without any amount, and only the two roundings are missing', () => {
+test('the special contribution method still blocks the public net', () => {
   const r = calc(sample, data);
   assert.equal(r.status, 'blocked');
   assert.equal(r.net, null);
   assert.equal(r.steps.length, 0);
-  assert.deepEqual([...r.missing], ['rounding of the employee contribution', 'special contribution method']);
+  assert.deepEqual([...r.missing], ['special contribution method']);
   for (const v of [false, 'yes', 1, undefined]) assert.equal(calc({ ...sample, allow_provisional: v }, data).status, 'blocked');
   assert.equal(engine.calculate().status, 'blocked');
+});
+
+test('ordinary contribution rounds half a cent upward', () => {
+  for (const [gross, expected] of [[1187.04, 155.15], [2015, 263.36], [3049.99, 398.63], [3050, 398.64], [3050.01, 398.64]]) {
+    const r = calc(internal({ gross_monthly: gross }), data);
+    assert.equal(r.steps.find(s => s.id === 'contribution_before_bonus').value, expected, String(gross));
+  }
 });
 
 test('a pending parameter blocks even the internal call; everything confirmed gives "confirmed"', () => {
@@ -88,7 +95,7 @@ test('couples: definition of the spouse, excluded wages and the joint method', (
     assert.equal(calc(internal({ ...W, gross_monthly: g }), data).status, s, String(g));
   const r = calc({ ...sample, ...W }, data);
   assert.equal(r.status, 'blocked');
-  assert.deepEqual([...r.missing], ['rounding of the employee contribution', 'special contribution method']);
+  assert.deepEqual([...r.missing], ['special contribution method']);
   const p = structuredClone(data);
   p.payroll.special_social_security_contribution.method_joint_constant_quarter = { status: 'pending', value: null };
   assert.equal(calc(internal(W), p).status, 'blocked');
