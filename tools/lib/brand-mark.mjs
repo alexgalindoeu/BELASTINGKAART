@@ -8,5 +8,5 @@ const paths = (themed) => pieces.map(([className, color, shape]) =>
   `<path ${themed ? `class="${className}"` : `fill="${color}"`} d="${shape}"/>`
 ).join('');
 
-export const BRAND_SVG = `<svg class="brand-icon" viewBox="0 0 94 90" aria-hidden="true" focusable="false">${paths(true)}</svg>`;
+export const BRAND_SVG = `<svg class="brand-icon" viewBox="7 4 79 82" aria-hidden="true" focusable="false">${paths(true)}</svg>`;
 export const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#fff"/><g transform="translate(13 15)">${paths(false)}</g></svg>\n`;
