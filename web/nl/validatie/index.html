@@ -92,7 +92,7 @@
     </section>
     <section>
       <h2>Overzicht van de parameters</h2>
-      <p>Inkomstenjaar 2026, aanslagjaar 2027. Gegenereerd uit de parameterbestanden van Belastingkaart op <time datetime="2026-12-01">1 december 2026</time>. 38 bevestigd, 11 voorlopig, 1 in afwachting.</p>
+      <p>Inkomstenjaar 2026, aanslagjaar 2027. Gegenereerd uit de parameterbestanden van Belastingkaart op <time datetime="2026-12-01">1 december 2026</time>. 38 bevestigd, 12 voorlopig, 2 in afwachting.</p>
       <p>Deze pagina toont alleen de status en de herkomst van elke parameter, geen bedragen of percentages.</p>
       <ol class="param-list">
     <li class="param" id="p-federal-personal-income-tax-brackets">
@@ -177,6 +177,18 @@
         <div><dt>Officiële bron</dt><dd><a href="https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/fill_in_dmfa/wholecompanydatadeclaration/holidaypaydeductions.html" rel="noopener">RSZ</a> <span class="param-host">(www.socialsecurity.be)</span></dd></div><div><dt>Aanvullende officiële bron</dt><dd><a href="https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/salary/particularcases/holidaypay.html" rel="noopener">RSZ</a> <span class="param-host">(www.socialsecurity.be)</span></dd></div>
         <div><dt>Geraadpleegd op</dt><dd><time datetime="2026-12-03">3 december 2026</time></dd></div>
         <div><dt>Technische sleutel</dt><dd><code>social_security.employee_contribution.double_holiday_pay_deduction</code></dd></div>
+      </dl>
+    </li>
+    <li class="param" id="p-social-security-employee-contribution-year-end-bonus">
+      <h3>Eindejaarspremie: RSZ-bijdrage en werkbonus</h3>
+      <dl>
+        <div><dt>Status</dt><dd><span class="chip warn">Voorlopig</span></dd></div>
+        <div><dt>Geldigheidsperiode</dt><dd>vanaf <time datetime="2026-01-01">1 januari 2026</time> tot en met <time datetime="2026-12-31">31 december 2026</time></dd></div>
+        <div><dt>Inkomstenjaar / aanslagjaar</dt><dd>2026 / niet van toepassing of nog niet vastgesteld</dd></div>
+        <div><dt>Bevoegdheid</dt><dd>Federaal</dd></div>
+        <div><dt>Officiële bron</dt><dd><a href="https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/fill_in_dmfa/dmfa_fillinrules/salarydata/remunerationcode.html" rel="noopener">RSZ</a> <span class="param-host">(www.socialsecurity.be)</span></dd></div><div><dt>Aanvullende officiële bron</dt><dd><a href="https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html" rel="noopener">RSZ</a> <span class="param-host">(www.socialsecurity.be)</span></dd></div>
+        <div><dt>Geraadpleegd op</dt><dd><time datetime="2026-12-03">3 december 2026</time></dd></div>
+        <div><dt>Technische sleutel</dt><dd><code>social_security.employee_contribution.year_end_bonus</code></dd></div>
       </dl>
     </li>
     <li class="param" id="p-social-security-employee-contribution-amount-rounding">
@@ -381,6 +393,18 @@
         <div><dt>Officiële bron</dt><dd><a href="https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&amp;la=N&amp;cn=1994033031&amp;table_name=wet" rel="noopener">Belgisch Staatsblad</a> <span class="param-host">(www.ejustice.just.fgov.be)</span></dd></div><div><dt>Aanvullende officiële bron</dt><dd><a href="https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&amp;la=N&amp;cn=1994033132&amp;table_name=wet" rel="noopener">Belgisch Staatsblad</a> <span class="param-host">(www.ejustice.just.fgov.be)</span></dd></div>
         <div><dt>Geraadpleegd op</dt><dd><time datetime="2026-12-01">1 december 2026</time></dd></div>
         <div><dt>Technische sleutel</dt><dd><code>payroll.special_social_security_contribution.method_joint_constant_quarter</code></dd></div>
+      </dl>
+    </li>
+    <li class="param" id="p-payroll-special-social-security-contribution-method-non-constant-quarter">
+      <h3>Bijzondere bijdrage: kwartaal met ongelijke maandlonen</h3>
+      <dl>
+        <div><dt>Status</dt><dd><span class="chip bad">In afwachting</span></dd></div>
+        <div><dt>Geldigheidsperiode</dt><dd>vanaf <time datetime="2026-01-01">1 januari 2026</time> tot en met <time datetime="2026-12-31">31 december 2026</time></dd></div>
+        <div><dt>Inkomstenjaar / aanslagjaar</dt><dd>2026 / niet van toepassing of nog niet vastgesteld</dd></div>
+        <div><dt>Bevoegdheid</dt><dd>Federaal</dd></div>
+        <div><dt>Officiële bron die we opvolgen</dt><dd><a href="https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/special_contributions/other_specialcontributions/specialsocialsecuritycontribution.html" rel="noopener">RSZ</a> <span class="param-host">(www.socialsecurity.be)</span></dd></div><div><dt>Aanvullende officiële bron</dt><dd><a href="https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&amp;la=N&amp;cn=1994033031&amp;table_name=wet" rel="noopener">Belgisch Staatsblad</a> <span class="param-host">(www.ejustice.just.fgov.be)</span></dd></div>
+        <div><dt>Geraadpleegd op</dt><dd><time datetime="2026-12-03">3 december 2026</time></dd></div>
+        <div><dt>Technische sleutel</dt><dd><code>payroll.special_social_security_contribution.method_non_constant_quarter</code></dd></div>
       </dl>
     </li>
     <li class="param" id="p-payroll-special-social-security-contribution-legal-monthly-schedule">

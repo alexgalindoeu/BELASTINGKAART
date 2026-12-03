@@ -1,0 +1,7671 @@
+{
+ "generator": "tools/generate_year_end_bonus_fixture.mjs: integer recomputation of the RSZ contribution with work bonus and Bijlage III nrs. 53-55; nr. 57 uses the monthly withholding",
+ "base": {
+  "category": "bedienden",
+  "private_sector": true,
+  "resident": true,
+  "spouse_situation": "single",
+  "piece_rate": false,
+  "children": 0,
+  "children_disabled": 0,
+  "dependents_66_care": 0,
+  "other_dependents": 0,
+  "other_dependents_disabled": 0,
+  "single_parent": false,
+  "self_disabled": false,
+  "spouse_disabled": false,
+  "both_spouses_66": false
+ },
+ "cases": [
+  {
+   "name": "2026-06-30 monthly 1900.00 x1 {}",
+   "input": {
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 203,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 1697,
+    "child_reduction": 0,
+    "withholding": 599.55
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x0.5 {}",
+   "input": {
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 78.84,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 871.16,
+    "child_reduction": 0,
+    "withholding": 307.78
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 203,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 1697,
+    "child_reduction": 44.97,
+    "withholding": 554.58
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 78.84,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 871.16,
+    "child_reduction": 23.08,
+    "withholding": 284.7
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 203,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 2058.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 78.84,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 1979.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 203,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 2058.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 78.84,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 1979.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 203,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 2058.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 78.84,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 1979.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 203,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 1697,
+    "child_reduction": 0,
+    "withholding": 599.55
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 78.84,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 871.16,
+    "child_reduction": 0,
+    "withholding": 307.78
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 203,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 2058.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 1900.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 78.84,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 1979.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x1 {}",
+   "input": {
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 247.56,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 1822.92,
+    "child_reduction": 0,
+    "withholding": 699.27
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x0.5 {}",
+   "input": {
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 112.26,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 922.98,
+    "child_reduction": 0,
+    "withholding": 354.06
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 247.56,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 1822.92,
+    "child_reduction": 52.45,
+    "withholding": 646.82
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 112.26,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 922.98,
+    "child_reduction": 26.55,
+    "withholding": 327.51
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 247.56,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2243.02,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 112.26,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2156.75,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 247.56,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2243.02,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 112.26,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2156.75,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 247.56,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2243.02,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 112.26,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2156.75,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 247.56,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 1822.92,
+    "child_reduction": 0,
+    "withholding": 699.27
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 112.26,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 922.98,
+    "child_reduction": 0,
+    "withholding": 354.06
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 247.56,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 1822.92,
+    "child_reduction": 52.45,
+    "withholding": 646.82
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2070.48 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 112.26,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 922.98,
+    "child_reduction": 26.55,
+    "withholding": 327.51
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x1 {}",
+   "input": {
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 286.32,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1932.41,
+    "child_reduction": 0,
+    "withholding": 780.31
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x0.5 {}",
+   "input": {
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 141.32,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 968.05,
+    "child_reduction": 0,
+    "withholding": 390.9
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 286.32,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1932.41,
+    "child_reduction": 58.52,
+    "withholding": 721.79
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 141.32,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 968.05,
+    "child_reduction": 29.32,
+    "withholding": 361.58
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 286.32,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2403.62,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 141.32,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2311.18,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 286.32,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2403.62,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 141.32,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2311.18,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 286.32,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2403.62,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 141.32,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2311.18,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 286.32,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1932.41,
+    "child_reduction": 0,
+    "withholding": 780.31
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 141.32,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 968.05,
+    "child_reduction": 0,
+    "withholding": 390.9
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 286.32,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1932.41,
+    "child_reduction": 58.52,
+    "withholding": 721.79
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2218.73 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 141.32,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 968.05,
+    "child_reduction": 29.32,
+    "withholding": 361.58
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x1 {}",
+   "input": {
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1999.93,
+    "child_reduction": 0,
+    "withholding": 807.57
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x0.5 {}",
+   "input": {
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 999.96,
+    "child_reduction": 0,
+    "withholding": 403.78
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1999.93,
+    "child_reduction": 60.57,
+    "withholding": 747
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 999.96,
+    "child_reduction": 30.28,
+    "withholding": 373.5
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2492.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2396.48,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2492.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2396.48,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2492.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2396.48,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1999.93,
+    "child_reduction": 0,
+    "withholding": 807.57
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 999.96,
+    "child_reduction": 0,
+    "withholding": 403.78
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1999.93,
+    "child_reduction": 60.57,
+    "withholding": 747
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2300.62 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 999.96,
+    "child_reduction": 30.28,
+    "withholding": 373.5
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x1 {}",
+   "input": {
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 2173.25,
+    "child_reduction": 0,
+    "withholding": 877.56
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x0.5 {}",
+   "input": {
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1086.62,
+    "child_reduction": 0,
+    "withholding": 438.78
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 2173.25,
+    "child_reduction": 0,
+    "withholding": 877.56
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1086.62,
+    "child_reduction": 0,
+    "withholding": 438.78
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2708.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2604.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2708.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2604.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2708.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2604.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 2173.25,
+    "child_reduction": 0,
+    "withholding": 877.56
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1086.62,
+    "child_reduction": 0,
+    "withholding": 438.78
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 2173.25,
+    "child_reduction": 0,
+    "withholding": 877.56
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2500.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1086.62,
+    "child_reduction": 0,
+    "withholding": 438.78
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x1 {}",
+   "input": {
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x0.5 {}",
+   "input": {
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "nr57_no_withholding": 3069.47,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "nr57_no_withholding": 2951.42,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "nr57_no_withholding": 3069.47,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "nr57_no_withholding": 2951.42,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2833.36 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x1 {}",
+   "input": {
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x0.5 {}",
+   "input": {
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "nr57_no_withholding": 3182.76,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "nr57_no_withholding": 3060.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "nr57_no_withholding": 3182.76,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "nr57_no_withholding": 3060.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 2937.93 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x1 {}",
+   "input": {
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x0.5 {}",
+   "input": {
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "nr57_no_withholding": 3358.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "nr57_no_withholding": 3229.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3100.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x1 {}",
+   "input": {
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x0.5 {}",
+   "input": {
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "nr57_no_withholding": 3687.26,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "nr57_no_withholding": 3545.44,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3403.62 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x1 {}",
+   "input": {
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x0.5 {}",
+   "input": {
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "nr57_no_withholding": 3791.67,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "nr57_no_withholding": 3645.83,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3500.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x1 {}",
+   "input": {
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x0.5 {}",
+   "input": {
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "nr57_no_withholding": 4140.14,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "nr57_no_withholding": 3980.91,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 3821.67 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x1 {}",
+   "input": {
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x0.5 {}",
+   "input": {
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "nr57_no_withholding": 5407.63,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "nr57_no_withholding": 5199.65,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.66 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x1 {}",
+   "input": {
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x0.5 {}",
+   "input": {
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "nr57_no_withholding": 5407.64,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "nr57_no_withholding": 5199.66,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 4991.67 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x1 {}",
+   "input": {
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x0.5 {}",
+   "input": {
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-06-30 monthly 6500.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-06-30"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x1 {}",
+   "input": {
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 197.13,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 1702.87,
+    "child_reduction": 0,
+    "withholding": 601.62
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x0.5 {}",
+   "input": {
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 72.97,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 877.03,
+    "child_reduction": 0,
+    "withholding": 309.85
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 197.13,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 1702.87,
+    "child_reduction": 45.12,
+    "withholding": 556.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 72.97,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 877.03,
+    "child_reduction": 23.24,
+    "withholding": 286.61
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 197.13,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 2058.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 72.97,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 1979.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 197.13,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 2058.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 72.97,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 1979.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 197.13,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 2058.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 72.97,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 1979.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 197.13,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 1702.87,
+    "child_reduction": 0,
+    "withholding": 601.62
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 72.97,
+    "annual_normal_gross": 22800,
+    "rate": 0.3533,
+    "child_exemption": 0,
+    "taxable_base": 877.03,
+    "child_reduction": 0,
+    "withholding": 309.85
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1900,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1900,
+    "employee_contribution": 197.13,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 2058.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 1900.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 950,
+    "normal_monthly_gross": 1900,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 950,
+    "employee_contribution": 72.97,
+    "annual_normal_gross": 22800,
+    "nr57_no_withholding": 1979.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x1 {}",
+   "input": {
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 241.69,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 1828.79,
+    "child_reduction": 0,
+    "withholding": 701.52
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x0.5 {}",
+   "input": {
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 106.39,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 928.85,
+    "child_reduction": 0,
+    "withholding": 356.31
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 241.69,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 1828.79,
+    "child_reduction": 52.61,
+    "withholding": 648.91
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 106.39,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 928.85,
+    "child_reduction": 26.72,
+    "withholding": 329.59
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 241.69,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2243.02,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 106.39,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2156.75,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 241.69,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2243.02,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 106.39,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2156.75,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 241.69,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2243.02,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 106.39,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2156.75,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 241.69,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 1828.79,
+    "child_reduction": 0,
+    "withholding": 701.52
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 106.39,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 928.85,
+    "child_reduction": 0,
+    "withholding": 356.31
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2070.48,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2070.48,
+    "employee_contribution": 241.69,
+    "annual_normal_gross": 24845.76,
+    "rate": 0.3836,
+    "child_exemption": 0,
+    "taxable_base": 1828.79,
+    "child_reduction": 52.61,
+    "withholding": 648.91
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2070.48 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1035.24,
+    "normal_monthly_gross": 2070.48,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1035.24,
+    "employee_contribution": 106.39,
+    "annual_normal_gross": 24845.76,
+    "nr57_no_withholding": 2156.75,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x1 {}",
+   "input": {
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 280.45,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1938.28,
+    "child_reduction": 0,
+    "withholding": 782.68
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x0.5 {}",
+   "input": {
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 135.45,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 973.92,
+    "child_reduction": 0,
+    "withholding": 393.27
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 280.45,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1938.28,
+    "child_reduction": 58.7,
+    "withholding": 723.98
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 135.45,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 973.92,
+    "child_reduction": 29.5,
+    "withholding": 363.77
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 280.45,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2403.62,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 135.45,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2311.18,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 280.45,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2403.62,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 135.45,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2311.18,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 280.45,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2403.62,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 135.45,
+    "annual_normal_gross": 26624.76,
+    "nr57_no_withholding": 2311.18,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 280.45,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1938.28,
+    "child_reduction": 0,
+    "withholding": 782.68
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 135.45,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 973.92,
+    "child_reduction": 0,
+    "withholding": 393.27
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2218.73,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2218.73,
+    "employee_contribution": 280.45,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1938.28,
+    "child_reduction": 58.7,
+    "withholding": 723.98
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2218.73 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1109.37,
+    "normal_monthly_gross": 2218.73,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1109.37,
+    "employee_contribution": 135.45,
+    "annual_normal_gross": 26624.76,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 973.92,
+    "child_reduction": 29.5,
+    "withholding": 363.77
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x1 {}",
+   "input": {
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1999.93,
+    "child_reduction": 0,
+    "withholding": 807.57
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x0.5 {}",
+   "input": {
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 999.96,
+    "child_reduction": 0,
+    "withholding": 403.78
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1999.93,
+    "child_reduction": 60.57,
+    "withholding": 747
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 999.96,
+    "child_reduction": 30.28,
+    "withholding": 373.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2492.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2396.48,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2492.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2396.48,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2492.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "nr57_no_withholding": 2396.48,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1999.93,
+    "child_reduction": 0,
+    "withholding": 807.57
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 999.96,
+    "child_reduction": 0,
+    "withholding": 403.78
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2300.62,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2300.62,
+    "employee_contribution": 300.69,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1999.93,
+    "child_reduction": 60.57,
+    "withholding": 747
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2300.62 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1150.31,
+    "normal_monthly_gross": 2300.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1150.31,
+    "employee_contribution": 150.35,
+    "annual_normal_gross": 27607.44,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 999.96,
+    "child_reduction": 30.28,
+    "withholding": 373.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x1 {}",
+   "input": {
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 2173.25,
+    "child_reduction": 0,
+    "withholding": 877.56
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x0.5 {}",
+   "input": {
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1086.62,
+    "child_reduction": 0,
+    "withholding": 438.78
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 2173.25,
+    "child_reduction": 0,
+    "withholding": 877.56
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1086.62,
+    "child_reduction": 0,
+    "withholding": 438.78
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2708.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2604.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2708.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2604.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2708.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "nr57_no_withholding": 2604.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 2173.25,
+    "child_reduction": 0,
+    "withholding": 877.56
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1086.62,
+    "child_reduction": 0,
+    "withholding": 438.78
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2500,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2500,
+    "employee_contribution": 326.75,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 2173.25,
+    "child_reduction": 0,
+    "withholding": 877.56
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2500.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1250,
+    "normal_monthly_gross": 2500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1250,
+    "employee_contribution": 163.38,
+    "annual_normal_gross": 30000,
+    "rate": 0.4038,
+    "child_exemption": 0,
+    "taxable_base": 1086.62,
+    "child_reduction": 0,
+    "withholding": 438.78
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x1 {}",
+   "input": {
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x0.5 {}",
+   "input": {
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "nr57_no_withholding": 3069.47,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "nr57_no_withholding": 2951.42,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "nr57_no_withholding": 3069.47,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "nr57_no_withholding": 2951.42,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2833.36,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2833.36,
+    "employee_contribution": 370.32,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 2463.04,
+    "child_reduction": 0,
+    "withholding": 1069.21
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2833.36 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1416.68,
+    "normal_monthly_gross": 2833.36,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1416.68,
+    "employee_contribution": 185.16,
+    "annual_normal_gross": 34000.32,
+    "rate": 0.4341,
+    "child_exemption": 0,
+    "taxable_base": 1231.52,
+    "child_reduction": 0,
+    "withholding": 534.6
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x1 {}",
+   "input": {
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x0.5 {}",
+   "input": {
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "nr57_no_withholding": 3182.76,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "nr57_no_withholding": 3060.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "nr57_no_withholding": 3182.76,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "nr57_no_withholding": 3060.34,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2937.93,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2937.93,
+    "employee_contribution": 383.98,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2553.95,
+    "child_reduction": 0,
+    "withholding": 1186.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 2937.93 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1468.97,
+    "normal_monthly_gross": 2937.93,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1468.97,
+    "employee_contribution": 191.99,
+    "annual_normal_gross": 35255.16,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1276.98,
+    "child_reduction": 0,
+    "withholding": 593.03
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x1 {}",
+   "input": {
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x0.5 {}",
+   "input": {
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "nr57_no_withholding": 3229.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "nr57_no_withholding": 3358.33,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "nr57_no_withholding": 3229.17,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3100,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3100,
+    "employee_contribution": 405.17,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2694.83,
+    "child_reduction": 0,
+    "withholding": 1251.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3100.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1550,
+    "normal_monthly_gross": 3100,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1550,
+    "employee_contribution": 202.59,
+    "annual_normal_gross": 37200,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1347.41,
+    "child_reduction": 0,
+    "withholding": 625.74
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x1 {}",
+   "input": {
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x0.5 {}",
+   "input": {
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "nr57_no_withholding": 3687.26,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "nr57_no_withholding": 3545.44,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3403.62,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3403.62,
+    "employee_contribution": 444.86,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 2958.76,
+    "child_reduction": 0,
+    "withholding": 1374.05
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3403.62 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1701.81,
+    "normal_monthly_gross": 3403.62,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1701.81,
+    "employee_contribution": 222.43,
+    "annual_normal_gross": 40843.44,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1479.38,
+    "child_reduction": 0,
+    "withholding": 687.02
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x1 {}",
+   "input": {
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x0.5 {}",
+   "input": {
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "nr57_no_withholding": 3791.67,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "nr57_no_withholding": 3645.83,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3500,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3500,
+    "employee_contribution": 457.45,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 3042.55,
+    "child_reduction": 0,
+    "withholding": 1412.96
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3500.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1750,
+    "normal_monthly_gross": 3500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1750,
+    "employee_contribution": 228.73,
+    "annual_normal_gross": 42000,
+    "rate": 0.4644,
+    "child_exemption": 0,
+    "taxable_base": 1521.27,
+    "child_reduction": 0,
+    "withholding": 706.48
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x1 {}",
+   "input": {
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x0.5 {}",
+   "input": {
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "nr57_no_withholding": 4140.14,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "nr57_no_withholding": 3980.91,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3821.67,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3821.67,
+    "employee_contribution": 499.49,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 3322.18,
+    "child_reduction": 0,
+    "withholding": 1710.26
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 3821.67 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 1910.84,
+    "normal_monthly_gross": 3821.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1910.84,
+    "employee_contribution": 249.75,
+    "annual_normal_gross": 45860.04,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 1661.09,
+    "child_reduction": 0,
+    "withholding": 855.13
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x1 {}",
+   "input": {
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x0.5 {}",
+   "input": {
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "nr57_no_withholding": 5407.63,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "nr57_no_withholding": 5199.65,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 4991.66,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.66,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 4339.25,
+    "child_reduction": 0,
+    "withholding": 2233.85
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.66 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2495.83,
+    "normal_monthly_gross": 4991.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.83,
+    "employee_contribution": 326.2,
+    "annual_normal_gross": 59899.92,
+    "rate": 0.5148,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1116.93
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x1 {}",
+   "input": {
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x0.5 {}",
+   "input": {
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "nr57_no_withholding": 5407.64,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "nr57_no_withholding": 5199.66,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 4991.67,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4991.67,
+    "employee_contribution": 652.41,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 4339.26,
+    "child_reduction": 0,
+    "withholding": 2321.5
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 4991.67 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 2495.84,
+    "normal_monthly_gross": 4991.67,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2495.84,
+    "employee_contribution": 326.21,
+    "annual_normal_gross": 59900.04,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2169.63,
+    "child_reduction": 0,
+    "withholding": 1160.75
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x1 {}",
+   "input": {
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x0.5 {}",
+   "input": {
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x1 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x0.5 {\"children\":1}",
+   "input": {
+    "children": 1,
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x1 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x0.5 {\"children\":2,\"spouse_situation\":\"spouse_no_income\"}",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_no_income",
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x1 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x0.5 {\"children\":3}",
+   "input": {
+    "children": 3,
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x1 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x0.5 {\"children\":5,\"children_disabled\":2}",
+   "input": {
+    "children": 5,
+    "children_disabled": 2,
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x1 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x0.5 {\"spouse_situation\":\"spouse_with_income\"}",
+   "input": {
+    "spouse_situation": "spouse_with_income",
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x1 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 6500,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6500,
+    "employee_contribution": 849.55,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 5650.45,
+    "child_reduction": 0,
+    "withholding": 3022.99
+   }
+  },
+  {
+   "name": "2026-12-18 monthly 6500.00 x0.5 {\"children\":1,\"single_parent\":true}",
+   "input": {
+    "children": 1,
+    "single_parent": true,
+    "amount": 3250,
+    "normal_monthly_gross": 6500,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3250,
+    "employee_contribution": 424.78,
+    "annual_normal_gross": 78000,
+    "rate": 0.535,
+    "child_exemption": 0,
+    "taxable_base": 2825.22,
+    "child_reduction": 0,
+    "withholding": 1511.49
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=1 single",
+   "input": {
+    "children": 1,
+    "spouse_situation": "single",
+    "amount": 1588.58,
+    "normal_monthly_gross": 1588.58,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1588.58,
+    "employee_contribution": 115.72,
+    "annual_normal_gross": 19062.96,
+    "nr57_no_withholding": 1720.96,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=1 spouse_with_income",
+   "input": {
+    "children": 1,
+    "spouse_situation": "spouse_with_income",
+    "amount": 1588.58,
+    "normal_monthly_gross": 1588.58,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1588.58,
+    "employee_contribution": 115.72,
+    "annual_normal_gross": 19062.96,
+    "nr57_no_withholding": 1720.96,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=2 single",
+   "input": {
+    "children": 2,
+    "spouse_situation": "single",
+    "amount": 1855.83,
+    "normal_monthly_gross": 1855.83,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1855.83,
+    "employee_contribution": 185.58,
+    "annual_normal_gross": 22269.96,
+    "nr57_no_withholding": 2010.48,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=2 spouse_with_income",
+   "input": {
+    "children": 2,
+    "spouse_situation": "spouse_with_income",
+    "amount": 1855.83,
+    "normal_monthly_gross": 1855.83,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 1855.83,
+    "employee_contribution": 185.58,
+    "annual_normal_gross": 22269.96,
+    "nr57_no_withholding": 2010.48,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=3 single",
+   "input": {
+    "children": 3,
+    "spouse_situation": "single",
+    "amount": 2381.66,
+    "normal_monthly_gross": 2381.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2381.66,
+    "employee_contribution": 311.29,
+    "annual_normal_gross": 28579.92,
+    "nr57_no_withholding": 2580.13,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=3 spouse_with_income",
+   "input": {
+    "children": 3,
+    "spouse_situation": "spouse_with_income",
+    "amount": 2381.66,
+    "normal_monthly_gross": 2381.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2381.66,
+    "employee_contribution": 311.29,
+    "annual_normal_gross": 28579.92,
+    "nr57_no_withholding": 2580.13,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=4 single",
+   "input": {
+    "children": 4,
+    "spouse_situation": "single",
+    "amount": 2970.83,
+    "normal_monthly_gross": 2970.83,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2970.83,
+    "employee_contribution": 388.28,
+    "annual_normal_gross": 35649.96,
+    "nr57_no_withholding": 3218.4,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=4 spouse_with_income",
+   "input": {
+    "children": 4,
+    "spouse_situation": "spouse_with_income",
+    "amount": 2970.83,
+    "normal_monthly_gross": 2970.83,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 2970.83,
+    "employee_contribution": 388.28,
+    "annual_normal_gross": 35649.96,
+    "nr57_no_withholding": 3218.4,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=5 single",
+   "input": {
+    "children": 5,
+    "spouse_situation": "single",
+    "amount": 3560,
+    "normal_monthly_gross": 3560,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3560,
+    "employee_contribution": 465.29,
+    "annual_normal_gross": 42720,
+    "nr57_no_withholding": 3856.67,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=5 spouse_with_income",
+   "input": {
+    "children": 5,
+    "spouse_situation": "spouse_with_income",
+    "amount": 3560,
+    "normal_monthly_gross": 3560,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 3560,
+    "employee_contribution": 465.29,
+    "annual_normal_gross": 42720,
+    "nr57_no_withholding": 3856.67,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=6 single",
+   "input": {
+    "children": 6,
+    "spouse_situation": "single",
+    "amount": 4149.16,
+    "normal_monthly_gross": 4149.16,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4149.16,
+    "employee_contribution": 542.29,
+    "annual_normal_gross": 49789.92,
+    "nr57_no_withholding": 4494.92,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=6 spouse_with_income",
+   "input": {
+    "children": 6,
+    "spouse_situation": "spouse_with_income",
+    "amount": 4149.16,
+    "normal_monthly_gross": 4149.16,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4149.16,
+    "employee_contribution": 542.29,
+    "annual_normal_gross": 49789.92,
+    "nr57_no_withholding": 4494.92,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=7 single",
+   "input": {
+    "children": 7,
+    "spouse_situation": "single",
+    "amount": 4738.33,
+    "normal_monthly_gross": 4738.33,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4738.33,
+    "employee_contribution": 619.3,
+    "annual_normal_gross": 56859.96,
+    "nr57_no_withholding": 5133.19,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=7 spouse_with_income",
+   "input": {
+    "children": 7,
+    "spouse_situation": "spouse_with_income",
+    "amount": 4738.33,
+    "normal_monthly_gross": 4738.33,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 4738.33,
+    "employee_contribution": 619.3,
+    "annual_normal_gross": 56859.96,
+    "nr57_no_withholding": 5133.19,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=8 single",
+   "input": {
+    "children": 8,
+    "spouse_situation": "single",
+    "amount": 5327.5,
+    "normal_monthly_gross": 5327.5,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 5327.5,
+    "employee_contribution": 696.31,
+    "annual_normal_gross": 63930,
+    "nr57_no_withholding": 5771.46,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=8 spouse_with_income",
+   "input": {
+    "children": 8,
+    "spouse_situation": "spouse_with_income",
+    "amount": 5327.5,
+    "normal_monthly_gross": 5327.5,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 5327.5,
+    "employee_contribution": 696.31,
+    "annual_normal_gross": 63930,
+    "nr57_no_withholding": 5771.46,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=9 single",
+   "input": {
+    "children": 9,
+    "spouse_situation": "single",
+    "amount": 5916.66,
+    "normal_monthly_gross": 5916.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 5916.66,
+    "employee_contribution": 773.3,
+    "annual_normal_gross": 70999.92,
+    "nr57_no_withholding": 6409.72,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=9 spouse_with_income",
+   "input": {
+    "children": 9,
+    "spouse_situation": "spouse_with_income",
+    "amount": 5916.66,
+    "normal_monthly_gross": 5916.66,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 5916.66,
+    "employee_contribution": 773.3,
+    "annual_normal_gross": 70999.92,
+    "nr57_no_withholding": 6409.72,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=10 single",
+   "input": {
+    "children": 10,
+    "spouse_situation": "single",
+    "amount": 6505.83,
+    "normal_monthly_gross": 6505.83,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6505.83,
+    "employee_contribution": 850.31,
+    "annual_normal_gross": 78069.96,
+    "nr57_no_withholding": 7047.98,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=10 spouse_with_income",
+   "input": {
+    "children": 10,
+    "spouse_situation": "spouse_with_income",
+    "amount": 6505.83,
+    "normal_monthly_gross": 6505.83,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 6505.83,
+    "employee_contribution": 850.31,
+    "annual_normal_gross": 78069.96,
+    "nr57_no_withholding": 7047.98,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=11 single",
+   "input": {
+    "children": 11,
+    "spouse_situation": "single",
+    "amount": 7095,
+    "normal_monthly_gross": 7095,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 7095,
+    "employee_contribution": 927.31,
+    "annual_normal_gross": 85140,
+    "nr57_no_withholding": 7686.25,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=11 spouse_with_income",
+   "input": {
+    "children": 11,
+    "spouse_situation": "spouse_with_income",
+    "amount": 7095,
+    "normal_monthly_gross": 7095,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 7095,
+    "employee_contribution": 927.31,
+    "annual_normal_gross": 85140,
+    "nr57_no_withholding": 7686.25,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=12 single",
+   "input": {
+    "children": 12,
+    "spouse_situation": "single",
+    "amount": 7684.16,
+    "normal_monthly_gross": 7684.16,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 7684.16,
+    "employee_contribution": 1004.32,
+    "annual_normal_gross": 92209.92,
+    "nr57_no_withholding": 8324.51,
+    "withholding": 0
+   }
+  },
+  {
+   "name": "2026-12-18 nr54 probe n=12 spouse_with_income",
+   "input": {
+    "children": 12,
+    "spouse_situation": "spouse_with_income",
+    "amount": 7684.16,
+    "normal_monthly_gross": 7684.16,
+    "pay_date": "2026-12-18"
+   },
+   "expected": {
+    "year_end_bonus": 7684.16,
+    "employee_contribution": 1004.32,
+    "annual_normal_gross": 92209.92,
+    "nr57_no_withholding": 8324.51,
+    "withholding": 0
+   }
+  }
+ ]
+}

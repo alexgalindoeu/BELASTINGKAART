@@ -550,6 +550,29 @@
     return out;
   }
 
+  // Bijlage III nrs. 53-57 on one exceptional payment (provisional method: see calculateDoubleHolidayPay).
+  // column: "holiday_pay" or "other" (nr. 53). Adds its steps and returns the withholding.
+  function exceptionalWithholding(add, column, amount, social, annual, input, bvp, v, ec) {
+    const twelfth = roundHalfUp((annual + amount) / 12);
+    const fam = Object.fromEntries(["spouse_situation", ...DHP_COUNTS, ...DHP_FLAGS].map(k => [k, input[k]]));
+    const m = bvCompute({ ...fam, gross_monthly: twelfth, social_contributions: roundHalfUp(ec.rate.value * twelfth) }, bvp.value);
+    if (m.withholding === 0) {
+      add("nr57_no_withholding", twelfth, "nr. 57");
+      return add("withholding", 0, "nr. 57");
+    }
+    const band = v.rates_by_normal_annual_gross.find(b => b.upper == null || annual <= b.upper + 1e-9);
+    const rate = add("rate", band[column], "nr. 53, column " + column);
+    const n = input.children + input.children_disabled;
+    const limit = v.child_exemption_limit_by_count[String(n)];
+    const exempt = add("child_exemption", n >= 1 && annual <= limit ? limit - annual : 0, "nr. 54");
+    const base = add("taxable_base", Math.max(0, roundHalfUp(amount - social - exempt)), "assumption: after the employee contribution");
+    const wh = roundHalfUp(rate * base);
+    let red = 0;
+    if (n >= 1 && n <= 5) { const cr = v.child_reduction[n - 1]; if (annual <= cr.max_normal_annual_gross) red = roundHalfUp(wh * cr.pct); }
+    add("child_reduction", red, "nr. 55");
+    return add("withholding", roundHalfUp(wh - red), "nrs. 53-55");
+  }
+
   function calculateDoubleHolidayPay(input, parameters) {
     const none = { net: null, steps: [] };
     const nm = dhpNotModelled(input);
@@ -578,29 +601,53 @@
     const amount = add("double_holiday_pay", input.amount, "input");
     const social = add("special_employee_deduction", roundHalfUp(ec.double_holiday_pay_deduction.value * amount), "RSZ: 13,07 % on the double holiday pay");
     const annual = add("annual_normal_gross", roundHalfUp(12 * input.normal_monthly_gross), "assumption: 12 x normal monthly gross (nr. 53)");
-    const twelfth = roundHalfUp((annual + amount) / 12);
-    const fam = Object.fromEntries(["spouse_situation", ...DHP_COUNTS, ...DHP_FLAGS].map(k => [k, input[k]]));
-    const m = bvCompute({ ...fam, gross_monthly: twelfth, social_contributions: roundHalfUp(ec.rate.value * twelfth) }, bvp.value);
-    let wh;
-    if (m.withholding === 0) {
-      add("nr57_no_withholding", twelfth, "nr. 57");
-      wh = add("withholding", 0, "nr. 57");
-    } else {
-      const band = v.rates_by_normal_annual_gross.find(b => b.upper == null || annual <= b.upper + 1e-9);
-      const rate = add("rate", band.holiday_pay, "nr. 53, holiday-pay column");
-      const n = input.children + input.children_disabled;
-      const limit = v.child_exemption_limit_by_count[String(n)];
-      const exempt = add("child_exemption", n >= 1 && annual <= limit ? limit - annual : 0, "nr. 54");
-      const base = add("taxable_base", Math.max(0, roundHalfUp(amount - social - exempt)), "assumption: after the 13,07 % deduction");
-      wh = roundHalfUp(rate * base);
-      let red = 0;
-      if (n >= 1 && n <= 5) { const cr = v.child_reduction[n - 1]; if (annual <= cr.max_normal_annual_gross) red = roundHalfUp(wh * cr.pct); }
-      add("child_reduction", red, "nr. 55");
-      wh = add("withholding", roundHalfUp(wh - red), "nrs. 53-55");
-    }
+    const wh = exceptionalWithholding(add, "holiday_pay", amount, social, annual, input, bvp, v, ec);
     const net = add("net", roundHalfUp(amount - social - wh), "double holiday pay - deduction - withholding");
     const provisional = chain.some(([, p]) => p.status !== "confirmed");
     return { status: provisional ? "provisional" : "confirmed", net, steps, missing: [], not_modelled: [] };
+  }
+
+  // --- Year-end bonus of a private-sector bediende paid in a month of 2026: employee contribution and
+  // withholding only. No net: the special contribution of a quarter with unequal months is pending
+  // (payroll.special_social_security_contribution.method_non_constant_quarter). Mirrors R/13_exceptional_pay.R.
+  function calculateYearEndBonusWithholding(input, parameters) {
+    const none = { withholding: null, employee_contribution: null, steps: [] };
+    const nm = dhpNotModelled(input);
+    if (input.piece_rate !== false) nm.push("piece_rate must be false (nr. 56 flat rate not modelled)");
+    if (nm.length) return { status: "not_modelled", ...none, missing: [], not_modelled: nm };
+    for (const k of ["amount", "normal_monthly_gross"]) {
+      const x = input[k];
+      if (typeof x !== "number" || !Number.isFinite(x) || x <= 0) throw new RangeError(k + " must be positive and finite");
+      if (Math.abs(x * 100 - Math.round(x * 100)) > 1e-6) throw new RangeError(k + " must be in whole cents");
+    }
+    if (!input.pay_date) throw new Error("pay_date is required to select the period");
+    if (input.amount > input.normal_monthly_gross + 1e-9)
+      return { status: "not_modelled", ...none, missing: [], not_modelled: ["a bonus above the reference wage S changes the work bonus"] };
+    const ec = parameters?.social_security?.employee_contribution, wb = ec?.work_bonus;
+    const ex = parameters?.payroll?.exceptional_pay_withholding, w = parameters?.payroll?.professional_withholding;
+    let exp = null, bvp = null, wbp = null;
+    try { bvp = bvPeriod(w, input.pay_date); } catch { bvp = null; }
+    try { wbp = workBonusPeriod(wb, String(input.pay_date).slice(0, 8) + "01"); } catch { wbp = null; }
+    if (bvp) for (const [k, p] of Object.entries(ex?.periods ?? {}))
+      if (input.pay_date >= String(p.effective_from) && input.pay_date <= String(p.effective_to)) exp = { ...p, key: k };
+    const chain = [["year-end bonus contribution", ec?.year_end_bonus], ["employee rate", ec?.rate],
+      ["rounding of the employee contribution", ec?.amount_rounding], ["work bonus method", wb?.method_full_month_bediende],
+      ["work bonus period", wbp], ["exceptional pay method", ex?.method], ["exceptional pay period", exp],
+      ["withholding method", w?.method], ["withholding period", bvp]];
+    const ok = ["confirmed", ...(input.allow_provisional === true ? ["provisional"] : [])];
+    const missing = chain.filter(([, p]) => !p || p.value == null || !ok.includes(p.status)).map(([k]) => k);
+    if (missing.length) return { status: "blocked", ...none, missing, not_modelled: [] };
+    const steps = [];
+    const add = (id, value, rule) => { steps.push({ id, value, rule }); return value; };
+    const g = input.normal_monthly_gross;
+    const amount = add("year_end_bonus", input.amount, "input");
+    // Assumption: 13,07 % and work-bonus cap on the total of the month; S = normal wage (bonus excluded up to S).
+    const dueOf = gross => { const full = roundHalfUp(ec.rate.value * gross); return roundHalfUp(full - workBonusMonth(wbp, g, 1, "bedienden", full).P); };
+    const social = add("employee_contribution", roundHalfUp(dueOf(g + amount) - dueOf(g)), "13,07 % on the month with the bonus minus without; work bonus on S = normal wage");
+    const annual = add("annual_normal_gross", roundHalfUp(12 * g), "assumption: 12 x normal monthly gross (nr. 53)");
+    const wh = exceptionalWithholding(add, "other", amount, social, annual, input, bvp, exp.value, ec);
+    const provisional = chain.some(([, p]) => p.status !== "confirmed");
+    return { status: provisional ? "provisional" : "confirmed", withholding: wh, employee_contribution: social, steps, missing: [], not_modelled: [] };
   }
 
   function calculate() {
@@ -646,7 +693,7 @@
       calculate: pbCalculate
     }),
     monthlyNet: Object.freeze({ calculate: calculateMonthlyNet }),
-    exceptionalPay: Object.freeze({ doubleHolidayPay: calculateDoubleHolidayPay }),
+    exceptionalPay: Object.freeze({ doubleHolidayPay: calculateDoubleHolidayPay, yearEndBonusWithholding: calculateYearEndBonusWithholding }),
     calculate
   });
 })();

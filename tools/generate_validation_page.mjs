@@ -43,6 +43,8 @@ const LABELS = [
   [/^wonen\.supplementary_duties_surcharge$/, 'Verkooprecht: belastingverhoging op aanvullende rechten', 'Droit de vente : majoration des droits complémentaires'],
   [/^wonen\.cadastral_income_indexation$/, 'Kadastraal inkomen: indexatiecoëfficiënt', 'Revenu cadastral : coefficient d’indexation'],
   [/^social_security\.employee_contribution\.double_holiday_pay_deduction$/, 'Inhouding op het dubbel vakantiegeld', 'Retenue sur le double pécule de vacances'],
+  [/^social_security\.employee_contribution\.year_end_bonus$/, 'Eindejaarspremie: RSZ-bijdrage en werkbonus', 'Prime de fin d’année : cotisation ONSS et bonus à l’emploi'],
+  [/^payroll\.special_social_security_contribution\.method_non_constant_quarter$/, 'Bijzondere bijdrage: kwartaal met ongelijke maandlonen', 'Cotisation spéciale : trimestre aux salaires mensuels inégaux'],
   [/^social_security\.employee_contribution\.amount_rounding$/, 'Persoonlijke RSZ-bijdrage: afronding van het bedrag', 'Cotisation personnelle ONSS : arrondi du montant'],
   [/^social_security\.employee_contribution\.work_bonus\.method_full_month_bediende$/, 'Werkbonus: methode voor bedienden met volledige maanden', 'Bonus à l’emploi : méthode pour employés à mois complets'],
   [/^payroll\.special_social_security_contribution\.method_individual_constant_quarter$/, 'Bijzondere bijdrage: methode voor individuele aanslag, vast kwartaalloon', 'Cotisation spéciale : méthode pour imposition individuelle, salaire trimestriel constant'],

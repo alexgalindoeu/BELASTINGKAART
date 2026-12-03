@@ -57,6 +57,38 @@ employee_contribution:
       pay does not count for the band of the special social-security contribution ('komt het niet in
       aanmerking om uit te maken in welke schijf van de bijzondere bijdrage de werknemer valt'). The
       amount of the double holiday pay itself follows the holiday-pay legislation and is an input.
+  year_end_bonus:
+    # Year-end bonus (eindejaarspremie / prime de fin d'année) of a bediende paid with or next to the
+    # monthly wage. Subject to the ordinary contribution; excluded from the work-bonus reference wage S.
+    value:
+      subject_to_ordinary_contribution: true
+      dmfa_remuneration_code: 2
+      work_bonus_reference_wage_excludes_bonus_up_to_S: true
+      contribution_rounding_unit: null
+    status: provisional
+    jurisdiction: federal
+    income_year: 2026
+    assessment_year: null
+    effective_from: 2026-01-01
+    effective_to: 2026-12-31
+    source_name: RSZ / ONSS
+    source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/fill_in_dmfa/dmfa_fillinrules/salarydata/remunerationcode.html
+    source_title: Administratieve instructies RSZ 2026/3 — Looncode (code 2) en Werkbonus (refertemaandloon S)
+    source_url_fr: https://www.socialsecurity.be/employer/instructions/dmfa/fr/2026-3/instructions/fill_in_dmfa/dmfa_fillinrules/salarydata/remunerationcode.html
+    confirmation_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/workers_reductions/workbonus.html
+    retrieved_at: 2026-12-03
+    unit: method
+    rounding: not stated for a bonus paid next to the wage of the month
+    notes: >-
+      Remuneration code 2, verbatim: 'Premies en gelijkaardige voordelen die worden toegekend onafhankelijk
+      van het aantal effectief gewerkte dagen tijdens het aangiftekwartaal. Het gaat om voordelen waarop
+      SZ-bijdragen verschuldigd zijn [...] Voorbeelden zijn: eindejaarspremies'. Work bonus, reference
+      monthly wage S, verbatim: 'Hierbij houdt u geen rekening met: [...] de eindejaarspremies (13de maand,
+      [...]) tot beloop van het bedrag van het refertemaandloon (S) dat in aanmerking wordt genomen om de
+      vermindering te berekenen voor de maand waarin die eindejaarspremie normaal wordt uitbetaald'.
+      Provisional only because no text says whether the 13,07 % and the work-bonus cap are rounded on
+      the total of the month (wage + bonus) or on each payment; the internal engine assumes the total of
+      the month. A bonus above S changes S and is not modelled.
   amount_rounding:
     value: half_up_eurocent_per_month
     status: confirmed

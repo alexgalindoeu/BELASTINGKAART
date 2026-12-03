@@ -87,3 +87,47 @@ test('double holiday pay: other profiles are not modelled and bad amounts throw'
   for (const k of ['amount', 'normal_monthly_gross']) for (const v of [0, -1, NaN, Infinity, '3220', 3220.001])
     assert.throws(() => dhp(dIn(dSample, { [k]: v }), data), new RegExp(k));
 });
+
+// --- Year-end bonus: employee contribution and withholding only (BKTaxEngine.exceptionalPay.yearEndBonusWithholding).
+const yeb = ctx.window.BKTaxEngine.exceptionalPay.yearEndBonusWithholding;
+const fxy = JSON.parse(await readFile(new URL('./fixtures/year_end_bonus_cases.json', import.meta.url), 'utf8'));
+const yIn = (c, x = {}) => ({ ...fxy.base, ...c.input, ...x });
+const ySample = fxy.cases.find(c => c.name === '2026-12-18 monthly 3500.00 x1 {}');
+
+test('year-end bonus: JS matches the independent fixture to the cent, step by step', () => {
+  assert.ok(fxy.cases.length >= 400);
+  assert.ok(fxy.cases.some(c => 'nr57_no_withholding' in c.expected) && fxy.cases.some(c => c.expected.child_reduction > 0));
+  assert.ok(fxy.cases.some(c => Math.abs(c.expected.employee_contribution - Math.round(c.input.amount * 13.07) / 100) > 0.011), 'work-bonus effect covered');
+  for (const c of fxy.cases) {
+    const r = yeb(yIn(c, { allow_provisional: true }), data);
+    assert.equal(r.status, 'provisional', c.name);
+    const got = Object.fromEntries(r.steps.map(s => [s.id, s.value]));
+    assert.deepEqual(Object.keys(got).sort(), Object.keys(c.expected).sort(), c.name);
+    for (const [k, e] of Object.entries(c.expected)) assert.ok(Math.abs(got[k] - e) < 1e-9, `${c.name} ${k}: ${got[k]} != ${e}`);
+    assert.equal(r.withholding, got.withholding); assert.equal(r.employee_contribution, got.employee_contribution);
+    assert.equal(r.net, undefined, 'no net while the special contribution is pending');
+  }
+});
+
+test('year-end bonus: sample 3500/month, the "other" column of nr. 53', () => {
+  assert.deepEqual(ySample.expected, { year_end_bonus: 3500, employee_contribution: 457.45, annual_normal_gross: 42000, rate: 0.4644,
+    child_exemption: 0, taxable_base: 3042.55, child_reduction: 0, withholding: 1412.96 });
+});
+
+test('year-end bonus: blocked to the public; the special contribution of the quarter is pending', () => {
+  const r = yeb(yIn(ySample), data);
+  assert.equal(r.status, 'blocked'); assert.equal(r.withholding, null);
+  assert.deepEqual([...r.missing], ['year-end bonus contribution', 'exceptional pay method']);
+  const sp = data.payroll.special_social_security_contribution.method_non_constant_quarter;
+  assert.equal(sp.status, 'pending'); assert.equal(sp.value, null);
+  const ec = data.social_security.employee_contribution.year_end_bonus;
+  assert.equal(ec.value.subject_to_ordinary_contribution, true); assert.equal(ec.value.work_bonus_reference_wage_excludes_bonus_up_to_S, true);
+});
+
+test('year-end bonus: other cases are not modelled and bad amounts throw', () => {
+  for (const [k, v] of [['piece_rate', true], ['piece_rate', undefined], ['category', 'arbeiders'], ['children', -1], ['children_disabled', 1]])
+    assert.equal(yeb(yIn(ySample, { allow_provisional: true, [k]: v }), data).status, 'not_modelled', k);
+  assert.equal(yeb(yIn(ySample, { allow_provisional: true, amount: 3500.01 }), data).status, 'not_modelled', 'bonus above S');
+  for (const k of ['amount', 'normal_monthly_gross']) for (const v of [0, -1, NaN, '3500', 3500.001])
+    assert.throws(() => yeb(yIn(ySample, { [k]: v }), data), new RegExp(k));
+});

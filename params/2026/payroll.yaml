@@ -348,6 +348,31 @@ special_social_security_contribution:
       grondslag dient voor de vermindering [...] voor andere gezinslasten'. RSZ: legal cohabitants are
       spouses. Pensions of the spouse and the year of marriage (no joint assessment) are not modelled.
       Provisional: no text states the rounding; minimum of 5.15 EUR (law) against 5.90 EUR (RSZ months 1-2).
+  method_non_constant_quarter:
+    # Quarter in which the monthly wages differ (for example a year-end bonus in December).
+    value: null
+    status: pending
+    jurisdiction: federal
+    income_year: 2026
+    assessment_year: null
+    effective_from: 2026-01-01
+    effective_to: 2026-12-31
+    source_name: RSZ / ONSS
+    source_url: https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/special_contributions/other_specialcontributions/specialsocialsecuritycontribution.html
+    source_title: Administratieve instructies RSZ 2026/3 — Bijzondere bijdrage voor de sociale zekerheid
+    source_url_fr: https://www.socialsecurity.be/employer/instructions/dmfa/fr/2026-3/instructions/special_contributions/other_specialcontributions/specialsocialsecuritycontribution.html
+    law_url: https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=1994033031&table_name=wet
+    retrieved_at: 2026-12-03
+    unit: method
+    rounding: not stated
+    notes: >-
+      The band follows the declared quarterly wage, but the variable part is a percentage 'van het
+      gedeelte van het maandloon dat [...] overschrijdt' added to an amount 'per kwartaal' (RSZ, e.g.
+      '30,99 EUR per kwartaal, verhoogd met 1,10 % van het gedeelte van het maandloon dat 2.190,18 EUR
+      overschrijdt'). When the three monthly wages differ, neither the RSZ instructions nor art. 109 of
+      the law of 30 March 1994 say which monthly wage (each month, the average or the third month) the
+      percentage applies to. Until an official text settles it, the special contribution of a quarter
+      with a year-end bonus is not calculated, and no net amount of a year-end bonus is shown.
   legal_monthly_schedule:
     # Art. 109, § 1, second and third paragraphs. q_*: declared quarterly wage; the rate applies
     # to the part of the monthly wage above rate_above_monthly. Amounts per month.
