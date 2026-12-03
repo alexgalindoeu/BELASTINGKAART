@@ -36,7 +36,11 @@ test('every NL/FR page uses the shared shell: stylesheet, theme toggle, skip lin
     assert.match(html, /<header class="appbar">/, route);
     assert.match(html, /<footer class="footer">/, route);
     assert.match(html, /js\/ui\.js/, route);
-    assert.match(html, /class="brand-name">Belastingkaart</, route);
+    assert.match(html, /<a class="brand"[^>]+aria-label="Belastingkaart[,\s]/, route);
+    const mark = html.match(/<svg class="brand-icon"[^>]* aria-hidden="true"[^>]*>(.*?)<\/svg>/)?.[1];
+    assert.ok(mark, route);
+    assert.deepEqual(all(mark, /<path class="(brand-[\w-]+)"/g), ['brand-bowl-top', 'brand-bowl-bottom', 'brand-stem'], route);
+    assert.match(html, /class="brand-name"><span class="sr-only">B<\/span>elastingkaart<\/span>/, route);
   }
 });
 
