@@ -15,17 +15,24 @@
     // a final open-ended bracket.
     let tax = 0;
     let lower = 0;
-    for (const bracket of brackets) {
-      const upper = bracket.upper ?? Infinity;
-      if (!Number.isFinite(bracket.rate) || bracket.rate < 0)
+    for (const [index, bracket] of brackets.entries()) {
+      if (!Number.isFinite(bracket?.rate) || bracket.rate < 0)
         throw new Error("Invalid marginal tax rate.");
+      const upper = bracket.upper ?? Infinity;
+      if (upper === Infinity) {
+        if (index !== brackets.length - 1)
+          throw new Error("Only the final progressive tax bracket may be open-ended.");
+      } else if (!Number.isFinite(upper)) {
+        throw new Error("Invalid progressive tax threshold.");
+      }
       if (upper <= lower)
         throw new Error("Progressive tax thresholds must be strictly increasing.");
-      if (base <= upper) return tax + (base-lower)*bracket.rate;
-      tax += (upper-lower)*bracket.rate;
+      if (index === brackets.length - 1 && upper !== Infinity)
+        throw new Error("Progressive scale must include a final open-ended bracket.");
+      tax += Math.max(0, Math.min(base, upper) - lower) * bracket.rate;
       lower = upper;
     }
-    throw new Error("Progressive scale must include a final open-ended bracket.");
+    return tax;
   }
 
   // --- Sociale werkbonus (RSZ DmfA instructions). Mirrors R/03_social_security.R.
@@ -109,6 +116,11 @@
   }
 
   function bvPeriod(withholding, payDate) {
+    if (typeof payDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(payDate))
+      throw new RangeError("pay_date must be a valid YYYY-MM-DD date");
+    const date = new Date(payDate + "T00:00:00Z");
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== payDate)
+      throw new RangeError("pay_date must be a valid YYYY-MM-DD date");
     const periods = withholding?.periods;
     if (!periods || !Object.keys(periods).length) throw new Error("No withholding periods available");
     for (const [key, p] of Object.entries(periods)) {

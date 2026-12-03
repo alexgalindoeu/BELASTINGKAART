@@ -17,6 +17,16 @@ testthat::test_that("work-bonus cases match the shared R/JS fixture (incl. offic
   }
 })
 
+testthat::test_that("the work-bonus period requires a real ISO date or R Date", {
+  work_bonus <- wb
+  for (date in c("2026-02-29", "2026-2-01", "2026-02-01 garbage", "2026/02/01")) {
+    testthat::expect_error(work_bonus_period(work_bonus, date), "valid calendar date")
+  }
+  date <- "2026-08-01"
+  testthat::expect_identical(work_bonus_period(work_bonus, as.Date(date))$key,
+    work_bonus_period(work_bonus, date)$key)
+})
+
 testthat::test_that("the period in force is selected by date, including Q4 2026", {
   for (s in fx$period_selection)
     testthat::expect_equal(work_bonus_period(wb, s$date)$key, s$key, label = s$date)

@@ -35,7 +35,7 @@ bv_not_modelled_hooks <- function(input) {
 bv_period <- function(withholding, pay_date) {
   periods <- withholding$periods
   if (is.null(periods) || !length(periods)) stop("No withholding periods available", call.=FALSE)
-  d <- as.Date(pay_date)
+  d <- require_calendar_date(pay_date, "pay_date")
   for (key in names(periods)) {
     p <- periods[[key]]
     from <- as.Date(as.character(p$effective_from))

@@ -74,6 +74,10 @@ test('any other profile is not modelled, and an absent field is not assumed', ()
   }
   for (const k of Object.keys(fx.base)) { const i = internal(); delete i[k]; assert.equal(calc(i, data).status, 'not_modelled', k); }
   assert.equal(calc(internal({ pay_date: '2027-01-04' }), data).status, 'blocked'); // no 2027 withholding rules
+  const invalidDate = calc(internal({ pay_date: '2026-02-31' }), data);
+  assert.equal(invalidDate.status, 'blocked');
+  assert.equal(invalidDate.net, null);
+  assert.ok(invalidDate.missing.includes('withholding period'));
 });
 
 test('couples: definition of the spouse, excluded wages and the joint method', () => {

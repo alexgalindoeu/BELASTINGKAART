@@ -36,6 +36,14 @@ testthat::test_that("the engine blocks when the method or the period is not conf
   testthat::expect_identical(r$status, "blocked")
 })
 
+testthat::test_that("the withholding period requires a real ISO date or R Date", {
+  withholding <- payroll$professional_withholding
+  for (date in c("2026-02-29", "2026-2-01", "2026-02-01 garbage", "2026/02/01")) {
+    testthat::expect_error(bv_period(withholding, date), "valid calendar date")
+  }
+  testthat::expect_identical(bv_period(withholding, as.Date("2026-08-01"))$key, "2026_08")
+})
+
 testthat::test_that("the period is chosen by payment date; luik B is 63 pct from August", {
   testthat::expect_identical(bv_period(payroll$professional_withholding, "2026-07-31")$key, "2026_01")
   testthat::expect_identical(bv_period(payroll$professional_withholding, "2026-08-01")$key, "2026_08")

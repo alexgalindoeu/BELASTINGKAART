@@ -12,7 +12,7 @@ parameter_value <- function(x, label="parameter") {
 work_bonus_period <- function(work_bonus, date) {
   periods <- work_bonus$periods
   if (is.null(periods) || !length(periods)) stop("No work-bonus periods available", call.=FALSE)
-  date <- as.Date(date)
+  date <- require_calendar_date(date, "date")
   from <- as.Date(vapply(periods, function(p) as.character(p$effective_from), ""))
   ok <- from <= date
   if (!any(ok)) stop("No work-bonus period covers ", date, call.=FALSE)

@@ -24,6 +24,20 @@ test('invalid bases and malformed brackets are rejected', () => {
   assert.throws(()=>engine.progressiveTax(100,[{upper:50,rate:.1}]),/open-ended/);
 });
 
+test('validates the whole progressive scale even below the first threshold', () => {
+  const first = { upper: 100, rate: .25 };
+  const last = { upper: null, rate: .4 };
+  for (const base of [0, 50]) {
+    assert.throws(() => engine.progressiveTax(base, [first]), /open-ended/);
+    assert.throws(() => engine.progressiveTax(base, [last, first]), /open-ended/);
+    assert.throws(() => engine.progressiveTax(base, [first, { upper: 75, rate: .3 }, last]), /strictly increasing/);
+    assert.throws(() => engine.progressiveTax(base, [first, { upper: '200', rate: .3 }, last]), /Invalid progressive tax threshold/);
+    assert.throws(() => engine.progressiveTax(base, [first, { ...last, rate: NaN }]), /Invalid marginal tax rate/);
+  }
+  assert.equal(engine.progressiveTax(50, [first, { upper: Infinity, rate: .4 }]), 12.5);
+  assert.equal(engine.progressiveTax(150, [first, { rate: .4 }]), 45);
+});
+
 test('JS engine matches the shared R/JS parity fixture', async () => {
   const fx = JSON.parse(await readFile(new URL('./fixtures/progressive_scale_cases.json', import.meta.url), 'utf8'));
   for (const c of fx.cases)

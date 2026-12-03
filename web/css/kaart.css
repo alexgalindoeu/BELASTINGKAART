@@ -26,14 +26,14 @@
     --m-g3: #4fa888; --m-g2: #2f6b57; --m-g1: #21403a; --m-0: #1f2838;
     --m-r1: #4a2c27; --m-r2: #8c4a3a; --m-r3: #d9826a;
     --m-vlg: #2c3f6e; --m-bru: #6b4626; --m-wal: #1f5547;
-    --m-tu: #ffd84d; --m-border: #0b1019; --m-region-line: #e7ebf3; --m-prov-line: rgba(231, 235, 243, .4);
+    --m-tu: var(--accent); --m-border: var(--bg); --m-region-line: var(--ink); --m-prov-line: rgba(238, 241, 248, .4);
   }
 }
 :root[data-theme="dark"] {
   --m-g3: #4fa888; --m-g2: #2f6b57; --m-g1: #21403a; --m-0: #1f2838;
   --m-r1: #4a2c27; --m-r2: #8c4a3a; --m-r3: #d9826a;
   --m-vlg: #2c3f6e; --m-bru: #6b4626; --m-wal: #1f5547;
-  --m-tu: #ffd84d; --m-border: #0b1019; --m-region-line: #e7ebf3; --m-prov-line: rgba(231, 235, 243, .4);
+  --m-tu: var(--accent); --m-border: var(--bg); --m-region-line: var(--ink); --m-prov-line: rgba(238, 241, 248, .4);
 }
 
 /* The plate (.cover-map), its title (.card-title), .map-wrap and .note come from components.css,

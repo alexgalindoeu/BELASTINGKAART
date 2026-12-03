@@ -63,6 +63,18 @@ test('inconsistent inputs are rejected', () => {
   assert.throws(() => bv.compute({ gross_monthly: -1 }, v), /non-negative/);
 });
 
+test('invalid payment dates cannot select a confirmed withholding period', () => {
+  const w = payroll.professional_withholding;
+  for (const payDate of ['2026-02-29', '2026-02-31', '2026-01-00', '2026-2-03',
+    '2026-02-03T00:00:00Z', '2026-02-03\n', 20260203]) {
+    assert.throws(() => bv.period(w, payDate), /valid YYYY-MM-DD date/);
+    const r = bv.calculate({ pay_date: payDate, gross_monthly: 3000 }, payroll);
+    assert.equal(r.status, 'blocked', String(payDate));
+    assert.equal(r.withholding, null);
+  }
+  assert.equal(bv.period(w, '2026-02-28').key, '2026_01');
+});
+
 test('the public net-salary calculation stays blocked', () => {
   assert.equal(engine.calculate().status, 'blocked');
   assert.equal(payroll.professional_withholding.status, undefined);

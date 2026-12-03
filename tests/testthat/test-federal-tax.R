@@ -13,6 +13,24 @@ testthat::test_that("negative taxable income is rejected", {
   testthat::expect_error(calculate_tax_on_taxable_income(-1, list()), "non-negative")
 })
 
+testthat::test_that("the complete progressive scale is validated even at low incomes", {
+  first <- list(upper = 1000, rate = 0.25)
+  open <- list(rate = 0.50)
+
+  testthat::expect_equal(calculate_tax_on_taxable_income(0, list(first, open)), 0)
+  testthat::expect_error(calculate_tax_on_taxable_income(100, list(first)), "final open-ended")
+  testthat::expect_error(calculate_tax_on_taxable_income(0, list(first)), "final open-ended")
+  testthat::expect_error(calculate_tax_on_taxable_income(100, list(open, first)), "Only the final")
+  testthat::expect_error(
+    calculate_tax_on_taxable_income(100, list(first, list(upper = 900, rate = 0.30), open)),
+    "strictly increasing"
+  )
+  testthat::expect_error(
+    calculate_tax_on_taxable_income(100, list(first, list(rate = -0.10))),
+    "Invalid marginal tax rate"
+  )
+})
+
 testthat::test_that("R engine matches the shared R/JS parity fixture", {
   fx <- jsonlite::fromJSON(file.path("..", "..", "test", "fixtures", "progressive_scale_cases.json"),
                            simplifyVector = FALSE)
