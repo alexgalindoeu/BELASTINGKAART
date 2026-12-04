@@ -23,6 +23,7 @@ jobs:
       - run: npm run check:validation
       - run: npm run check:zelfstandigen
       - run: npm run check:gemeentebelasting
+      - run: npm run check:gemeentepaginas
 
   r:
     runs-on: ubuntu-latest

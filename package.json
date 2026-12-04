@@ -27,7 +27,9 @@
     "check:gemeentebelasting": "node tools/export_gemeentebelasting.mjs --check",
     "build:kaart": "node tools/build_kaart.mjs",
     "check:kaart": "node tools/check_kaart.mjs",
-    "test:browser:kaart": "node test/browser/kaart.browser.mjs"
+    "test:browser:kaart": "node test/browser/kaart.browser.mjs",
+    "build:gemeentepaginas": "node tools/build_gemeentepaginas.mjs",
+    "check:gemeentepaginas": "node tools/build_gemeentepaginas.mjs --check"
   },
   "engines": { "node": ">=20" },
   "devDependencies": {
