@@ -6,15 +6,16 @@
      .kaart-tip       tooltip that follows the pointer (or the keyboard focus)
      .legend          legend: scale bar with end labels, "your municipality" swatch
    Map tokens (light and dark):
-     --m-g3..--m-g1 --m-0 --m-r1..--m-r3   diverging ramp (lower ← yours → higher), only with confirmed rates
+     --m-g3..--m-g1 --m-0 --m-r1..--m-r3   diverging ramp (lower ← yours → higher), only with confirmed rates: blue / gray / red,
+                                            one hue per arm, OKLab-checked against the map plate (light and dark)
      --m-vlg --m-bru --m-wal                neutral region tint (colour-blind safe: blue / orange / bluish green,
                                             also distinct in lightness)
      --m-tu --m-border
    ========================================================================== */
 :root {
-  --m-g3: #2b7a5f; --m-g2: #6fb197; --m-g1: #bfdfd1;
-  --m-0: #e1e5ee;
-  --m-r1: #f0d2c7; --m-r2: #dc967f; --m-r3: #b45640;
+  --m-g3: #0d5c9c; --m-g2: #4086c9; --m-g1: #80b1e4;
+  --m-0: #d6d7da;
+  --m-r1: #e29687; --m-r2: #cb5945; --m-r3: #9c2d1a;
   --m-vlg: #b9c9ee; --m-bru: #efc49d; --m-wal: #a9dcc9;
   --m-tu: #ffd23f;
   --m-border: #ffffff;
@@ -23,15 +24,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --m-g3: #4fa888; --m-g2: #2f6b57; --m-g1: #21403a; --m-0: #1f2838;
-    --m-r1: #4a2c27; --m-r2: #8c4a3a; --m-r3: #d9826a;
+    --m-g3: #88c0f9; --m-g2: #5b97d3; --m-g1: #45719d; --m-0: #44464a;
+    --m-r1: #9d5652; --m-r2: #d86e69; --m-r3: #fc958f;
     --m-vlg: #2c3f6e; --m-bru: #6b4626; --m-wal: #1f5547;
     --m-tu: var(--accent); --m-border: var(--bg); --m-region-line: var(--ink); --m-prov-line: rgba(238, 241, 248, .4);
   }
 }
 :root[data-theme="dark"] {
-  --m-g3: #4fa888; --m-g2: #2f6b57; --m-g1: #21403a; --m-0: #1f2838;
-  --m-r1: #4a2c27; --m-r2: #8c4a3a; --m-r3: #d9826a;
+  --m-g3: #88c0f9; --m-g2: #5b97d3; --m-g1: #45719d; --m-0: #44464a;
+  --m-r1: #9d5652; --m-r2: #d86e69; --m-r3: #fc958f;
   --m-vlg: #2c3f6e; --m-bru: #6b4626; --m-wal: #1f5547;
   --m-tu: var(--accent); --m-border: var(--bg); --m-region-line: var(--ink); --m-prov-line: rgba(238, 241, 248, .4);
 }

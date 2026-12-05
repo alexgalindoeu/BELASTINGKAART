@@ -32,7 +32,7 @@
       chosen: (n, r) => `Jouw gemeente: ${n} (${r}).`, lower: "Lager tarief", higher: "Hoger tarief",
       rate: "Aanvullende gemeentebelasting", same: "Hetzelfde tarief als in", lowerThan: "lager dan in", higherThan: "hoger dan in",
       year: (a, i) => `Tarieven aanslagjaar ${a} (inkomsten ${i}), FOD Financiën`, yearShort: a => `aanslagjaar ${a}`,
-      pp: "procentpunt", notFound: q => `Geen gemeente gevonden voor „${q}”.`, all: "Heel de kaart",
+      pp: "procentpunt", step: "Elke kleurstap: 0,5 procentpunt verschil", notFound: q => `Geen gemeente gevonden voor „${q}”.`, all: "Heel de kaart",
       zoomed: n => `Ingezoomd op ${n}.`
     },
     fr: {
@@ -40,7 +40,7 @@
       chosen: (n, r) => `Votre commune : ${n} (${r}).`, lower: "Taux plus bas", higher: "Taux plus élevé",
       rate: "Taxe communale additionnelle", same: "Même taux qu’à", lowerThan: "de moins qu’à", higherThan: "de plus qu’à",
       year: (a, i) => `Taux de l’exercice d’imposition ${a} (revenus ${i}), SPF Finances`, yearShort: a => `exercice ${a}`,
-      pp: "point de pourcentage", notFound: q => `Aucune commune trouvée pour « ${q} ».`, all: "Toute la carte",
+      pp: "point de pourcentage", step: "Chaque palier de couleur : 0,5 point de pourcentage d’écart", notFound: q => `Aucune commune trouvée pour « ${q} ».`, all: "Toute la carte",
       zoomed: n => `Zoom sur ${n}.`
     }
   };
@@ -74,12 +74,14 @@
     }
     return { active: true, rates };
   }
-  // Diverging ramp around a reference value: three steps each side, "equal" below the threshold.
+  // Diverging ramp around a reference value: three fixed steps each side of STEP (0,5 percentage
+  // point), "equal" below the threshold. Fixed steps, not a share of the widest gap: one outlier
+  // (a 0 % municipality) would otherwise push almost every municipality into the palest step.
+  const STEP = 0.005;
   function ramp(diffs, equal) {
-    const maxAbs = Math.max(...diffs.map(Math.abs)) || 1;
     return d => {
       if (Math.abs(d) < equal) return "--m-0";
-      const k = Math.min(3, Math.ceil(Math.abs(d) / maxAbs * 3));
+      const k = Math.min(3, Math.ceil(Math.abs(d) / STEP - 1e-9));
       return d < 0 ? `--m-g${k}` : `--m-r${k}`;
     };
   }
@@ -129,7 +131,7 @@
     if (state.active) {
       const steps = ["--m-g3", "--m-g2", "--m-g1", "--m-0", "--m-r1", "--m-r2", "--m-r3"];
       const year = state.year ? `<span class="legend-year">${esc(t.year(state.year.assessment, state.year.income))}</span>` : "";
-      return `<span class="legend-group">${t.lower}<span class="legend-ramp">${steps.map(s => `<span style="background:var(${s})"></span>`).join("")}</span>${t.higher}</span>${yoursGroup}${year}`;
+      return `<span class="legend-group">${t.lower}<span class="legend-ramp">${steps.map(s => `<span style="background:var(${s})"></span>`).join("")}</span>${t.higher}</span>${yoursGroup}<span class="legend-year">${t.step}</span>${year}`;
     }
     return kaart.coverage.map(r => `<span class="legend-group"><span class="legend-ramp"><span style="background:var(${REGION_VAR[r]})"></span></span>${esc(kaart.regions[r].name[lang])}</span>`).join("") + yoursGroup;
   }
