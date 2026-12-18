@@ -17,7 +17,7 @@ Este archivo resume las reglas del proyecto para cualquier agente que no sea Cla
 - Solo fuentes oficiales belgas. Lo que no se pueda verificar queda `pending`; nunca se estima.
 - `params/<año-de-ingresos>/*.yaml` es la fuente de verdad; `web/data/*.json` se genera.
 - La web no muestra ningún neto mientras falte una regla confirmada (el motor está bloqueado a propósito).
-- No se indexa la web hasta que el dueño lo decida (`LAUNCH_HOLD` en `tools/lib/head.mjs`).
+- La web está abierta a los buscadores desde el 2026-12-18, por decisión del dueño (`LAUNCH_HOLD = false` en `tools/lib/head.mjs`).
 - Nada de datos personales del dueño en la web, el código ni los commits; usa una identidad de commit sin correo personal.
 - No toques secretos, claves, pagos, anuncios, el dominio ni la publicación de la web.
 - No modifiques nada de Mapafiscal.

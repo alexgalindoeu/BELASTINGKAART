@@ -45,7 +45,7 @@ test('every municipality page states its official rate, year and source', async 
     assert.ok(facts.startsWith(` ${lang === 'nl' ? 'Aanvullende gemeentebelasting' : 'Taxe communale additionnelle'} ${rate.replace('00a0', ' ')} `), `${lang} ${slug}: ${facts.slice(0, 80)}`);
     assert.match(text(html), lang === 'nl' ? /aanslagjaar 2026/ : /exercice d’imposition 2026/);
     assert.ok(html.includes(data.source_url) || html.includes('fin.belgium.be/fr/particuliers/declaration-impot/avertissement-extrait-de-role/taxe-communale'), slug);
-    assert.match(html, /<meta name="robots" content="noindex" data-launch-hold>/, 'launch hold');
+    assert.doesNotMatch(html, /noindex/, slug);
   }
 });
 
