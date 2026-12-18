@@ -10,7 +10,7 @@ const REQUIRED = ['status', 'jurisdiction', 'income_year', 'source_name', 'sourc
 const STATUSES = ['confirmed', 'provisional', 'pending'];
 const ALLOWED_HOSTS = ['fin.belgium.be', 'finances.belgium.be', 'minfin.fgov.be',
   'socialsecurity.be', 'vlaanderen.be', 'belasting.vlaanderen.be',
-  'fiscaliteit.brussels', 'finances.wallonie.be', 'ejustice.just.fgov.be',
+  'fiscaliteit.brussels', 'be.brussels', 'finances.wallonie.be', 'logement.wallonie.be', 'ejustice.just.fgov.be',
   'statbel.fgov.be', 'emploi.belgique.be', 'werk.belgie.be', 'rsvz.be', 'inasti.be'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -59,7 +59,7 @@ function walk(node, path) {
   for (const [k, v] of Object.entries(node)) walk(v, path ? `${path}.${k}` : k);
 }
 
-for (const section of ['federal', 'social_security', 'payroll', 'regional', 'municipal', 'zelfstandigen', 'pensioensparen', 'wonen']) {
+for (const section of ['federal', 'social_security', 'payroll', 'regional', 'municipal', 'zelfstandigen', 'pensioensparen', 'wonen', 'aankoop']) {
   if (!data[section]) errors.push(`missing section ${section}`);
   else walk(data[section], section);
 }

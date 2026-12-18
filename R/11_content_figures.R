@@ -3,7 +3,7 @@
 # A figure may be shown only when its parameter is confirmed, or, with
 # announced = TRUE, when it is a provisional parameter flagged `announced: true`.
 
-content_sections <- c("zelfstandigen", "pensioensparen", "wonen")
+content_sections <- c("zelfstandigen", "pensioensparen", "wonen", "aankoop")
 
 read_content_parameters <- function(income_year = 2026, base = "params") {
   out <- lapply(content_sections, function(s) {

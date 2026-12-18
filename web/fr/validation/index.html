@@ -54,7 +54,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="../../fr/#simulator">Simulateur</a>
       <a href="../../fr/carte/">Comparer les communes</a>
-      <a href="../../fr/scenarios/">Scénarios</a>
+      <a href="../../fr/acheter-un-logement/">Achat logement</a>
       <a href="../../fr/salaire-mensuel/">Salaire mensuel</a>
       <a href="../../fr/epargne-pension/">Épargne-pension</a>
     </nav>
@@ -92,7 +92,7 @@
     </section>
     <section>
       <h2>Liste des paramètres</h2>
-      <p>Année de revenus 2026, exercice d’imposition 2027. Généré à partir des fichiers de paramètres de Belastingkaart le <time datetime="2026-12-01">1er décembre 2026</time>. 38 confirmés, 12 provisoires, 2 en attente.</p>
+      <p>Année de revenus 2026, exercice d’imposition 2027. Généré à partir des fichiers de paramètres de Belastingkaart le <time datetime="2026-12-01">1er décembre 2026</time>. 42 confirmés, 12 provisoires, 2 en attente.</p>
       <p>Cette page indique uniquement le statut et l’origine de chaque paramètre, sans montants ni pourcentages.</p>
       <ol class="param-list">
     <li class="param" id="p-federal-personal-income-tax-brackets">
@@ -719,6 +719,54 @@
         <div><dt>Clé technique</dt><dd><code>wonen.cadastral_income_indexation</code></dd></div>
       </dl>
     </li>
+    <li class="param" id="p-aankoop-brussels-general-rate">
+      <h3>Droit de vente à Bruxelles : taux général</h3>
+      <dl>
+        <div><dt>Statut</dt><dd><span class="chip ok">Confirmé</span></dd></div>
+        <div><dt>Période de validité</dt><dd>à partir du <time datetime="2026-01-01">1er janvier 2026</time>, pas de date de fin indiquée</dd></div>
+        <div><dt>Année de revenus / exercice d’imposition</dt><dd>2026 / sans objet ou pas encore établi</dd></div>
+        <div><dt>Compétence</dt><dd>Région de Bruxelles-Capitale</dd></div>
+        <div><dt>Source officielle</dt><dd><a href="https://be.brussels/en/taxes-finances/taxes/property-related-taxes/registration-duties/abatement" rel="noopener">Région de Bruxelles-Capitale</a> <span class="param-host">(be.brussels)</span></dd></div><div><dt>Source officielle complémentaire</dt><dd><a href="https://admin.be.brussels/sites/default/files/2025-04/20170130_lhu_jae_verkooprechten_droits_de_vente_2026.pdf" rel="noopener">Région de Bruxelles-Capitale</a> <span class="param-host">(admin.be.brussels)</span></dd></div>
+        <div><dt>Consulté le</dt><dd><time datetime="2026-12-18">18 décembre 2026</time></dd></div>
+        <div><dt>Clé technique</dt><dd><code>aankoop.brussels_general_rate</code></dd></div>
+      </dl>
+    </li>
+    <li class="param" id="p-aankoop-brussels-home-abatement">
+      <h3>Droit de vente à Bruxelles : abattement pour l’habitation propre</h3>
+      <dl>
+        <div><dt>Statut</dt><dd><span class="chip ok">Confirmé</span></dd></div>
+        <div><dt>Période de validité</dt><dd>à partir du <time datetime="2023-04-01">1er avril 2023</time>, pas de date de fin indiquée</dd></div>
+        <div><dt>Année de revenus / exercice d’imposition</dt><dd>2026 / sans objet ou pas encore établi</dd></div>
+        <div><dt>Compétence</dt><dd>Région de Bruxelles-Capitale</dd></div>
+        <div><dt>Source officielle</dt><dd><a href="https://be.brussels/en/taxes-finances/taxes/property-related-taxes/registration-duties/abatement" rel="noopener">Région de Bruxelles-Capitale</a> <span class="param-host">(be.brussels)</span></dd></div><div><dt>Source officielle complémentaire</dt><dd><a href="https://admin.be.brussels/sites/default/files/2025-04/20170130_lhu_jae_verkooprechten_droits_de_vente_2026.pdf" rel="noopener">Région de Bruxelles-Capitale</a> <span class="param-host">(admin.be.brussels)</span></dd></div>
+        <div><dt>Consulté le</dt><dd><time datetime="2026-12-18">18 décembre 2026</time></dd></div>
+        <div><dt>Clé technique</dt><dd><code>aankoop.brussels_home_abatement</code></dd></div>
+      </dl>
+    </li>
+    <li class="param" id="p-aankoop-wallonia-general-rate">
+      <h3>Droits d’enregistrement en Wallonie : taux ordinaire</h3>
+      <dl>
+        <div><dt>Statut</dt><dd><span class="chip ok">Confirmé</span></dd></div>
+        <div><dt>Période de validité</dt><dd>à partir du <time datetime="2025-01-01">1er janvier 2025</time>, pas de date de fin indiquée</dd></div>
+        <div><dt>Année de revenus / exercice d’imposition</dt><dd>2026 / sans objet ou pas encore établi</dd></div>
+        <div><dt>Compétence</dt><dd>Région wallonne</dd></div>
+        <div><dt>Source officielle</dt><dd><a href="https://logement.wallonie.be/storage/logement/documents/content/news/fiscalite-wallonne/pdf-reforme-droits-enregistrement-faq.pdf" rel="noopener">SPW Logement</a> <span class="param-host">(logement.wallonie.be)</span></dd></div>
+        <div><dt>Consulté le</dt><dd><time datetime="2026-12-18">18 décembre 2026</time></dd></div>
+        <div><dt>Clé technique</dt><dd><code>aankoop.wallonia_general_rate</code></dd></div>
+      </dl>
+    </li>
+    <li class="param" id="p-aankoop-wallonia-reduced-rate">
+      <h3>Droits d’enregistrement en Wallonie : taux réduit habitation propre</h3>
+      <dl>
+        <div><dt>Statut</dt><dd><span class="chip ok">Confirmé</span></dd></div>
+        <div><dt>Période de validité</dt><dd>à partir du <time datetime="2025-01-01">1er janvier 2025</time>, pas de date de fin indiquée</dd></div>
+        <div><dt>Année de revenus / exercice d’imposition</dt><dd>2026 / sans objet ou pas encore établi</dd></div>
+        <div><dt>Compétence</dt><dd>Région wallonne</dd></div>
+        <div><dt>Source officielle</dt><dd><a href="https://logement.wallonie.be/storage/logement/documents/content/news/fiscalite-wallonne/pdf-reforme-droits-enregistrement-faq.pdf" rel="noopener">SPW Logement</a> <span class="param-host">(logement.wallonie.be)</span></dd></div>
+        <div><dt>Consulté le</dt><dd><time datetime="2026-12-18">18 décembre 2026</time></dd></div>
+        <div><dt>Clé technique</dt><dd><code>aankoop.wallonia_reduced_rate</code></dd></div>
+      </dl>
+    </li>
       </ol>
     </section>
     <section>
@@ -733,7 +781,7 @@
 <footer class="footer">
   <div class="container footer-in">
     <p><b>Belastingkaart</b> est un projet d’information indépendant. Ce n’est pas un site officiel des pouvoirs publics ni un conseil fiscal.</p>
-    <nav class="footer-nav" aria-label="En savoir plus sur Belastingkaart"><div class="footer-col"><p class="footer-title">Calculer</p><ul><li><a href="../../fr/#simulator">Brut-net pour salariés</a></li><li><a href="../../fr/salaire-mensuel/">Salaire mensuel et paiements</a></li><li><a href="../../fr/taux-marginal/">Taux marginal</a></li><li><a href="../../fr/comparer-offres-emploi/">Comparer deux offres d’emploi</a></li><li><a href="../../fr/imposition-commune/">Imposition commune</a></li></ul></div><div class="footer-col"><p class="footer-title">Découvrir</p><ul><li><a href="../../fr/carte/">Carte des communes</a></li><li><a href="../../fr/regions/">Impôts par région</a></li><li><a href="../../fr/logement/">Logement en Flandre</a></li><li><a href="../../fr/guides/">Guides</a></li><li><a href="../../fr/lexique/">Lexique</a></li></ul></div><div class="footer-col"><p class="footer-title">Belastingkaart</p><ul><li><a href="../../fr/a-propos/">À propos</a></li><li><a href="../../fr/methodologie/">Notre méthode de calcul</a></li><li><a href="../../fr/validation/" aria-current="page">Validation</a></li><li><a href="../../fr/sources/">Sources</a></li><li><a href="../../fr/contact/">Contact</a></li></ul></div></nav>
+    <nav class="footer-nav" aria-label="En savoir plus sur Belastingkaart"><div class="footer-col"><p class="footer-title">Calculer</p><ul><li><a href="../../fr/#simulator">Brut-net pour salariés</a></li><li><a href="../../fr/acheter-un-logement/">Calculer les droits d’enregistrement</a></li><li><a href="../../fr/salaire-mensuel/">Salaire mensuel et paiements</a></li><li><a href="../../fr/taux-marginal/">Taux marginal</a></li><li><a href="../../fr/comparer-offres-emploi/">Comparer deux offres d’emploi</a></li></ul></div><div class="footer-col"><p class="footer-title">Découvrir</p><ul><li><a href="../../fr/carte/">Carte des communes</a></li><li><a href="../../fr/regions/">Impôts par région</a></li><li><a href="../../fr/logement/">Logement en Flandre</a></li><li><a href="../../fr/guides/">Guides</a></li><li><a href="../../fr/lexique/">Lexique</a></li></ul></div><div class="footer-col"><p class="footer-title">Belastingkaart</p><ul><li><a href="../../fr/a-propos/">À propos</a></li><li><a href="../../fr/methodologie/">Notre méthode de calcul</a></li><li><a href="../../fr/validation/" aria-current="page">Validation</a></li><li><a href="../../fr/sources/">Sources</a></li><li><a href="../../fr/contact/">Contact</a></li></ul></div></nav>
     <p class="footer-small footer-dates">Revenus 2026 · exercice d’imposition 2027 · Uniquement des sources officielles · Carte : © NGI-IGN (CC BY 4.0). · <a href="../../nl/validatie/" hreflang="nl-BE" lang="nl">Nederlands</a> · <a href="../../fr/validation/" hreflang="fr-BE" lang="fr">Français</a></p>
     <p class="footer-small footer-legal"><a href="../../fr/mentions-legales/">Mentions légales</a> · <a href="../../fr/avertissement/">Avertissement</a> · <a href="../../fr/confidentialite/">Confidentialité</a> · <a href="../../fr/cookies/">Cookies</a></p>
   </div>

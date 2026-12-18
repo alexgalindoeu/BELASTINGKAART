@@ -1,0 +1,869 @@
+{
+ "generator": "tools/generate_home_purchase_fixture.mjs",
+ "cases": [
+  {
+   "price": 1,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 0.02
+  },
+  {
+   "price": 1,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 0.12
+  },
+  {
+   "price": 1,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 0
+  },
+  {
+   "price": 1,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 0.125
+  },
+  {
+   "price": 1,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 0.03
+  },
+  {
+   "price": 1,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 0.125
+  },
+  {
+   "price": 7,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 0.14
+  },
+  {
+   "price": 7,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 0.84
+  },
+  {
+   "price": 7,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 0
+  },
+  {
+   "price": 7,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 0.875
+  },
+  {
+   "price": 7,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 0.21
+  },
+  {
+   "price": 7,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 0.875
+  },
+  {
+   "price": 99999,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 1999.98
+  },
+  {
+   "price": 99999,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 11999.88
+  },
+  {
+   "price": 99999,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 0
+  },
+  {
+   "price": 99999,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 12499.875
+  },
+  {
+   "price": 99999,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 2999.97
+  },
+  {
+   "price": 99999,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 12499.875
+  },
+  {
+   "price": 150000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 3000
+  },
+  {
+   "price": 150000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 18000
+  },
+  {
+   "price": 150000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 0
+  },
+  {
+   "price": 150000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 18750
+  },
+  {
+   "price": 150000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 4500
+  },
+  {
+   "price": 150000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 18750
+  },
+  {
+   "price": 199999,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 3999.98
+  },
+  {
+   "price": 199999,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 23999.88
+  },
+  {
+   "price": 199999,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 0
+  },
+  {
+   "price": 199999,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 24999.875
+  },
+  {
+   "price": 199999,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 5999.97
+  },
+  {
+   "price": 199999,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 24999.875
+  },
+  {
+   "price": 200000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 4000
+  },
+  {
+   "price": 200000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 24000
+  },
+  {
+   "price": 200000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 0
+  },
+  {
+   "price": 200000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 25000
+  },
+  {
+   "price": 200000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 6000
+  },
+  {
+   "price": 200000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 25000
+  },
+  {
+   "price": 200001,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 4000.02
+  },
+  {
+   "price": 200001,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 24000.12
+  },
+  {
+   "price": 200001,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 0.125
+  },
+  {
+   "price": 200001,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 25000.125
+  },
+  {
+   "price": 200001,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 6000.03
+  },
+  {
+   "price": 200001,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 25000.125
+  },
+  {
+   "price": 238095,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 4761.9
+  },
+  {
+   "price": 238095,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 28571.4
+  },
+  {
+   "price": 238095,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 4761.875
+  },
+  {
+   "price": 238095,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 29761.875
+  },
+  {
+   "price": 238095,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 7142.85
+  },
+  {
+   "price": 238095,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 29761.875
+  },
+  {
+   "price": 238096,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 4761.92
+  },
+  {
+   "price": 238096,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 28571.52
+  },
+  {
+   "price": 238096,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 4762
+  },
+  {
+   "price": 238096,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 29762
+  },
+  {
+   "price": 238096,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 7142.88
+  },
+  {
+   "price": 238096,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 29762
+  },
+  {
+   "price": 250000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 5000
+  },
+  {
+   "price": 250000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 30000
+  },
+  {
+   "price": 250000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 6250
+  },
+  {
+   "price": 250000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 31250
+  },
+  {
+   "price": 250000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 7500
+  },
+  {
+   "price": 250000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 31250
+  },
+  {
+   "price": 263157,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 5263.14
+  },
+  {
+   "price": 263157,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 31578.84
+  },
+  {
+   "price": 263157,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 7894.625
+  },
+  {
+   "price": 263157,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 32894.625
+  },
+  {
+   "price": 263157,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 7894.71
+  },
+  {
+   "price": 263157,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 32894.625
+  },
+  {
+   "price": 263158,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 5263.16
+  },
+  {
+   "price": 263158,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 31578.96
+  },
+  {
+   "price": 263158,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 7894.75
+  },
+  {
+   "price": 263158,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 32894.75
+  },
+  {
+   "price": 263158,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 7894.74
+  },
+  {
+   "price": 263158,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 32894.75
+  },
+  {
+   "price": 300000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 6000
+  },
+  {
+   "price": 300000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 36000
+  },
+  {
+   "price": 300000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 12500
+  },
+  {
+   "price": 300000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 37500
+  },
+  {
+   "price": 300000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 9000
+  },
+  {
+   "price": 300000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 37500
+  },
+  {
+   "price": 333333,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 6666.66
+  },
+  {
+   "price": 333333,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 39999.96
+  },
+  {
+   "price": 333333,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 16666.625
+  },
+  {
+   "price": 333333,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 41666.625
+  },
+  {
+   "price": 333333,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 9999.99
+  },
+  {
+   "price": 333333,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 41666.625
+  },
+  {
+   "price": 350000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 7000
+  },
+  {
+   "price": 350000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 42000
+  },
+  {
+   "price": 350000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 18750
+  },
+  {
+   "price": 350000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 43750
+  },
+  {
+   "price": 350000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 10500
+  },
+  {
+   "price": 350000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 43750
+  },
+  {
+   "price": 425001,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 8500.02
+  },
+  {
+   "price": 425001,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 51000.12
+  },
+  {
+   "price": 425001,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 28125.125
+  },
+  {
+   "price": 425001,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 53125.125
+  },
+  {
+   "price": 425001,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 12750.03
+  },
+  {
+   "price": 425001,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 53125.125
+  },
+  {
+   "price": 499999,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 9999.98
+  },
+  {
+   "price": 499999,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 59999.88
+  },
+  {
+   "price": 499999,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 37499.875
+  },
+  {
+   "price": 499999,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 62499.875
+  },
+  {
+   "price": 499999,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 14999.97
+  },
+  {
+   "price": 499999,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 62499.875
+  },
+  {
+   "price": 500000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 10000
+  },
+  {
+   "price": 500000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 60000
+  },
+  {
+   "price": 500000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 37500
+  },
+  {
+   "price": 500000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 62500
+  },
+  {
+   "price": 500000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 15000
+  },
+  {
+   "price": 500000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 62500
+  },
+  {
+   "price": 599999,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 11999.98
+  },
+  {
+   "price": 599999,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 71999.88
+  },
+  {
+   "price": 599999,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 49999.875
+  },
+  {
+   "price": 599999,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 74999.875
+  },
+  {
+   "price": 599999,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 17999.97
+  },
+  {
+   "price": 599999,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 74999.875
+  },
+  {
+   "price": 600000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 12000
+  },
+  {
+   "price": 600000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 72000
+  },
+  {
+   "price": 600000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 50000
+  },
+  {
+   "price": 600000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 75000
+  },
+  {
+   "price": 600000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 18000
+  },
+  {
+   "price": 600000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 75000
+  },
+  {
+   "price": 600001,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 12000.02
+  },
+  {
+   "price": 600001,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 72000.12
+  },
+  {
+   "price": 600001,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 75000.125
+  },
+  {
+   "price": 600001,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 75000.125
+  },
+  {
+   "price": 600001,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 18000.03
+  },
+  {
+   "price": 600001,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 75000.125
+  },
+  {
+   "price": 750000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 15000
+  },
+  {
+   "price": 750000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 90000
+  },
+  {
+   "price": 750000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 93750
+  },
+  {
+   "price": 750000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 93750
+  },
+  {
+   "price": 750000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 22500
+  },
+  {
+   "price": 750000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 93750
+  },
+  {
+   "price": 1234567,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 24691.34
+  },
+  {
+   "price": 1234567,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 148148.04
+  },
+  {
+   "price": 1234567,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 154320.875
+  },
+  {
+   "price": 1234567,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 154320.875
+  },
+  {
+   "price": 1234567,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 37037.01
+  },
+  {
+   "price": 1234567,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 154320.875
+  },
+  {
+   "price": 100000000,
+   "region": "flanders",
+   "only_own_home": true,
+   "duty": 2000000
+  },
+  {
+   "price": 100000000,
+   "region": "flanders",
+   "only_own_home": false,
+   "duty": 12000000
+  },
+  {
+   "price": 100000000,
+   "region": "brussels",
+   "only_own_home": true,
+   "duty": 12500000
+  },
+  {
+   "price": 100000000,
+   "region": "brussels",
+   "only_own_home": false,
+   "duty": 12500000
+  },
+  {
+   "price": 100000000,
+   "region": "wallonia",
+   "only_own_home": true,
+   "duty": 3000000
+  },
+  {
+   "price": 100000000,
+   "region": "wallonia",
+   "only_own_home": false,
+   "duty": 12500000
+  }
+ ]
+}

@@ -57,14 +57,14 @@
     nl: [
       { label: "Simulator", href: "#simulator" },
       { label: "Gemeenten vergelijken", href: "kaart/" },
-      { label: "Scenario’s", href: "scenarios/" },
+      { label: "Woning kopen", href: "woning-kopen/" },
       { label: "Maandloon", href: "maandloon/" },
       { label: "Pensioensparen", href: "pensioensparen/" }
     ],
     fr: [
       { label: "Simulateur", href: "#simulator" },
       { label: "Comparer les communes", href: "carte/" },
-      { label: "Scénarios", href: "scenarios/" },
+      { label: "Achat logement", href: "acheter-un-logement/" },
       { label: "Salaire mensuel", href: "salaire-mensuel/" },
       { label: "Épargne-pension", href: "epargne-pension/" }
     ]
@@ -75,6 +75,7 @@
     nl: [
       { group: "Berekenen", items: [
         { label: "Bruto-netto voor werknemers", text: "Maandelijkse en jaarlijkse begrippen duidelijk gescheiden.", href: "#simulator", icon: "payslip" },
+        { label: "Registratierechten berekenen", text: "Wat kost je woning aan belasting in Vlaanderen, Brussel en Wallonië?", href: "woning-kopen/", icon: "home" },
         { label: "Maandloon en uitbetalingen", text: "Je brutojaarloon per maand, in 12, 13 of 14 uitbetalingen.", href: "maandloon/", icon: "payslip" },
         { label: "Marginaal tarief", text: "Wat blijft er over van een loonsverhoging?", href: "marginaal-tarief/", icon: "scenarios" },
         { label: "Twee jobaanbiedingen vergelijken", text: "Twee aanbiedingen naast elkaar, eerst in bruto.", href: "jobaanbiedingen-vergelijken/", icon: "selfemployed" },
@@ -112,6 +113,7 @@
     fr: [
       { group: "Calculer", items: [
         { label: "Brut-net pour salariés", text: "Notions mensuelles et annuelles clairement séparées.", href: "#simulator", icon: "payslip" },
+        { label: "Calculer les droits d’enregistrement", text: "Combien d’impôt à l’achat d’un logement en Flandre, à Bruxelles et en Wallonie ?", href: "acheter-un-logement/", icon: "home" },
         { label: "Salaire mensuel et paiements", text: "Votre salaire annuel brut par mois, en 12, 13 ou 14 paiements.", href: "salaire-mensuel/", icon: "payslip" },
         { label: "Taux marginal", text: "Que vous reste-t-il d’une augmentation ?", href: "taux-marginal/", icon: "scenarios" },
         { label: "Comparer deux offres d’emploi", text: "Deux offres côte à côte, d’abord en brut.", href: "comparer-offres-emploi/", icon: "selfemployed" },

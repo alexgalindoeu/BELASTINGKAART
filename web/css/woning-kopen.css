@@ -1,0 +1,21 @@
+/* Home-purchase calculator (nl/woning-kopen/, fr/acheter-un-logement/). Loaded after legal.css. */
+.wk { display: grid; gap: 16px; margin: 24px 0; }
+.wk > * { min-width: 0; }
+@media (min-width: 760px) { .wk { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+.wk .result { top: auto; position: relative; }
+.wk [hidden] { display: none !important; }
+.wk-own { border: 0; margin: 14px 0 0; padding: 0; min-width: 0; }
+.block .wk-own legend { float: none; display: block; font-family: var(--sans); font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.wk-own label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 20px; cursor: pointer; }
+.wk-own input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand); }
+.wk .wk-regions { list-style: none; margin: 12px 0 16px; padding: 0; display: grid; gap: 14px; }
+.wk-regions li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; margin: 0; }
+.wk-name { font-weight: 600; }
+.wk-amount { font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wk-bar { grid-column: 1 / -1; height: 10px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.wk-bar span { display: block; height: 100%; background: var(--ink-3); border-radius: 3px; transition: width .2s; }
+.wk-regions .is-lowest .wk-bar span { background: var(--brand); }
+.wk-regions .is-lowest .wk-amount { color: var(--brand); }
+.wk-how { grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); }
+.wk-summary { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .wk-bar span { transition: none; } }

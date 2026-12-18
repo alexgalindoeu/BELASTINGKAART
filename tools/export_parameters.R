@@ -15,7 +15,7 @@ payroll <- yaml::read_yaml(file.path(base, "payroll.yaml"))
 regional <- yaml::read_yaml(file.path(base, "regional.yaml"))
 municipal <- yaml::read_yaml(file.path(base, "municipal.yaml"))
 # Official figures shown on the content pages (audit P2-16): same provenance schema.
-content_sections <- c("zelfstandigen", "pensioensparen", "wonen")
+content_sections <- c("zelfstandigen", "pensioensparen", "wonen", "aankoop")
 content <- lapply(content_sections, function(s) { x <- yaml::read_yaml(file.path(base, paste0(s, ".yaml"))); x[names(x) != "meta"] })
 names(content) <- content_sections
 payload <- list(
@@ -32,6 +32,7 @@ payload <- list(
   zelfstandigen = content$zelfstandigen,
   pensioensparen = content$pensioensparen,
   wonen = content$wonen,
+  aankoop = content$aankoop,
   calculation_status = "blocked_until_all_required_parameters_confirmed"
 )
 json <- jsonlite::toJSON(payload, auto_unbox = TRUE, pretty = TRUE, null = "null", na = "null", digits = NA)

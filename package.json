@@ -21,6 +21,8 @@
     "test:smoke": "node test/browser/tools.smoke.mjs",
     "build:wonen": "node tools/build_wonen.mjs",
     "check:wonen": "node tools/build_wonen.mjs --check",
+    "build:woning-kopen": "node tools/build_woning_kopen.mjs",
+    "check:woning-kopen": "node tools/build_woning_kopen.mjs --check",
     "build:pensioensparen": "node tools/build_pensioensparen.mjs",
     "check:pensioensparen": "node tools/build_pensioensparen.mjs --check",
     "build:gemeentebelasting": "node tools/export_gemeentebelasting.mjs",

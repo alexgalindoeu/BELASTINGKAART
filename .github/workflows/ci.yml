@@ -24,6 +24,7 @@ jobs:
       - run: npm run check:zelfstandigen
       - run: npm run check:gemeentebelasting
       - run: npm run check:gemeentepaginas
+      - run: npm run check:woning-kopen
 
   r:
     runs-on: ubuntu-latest

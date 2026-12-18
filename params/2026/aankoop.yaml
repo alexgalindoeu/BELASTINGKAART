@@ -1,0 +1,91 @@
+meta:
+  country: BE
+  jurisdiction: federal
+  income_year: 2026
+  assessment_year: null
+  status: partial
+  notes: >-
+    Registration duties on the purchase of an existing home in the Brussels-Capital and Walloon
+    Regions, for the comparison of the three regions (nl/woning-kopen/, fr/acheter-un-logement/).
+    The Flemish rates are in wonen.yaml. Claim -> quote -> source:
+    docs/sources/woning_kopen_2026-12-18.md.
+
+brussels_general_rate:
+  value: 0.125
+  status: confirmed
+  jurisdiction: brussels
+  income_year: 2026
+  assessment_year: null
+  effective_from: 2026-01-01
+  effective_to: null
+  source_name: Brussel Fiscaliteit / Bruxelles Fiscalité
+  source_url: https://be.brussels/en/taxes-finances/taxes/property-related-taxes/registration-duties/abatement
+  source_title: "Abatement (registration duties on sales)"
+  tax_sheet_url: https://admin.be.brussels/sites/default/files/2025-04/20170130_lhu_jae_verkooprechten_droits_de_vente_2026.pdf
+  retrieved_at: 2026-12-18
+  unit: fraction_of_purchase_price_and_charges
+  rounding: not stated on the consulted pages; amounts are shown to the euro
+  notes: >-
+    Verbatim: 'Registration duties on sales normally amount to 12.5% for property located in the
+    Brussels-Capital Region.' Regional tax sheet 2026: 'Een recht van 12,5% wordt geheven op de
+    overdracht van eigendom of vruchtgebruik van in België gelegen onroerende goederen.' The rate
+    is older; effective_from is the first day covered by the 2026 sheet.
+
+brussels_home_abatement:
+  value:
+    amount: 200000
+    max_price: 600000
+  status: confirmed
+  jurisdiction: brussels
+  income_year: 2026
+  assessment_year: null
+  effective_from: 2023-04-01
+  effective_to: null
+  source_name: Brussel Fiscaliteit / Bruxelles Fiscalité
+  source_url: https://be.brussels/en/taxes-finances/taxes/property-related-taxes/registration-duties/abatement
+  source_title: "Abatement when purchasing a home"
+  tax_sheet_url: https://admin.be.brussels/sites/default/files/2025-04/20170130_lhu_jae_verkooprechten_droits_de_vente_2026.pdf
+  retrieved_at: 2026-12-18
+  unit: EUR_of_taxable_base
+  rounding: not_applicable
+  notes: >-
+    Verbatim: 'for the first €200,000, the buyer pays no registration duties'; 'to qualify for the
+    abatement, the total purchase price of the property, including charges, must not exceed
+    €600,000'. Tax sheet: '200.000 EUR vanaf 1 april 2023', '600.000 EUR vanaf 1 april 2023'.
+    Not modelled: additional abatement for energy works, building land, property tax refunds
+    when another home is sold within the term.
+
+wallonia_general_rate:
+  value: 0.125
+  status: confirmed
+  jurisdiction: wallonia
+  income_year: 2026
+  assessment_year: null
+  effective_from: 2025-01-01
+  effective_to: null
+  source_name: SPW Logement (Service public de Wallonie)
+  source_url: https://logement.wallonie.be/storage/logement/documents/content/news/fiscalite-wallonne/pdf-reforme-droits-enregistrement-faq.pdf
+  source_title: "Réduction des droits d'enregistrement à 3 % pour l'habitation propre et unique - FAQ"
+  retrieved_at: 2026-12-18
+  unit: fraction_of_purchase_price
+  rounding: not stated on the consulted page; amounts are shown to the euro
+  notes: >-
+    Verbatim (question 5): 'la différence entre le taux ordinaire à 12,5 % et le taux réduit à 3 %'.
+
+wallonia_reduced_rate:
+  value: 0.03
+  status: confirmed
+  jurisdiction: wallonia
+  income_year: 2026
+  assessment_year: null
+  effective_from: 2025-01-01
+  effective_to: null
+  source_name: SPW Logement (Service public de Wallonie)
+  source_url: https://logement.wallonie.be/storage/logement/documents/content/news/fiscalite-wallonne/pdf-reforme-droits-enregistrement-faq.pdf
+  source_title: "Réduction des droits d'enregistrement à 3 % pour l'habitation propre et unique - FAQ"
+  retrieved_at: 2026-12-18
+  unit: fraction_of_purchase_price
+  rounding: not stated on the consulted page; amounts are shown to the euro
+  notes: >-
+    Verbatim: 'Le taux réduit de 3 % s'applique sur la valeur de l'acquisition hors frais' (2);
+    'La mesure s'appliquera aux actes authentique passés à partir du 1er janvier 2025' (13).
